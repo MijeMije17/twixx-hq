@@ -61,7 +61,7 @@ export async function ranked(api,members,prior,env=process.env,status={}){
    status[alias]=games.length?'ok':'empty';
    console.log('::notice::'+alias+' · '+games.length+' parties classées');
   }catch(e){
-   status[alias]=!route?'roster':e.message.endsWith('HTTP 404')?'unknown':e.message.endsWith('HTTP 429')?'limit':'error';
+   status[alias]=!route?'roster':e.message.endsWith('HTTP 404')?(member?'history':'unknown'):e.message.endsWith('HTTP 429')?'limit':'error';
    console.warn('::warning::Classé '+alias+' · '+status[alias]);
    if(old)profiles.push({...old,stale:true});
   }
