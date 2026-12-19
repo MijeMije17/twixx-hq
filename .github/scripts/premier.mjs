@@ -1,4 +1,4 @@
-import {ranked} from './ranked.mjs';
+import {ranked,rosterIds} from './ranked.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const gameKey=id=>'api-'+createHash('sha256').update(id).digest('hex').slice(0,24);
@@ -116,7 +116,7 @@ export async function collect(api,prior){
   team=await api('v2/premier/players/eu/'+encodeURIComponent(name)+'/'+encodeURIComponent(tag));
  }
  if(!eq(team.name)||!eq(team.tag)||!uuid(team.id)||(id&&team.id!==id))throw Error('Identité de l’équipe Twixx non confirmée');
- let owner;
+ let members={};
  const season=team.current_season, p=season?.placement, stats=season?.stats;
  if(!p||!stats||!season.id||!Array.isArray(team.member))throw Error('Saison Premier indisponible');
  const key='v1/premier/'+team.id, suffix='?season='+encodeURIComponent(season.id);
@@ -136,8 +136,7 @@ export async function collect(api,prior){
   if(v.id===team.id&&eq(v.name)&&eq(v.tag)){
    if(v.ranked&&v.placement?.place>0&&v.placement.points===data.points)data.rank=number(v.placement.place);
    const names=new Map((v.member||[]).filter(m=>m.puuid&&m.name).map(m=>[m.puuid,text(m.name)]));
-   const candidates=team.member.filter(m=>uuid(m.puuid)&&names.get(m.puuid)?.toLowerCase()==='mijemije');
-   if(candidates.length===1)owner=candidates[0].puuid;
+   members=rosterIds(team.member.filter(m=>uuid(m.puuid)),names);
    data.players=team.member.map(m=>names.get(m.puuid)).filter(Boolean);
   }
  }catch{console.warn('Classement ou effectif non disponible')}
@@ -150,7 +149,8 @@ export async function collect(api,prior){
   data.tournaments=(h.tournament_matches||[]).map(m=>({place:number(m.placement),matches:m.matches.length}));
  }catch{console.warn('Historique indisponible')}
  await matchFeed(api,team,prior,history,data);
- data.ranked=await ranked(api,owner,prior);
+ data.rankedStatus={};
+ data.ranked=await ranked(api,members,prior,process.env,data.rankedStatus);
  return data;
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

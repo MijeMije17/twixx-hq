@@ -20,30 +20,42 @@ export function rows(batch,owner){
  }
  return out.sort((a,b)=>b.time-a.time);
 }
-export async function ranked(api,member,prior,env=process.env){
+// Consent confirmed for these eight aliases only. Never enrol new members implicitly.
+const riotNames={Lipton:'lipton828'};
+export function rosterIds(team,names){
+ const ids={};
+ for(const alias of aliases){
+  const wanted=riotNames[alias]||alias.toLowerCase();
+  const matches=team.filter(m=>names.get(m.puuid)?.trim().toLowerCase()===wanted);
+  if(matches.length===1)ids[alias]=matches[0].puuid;
+ }
+ return ids;
+}
+export async function ranked(api,members,prior,env=process.env,status={}){
  const profiles=[];
  for(const alias of aliases){
-  const secret=env['TWIXX_RANKED_'+alias.toUpperCase()]?.trim();
-  const own=alias==='MijeMije';
-  if(secret==='off'||(!secret&&!own))continue;
-  let route;
-  if(own&&!secret){
-   if(member)route='v1/by-puuid/stored-matches/eu/'+member;
-  }else{
-   const id=/^PUBLIC:([^#\r\n/]{3,30})#([\p{L}\d]{3,5})$/u.exec(secret);
-   if(!id||['...','..','.'].includes(id[1]))continue;
-   route='v1/stored-matches/eu/'+encodeURIComponent(id[1])+'/'+encodeURIComponent(id[2]);
-  }
+  const secret=env['TWIXX_RANKED_'+alias.toUpperCase()]?.trim()||'';
+  if(secret.toLowerCase()==='off'){status[alias]='off';continue}
+  const member=members[alias];
   const old=prior?.ranked?.find(p=>p.alias===alias);
+  let route;
+  if(member)route='v1/by-puuid/stored-matches/eu/'+member;
+  else if(alias==='Rainout'&&secret){
+   const id=/^(?:PUBLIC:)?([^#\r\n/]{3,30})\s*#\s*([\p{L}\d]{3,5})$/u.exec(secret);
+   if(!id||!id[1].trim()||/^\.+$/.test(id[1].trim())){status[alias]='format';continue}
+   route='v1/stored-matches/eu/'+encodeURIComponent(id[1].trim())+'/'+encodeURIComponent(id[2]);
+  }else if(alias==='Rainout'){status[alias]='missing';continue}
   try{
-   if(!route)throw Error();
+   if(!route)throw Error('roster');
    const batch=await api(route+'?mode=competitive');
-   const games=rows(batch,own&&!secret?member:null);
+   const games=rows(batch,member);
    if(batch.length&&!games.length)throw Error();
    profiles.push({alias,updated:new Date().toISOString(),games});
+   status[alias]=games.length?'ok':'empty';
    console.log('::notice::'+alias+' · '+games.length+' parties classées');
   }catch(e){
-   console.warn('::warning::Classé '+alias+' · '+(/HTTP \d{3}/.exec(e.message)?.[0]||'indisponible'));
+   status[alias]=!route?'roster':e.message.endsWith('HTTP 404')?'unknown':e.message.endsWith('HTTP 429')?'limit':'error';
+   console.warn('::warning::Classé '+alias+' · '+status[alias]);
    if(old)profiles.push({...old,stale:true});
   }
  }
