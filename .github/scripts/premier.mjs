@@ -1,5 +1,7 @@
 // Only a projection of team statistics may leave the runner.
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+const gameKey=id=>'api-'+createHash('sha256').update(id).digest('hex').slice(0,24);
 import {pathToFileURL} from 'node:url';
 const eq=x=>String(x||'').trim().replace(/^#/,'').toLowerCase()==='twixx';
 const uuid=x=>typeof x==='string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(x);
@@ -13,6 +15,83 @@ async function query(path){
  if(!payload.data)throw Error('Réponse HenrikDev vide');
  return payload.data;
 }
+// Match data is limited to the team's side. Never publish account IDs or opponents' individual stats.
+const nameOf = v=>text(v).replace(/[<>"'\x00-\x1f]/g,'').trim();
+const dayFR=date=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date(date));
+const warn=(label,e)=>console.warn('::warning::'+label+' '+(/HTTP \d{3}/.exec(e.message)?.[0]||'données indisponibles'));
+export function project(m,team,type){
+ const md=m.metadata;
+ if(!md?.is_completed||!uuid(md.match_id)||!md.map?.name||!Array.isArray(m.players)||m.teams?.length!==2)return null;
+ const roster=new Set(team.member.map(x=>x.puuid));
+ const members=t=>m.players.filter(x=>x.team_id===t.team_id);
+ const known=t=>members(t).filter(x=>roster.has(x.puuid)).length;
+ const side=m.teams.find(t=>t.premier_roster?.id===team.id)||m.teams.find(t=>known(t)>=3);
+ if(!side||side.premier_roster?.id&&side.premier_roster.id!==team.id)return null;
+ const ours=members(side),other=m.teams.find(t=>t!==side);
+ if(type==='Compétition'&&(md.queue?.id!=='competitive'||known(side)!==5||ours.length!==5||!ours[0].party_id||!ours.every(x=>x.party_id===ours[0].party_id)))return null;
+ const w=number(side.rounds.won),l=number(side.rounds.lost),nr=w+l;
+ if(!nr||ours.length!==5||!other)return null;
+ const kills=Array.isArray(m.kills)?m.kills.filter(k=>k.killer?.team!==k.victim?.team&&k.killer?.puuid&&k.victim?.puuid).sort((a,b)=>a.time_in_round_in_ms-b.time_in_round_in_ms):[];
+ const rounds=Array.from(new Set(kills.map(k=>k.round)),i=>kills.filter(k=>k.round===i));
+ const stats=ours.map(x=>{
+  const v=x.stats,id=x.puuid,shots=v.headshots+v.bodyshots+v.legshots;
+  const r={n:nameOf(x.name),ag:nameOf(x.agent?.name),k:number(v.kills),d:number(v.deaths),a:number(v.assists),adr:Math.round(number(v.damage.dealt)/nr),acs:Math.round(number(v.score)/nr),hs:shots?Math.round(v.headshots*100/shots):null};
+  if(kills.length){
+   r.fk=rounds.filter(a=>a[0].killer.puuid===id).length;
+   r.fd=rounds.filter(a=>a[0].victim.puuid===id).length;
+   const multi=rounds.map(a=>a.filter(k=>k.killer.puuid===id).length);
+   r.mk=multi.filter(n=>n>=3).length;r.ace=multi.filter(n=>n>=5).length;
+   // Approximation KAST, échange dans les 5 secondes. Ne pas inventer les rounds manquants.
+   if(kills.filter(k=>k.victim.puuid===id).length===r.d&&rounds.length<=nr){
+    const fails=rounds.filter(a=>{
+     const death=a.find(k=>k.victim.puuid===id);
+     return death&&!a.some(k=>k.killer.puuid===id||k.assistants?.some(p=>p.puuid===id)||
+       (k.victim.puuid===death.killer.puuid&&k.time_in_round_in_ms>=death.time_in_round_in_ms&&k.time_in_round_in_ms-death.time_in_round_in_ms<=5000));
+    }).length;
+    r.kast=Math.round(100*(nr-fails)/nr);
+   }
+  }
+  return r;
+ });
+ if(stats.some(r=>!r.n)||new Set(stats.map(r=>r.n)).size!==5)return null;
+ return {id:gameKey(md.match_id),date:dayFR(md.started_at),time:new Date(md.started_at).toISOString(),type,map:nameOf(md.map.name),
+ opp:nameOf(other.premier_roster?.name)||(type==='Compétition'?'5s':'Équipe adverse'),res:w===l?'N':w>l?'V':'D',score:w+'-'+l,agents:stats.map(s=>s.ag),stats};
+}
+async function matchFeed(api,team,prior,history,data){
+ const games=new Map((prior?.games||[]).map(g=>[g.id,g]));
+ const ids=new Map();
+ for(const x of history?.league_matches||[])if(uuid(x.id))ids.set(x.id,'Tournoi');
+ for(const t of history?.tournament_matches||[])for(const id of t.matches||[])if(uuid(id))ids.set(id,'Playoff');
+ let count=0;
+ for(const [id,type] of ids){
+  if(games.has(gameKey(id)))continue;
+  if(count++>=5)break;
+  try{
+   const game=project(await api('v4/match/eu/'+id),team,type);
+   if(game&&game.id===gameKey(id))games.set(game.id,game);
+   else console.warn('::warning::Match Premier non vérifié');
+  }catch(e){warn('Détail Premier',e);if(/429/.test(e.message))break}
+ }
+ // Trois membres sur sept suffisent pour croiser tout groupe de cinq. Un historique par passage.
+ const candidates=team.member.filter(x=>uuid(x.puuid)).slice(0,Math.max(1,team.member.length-4));
+ const cursor=(prior?.cursor||0)%Math.max(1,candidates.length);
+ data.cursor=(cursor+1)%Math.max(1,candidates.length);
+ if(candidates.length&&team.member.length>=5){
+  try{
+   const recent=await api('v4/by-puuid/matches/eu/pc/'+candidates[cursor].puuid+'?mode=competitive&size=10');
+   for(const m of recent){
+    const g=project(m,team,'Compétition');
+    if(g&&!games.has(g.id))games.set(g.id,g);
+   }
+  }catch(e){warn('Matchs compétitifs en équipe',e)}
+ }
+ data.games=[...games.values()].sort((a,b)=>a.time.localeCompare(b.time));
+ data.premierLoaded=[...ids.keys()].filter(id=>games.has(gameKey(id))).length;
+ data.premierTotal=ids.size;
+ console.log('::notice::Premier '+data.premierLoaded+'/'+ids.size+' · Compétition '+data.games.filter(g=>g.type==='Compétition').length);
+}
+
+
 export async function collect(api,prior){
  const saved=prior?.teamId;
  const id=process.env.PREMIER_TEAM_ID||saved;
@@ -48,13 +127,15 @@ export async function collect(api,prior){
    data.players=team.member.map(m=>names.get(m.puuid)).filter(Boolean);
   }
  }catch{console.warn('Classement ou effectif non disponible')}
+ let history;
  try{
-  const h=await api(key+'/history'+suffix);
+  const h=history=await api(key+'/history'+suffix);
   data.history=(h.league_matches||[]).filter(m=>Number.isFinite(Date.parse(m.started_at))).map(m=>({
    date:new Date(m.started_at).toISOString(),before:number(m.points_before),after:number(m.points_after)
   })).sort((a,b)=>b.date.localeCompare(a.date));
   data.tournaments=(h.tournament_matches||[]).map(m=>({place:number(m.placement),matches:m.matches.length}));
  }catch{console.warn('Historique indisponible')}
+ await matchFeed(api,team,prior,history,data);
  return data;
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
