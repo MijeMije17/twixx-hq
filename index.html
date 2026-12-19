@@ -4147,8 +4147,16 @@ async function prSync(force=false){
  if(!USER||document.hidden||prBusy||(!force&&Date.now()-prLast<900000))return;
  prBusy=true;prLast=Date.now();prPaint();const had=!!premier;
  try{
- const r=await fetch('https://raw.githubusercontent.com/MijeMije17/twixx-hq/premier-data/premier.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
- if(!r.ok)throw Error();const d=await r.json();if(!prValid(d))throw Error();
+ let d;
+ for(const url of ['https://raw.githubusercontent.com/MijeMije17/twixx-hq/premier-data/premier.json','https://api.github.com/repos/MijeMije17/twixx-hq/contents/premier.json?ref=premier-data']){
+  try{
+   const r=await fetch(url,{cache:'no-store',credentials:'omit',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(8000)});
+   if(!r.ok)continue;
+   const candidate=await r.json();
+   if(prValid(candidate)){d=candidate;break}
+  }catch{}
+ }
+ if(!d)throw Error();
  if(!premier||Date.parse(d.updated)>=Date.parse(premier.updated))premier=d;
  try{localStorage.setItem(prKey,JSON.stringify(premier))}catch{}prError=false
  }catch{prError=true}finally{prBusy=false;if(!had&&premier&&S.view==='dash'&&!document.querySelector('dialog[open]'))render(1);else prPaint()}
