@@ -1730,6 +1730,11 @@ body.on-dash #app .dsh-grid.prFour{grid-template-columns:repeat(2,minmax(0,1fr))
 .feedLine{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 #app .finder select{min-width:145px;max-width:100%}
 @media(max-width:760px){.feedInfo{gap:7px}.feedInfo>span{width:100%}.feedInfo small{margin-left:0;margin-right:auto}#app .finder #playerFilter{flex:1}#app .mx summary:has(.feedMark,.feedLine){display:flex;flex-wrap:wrap;gap:8px}#app .finder input{width:100%;min-width:140px}}
+</style><style>.rkLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.rkLine>*{min-width:0;max-width:100%}.rkSwitch button[aria-pressed=true]{border-color:var(--r);color:var(--t);background:color-mix(in srgb,var(--r) 16%,var(--p))}.rkBox{padding:18px 20px;margin:0 0 16px;background:var(--p);border:1px solid var(--bd);border-radius:12px;min-width:0;font-variant-numeric:tabular-nums}.rkBox h3{margin:0 0 10px}.rkBox summary{cursor:pointer;font-weight:600}.rkBox small,.rkGroup span{color:var(--m)}.rkNote{margin:0 0 18px}.rkNumbers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.rkNumbers strong{display:block;font-size:26px;line-height:1.32}.rkNumbers div:first-child strong{color:var(--ok)}.rkSplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.rkBox button.rkGroup{display:grid;grid-template-columns:1fr 1fr 1fr 48px 75px;width:100%;text-align:right;background:none;border:0;border-top:1px solid var(--bd);align-items:center;padding:11px 0;gap:8px;font-size:13px;border-radius:0}.rkGroup:hover b,.rkBox a{color:var(--r)}.rkGroup b:first-child{text-align:left}.rkGroup i,.rkGroup em{height:5px;border-radius:3px;display:block;background:var(--bd)}.rkGroup em{background:var(--ok)}.rkScroll{overflow:auto;margin-bottom:10px}.rkScroll :is(th,td){white-space:nowrap}.rkGo{display:block;font-size:12px;padding:4px 8px;margin:8px 0}#rkSetup{overflow-wrap:anywhere}#rkSetup input[type=checkbox]{width:auto}#rkSetup summary{margin:0}#rkSetup[open] summary{margin-bottom:16px}
+@media(max-width:1100px){.rkSplit{display:block}}@media(max-width:720px){.rkNumbers{grid-template-columns:repeat(2,1fr)}.rkNumbers div:first-child{grid-column:span 2}.rkBox{padding:14px}.rkLine select{flex:1 1 43%;width:43%}.rkBox button.rkGroup{grid-template-columns:1fr 1fr 45px 64px;font-size:12px}.rkGroup i{display:none}.rkSwitch button{flex:1;padding:9px 5px;font-size:13px}}
+@media(max-width:720px){
+.rkScroll table,.rkScroll tbody{display:block;width:100%;min-width:0}.rkScroll thead{display:none}.rkScroll tr{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:6px 3px;padding:12px 0;border-top:1px solid var(--bd)}.rkScroll tr td{border:none;text-align:left;padding:0;white-space:normal;font-size:12px}.rkScroll td:nth-child(1){grid-column:span 2;color:var(--m)}.rkScroll td:nth-child(10){grid-column:span 2;grid-area:1/3/2/5;text-align:right;color:var(--m)}.rkScroll td:nth-child(5){text-align:right;white-space:nowrap}.rkScroll td:nth-child(n+6):nth-child(-n+9){color:var(--m);font-size:11px}.rkScroll td:nth-child(6):before{content:'K/D '}.rkScroll td:nth-child(7):before{content:'ADR '}.rkScroll td:nth-child(8):before{content:'ACS '}.rkScroll td:nth-child(9):before{content:'HS '}.rkScroll td:nth-child(9){text-align:right}
+}
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -2343,7 +2348,7 @@ roster(){if(isGuest())return rosterG();const q=(window.RQ||'').toLowerCase(),nz=
  return`<h2>Roster</h2>${hint('roster','À quoi sert cet onglet ?','Il décrit <b>ton équipe</b> : joueurs, staff, agents maîtrisés et performances.<br>1. Les onglets <b>Joueurs</b>, <b>Remplaçants</b> et <b>Staff</b> séparent l’équipe alignée, le banc et l’encadrement. Dans <b>Joueurs</b>, le bloc <b>Équipe active</b> montre les 5 joueurs alignés et t’avertit s’il manque un rôle ou si le roster n’est pas à 5.<br>2. <b>+ Joueur</b> ajoute un joueur (pseudo, rôle, agents avec niveau de 1 à 5). Le <b>→ Actif / Remplaçant</b> change son statut.<br>3. Utilise la recherche, les filtres et les tris pour retrouver quelqu’un, et <b>Vue compacte</b> pour réduire les fiches.<br>Les points forts et faibles sont calculés automatiquement à partir des stats des matchs (3 matchs minimum).')}
  ${RTB}
  ${RT=='s'?`<div class="g" style="margin-bottom:22px">${S.staff.map(m=>`<div class="c" style="border-left-color:#f1ede6"><b class="pn">${esc(m.name)}</b> <span class="tag">${esc(m.role)}</span><div class="m">Dispo : ${esc(m.dispo)||'—'}<br>Notes : ${esc(m.notes)||'—'}</div><div class="row" style="margin:8px 0 0"><button onclick="A.editSt('${m.id}')">Modifier</button><button class="x" onclick="A.delSt('${m.id}')">Retirer</button></div></div>`).join('')||'<div class="c m">Aucun membre du staff. Ajoutez coach, analyste, manager…</div>'}</div>`:`<div class="row"><input id="rq" placeholder="Rechercher joueur/agent" value="${esc(window.RQ)}" oninput="RQ=this.value;render(1)"><select onchange="RFR=this.value;render(1)"><option value="">Tous les rôles</option>${['Duelist','Initiator','Controller','Sentinel','Flex'].map(r=>`<option ${r==RFR?'selected':''}>${r}</option>`).join('')}</select><select onchange="window.RFN=this.value;render(1)"><option value="">Toutes les fonctions</option>${Object.keys(FNL).map(k=>`<option value="${k}" ${window.RFN==k?'selected':''}>${FNL[k][0]} ${FNL[k][1]}</option>`).join('')}</select><select onchange="RSO=this.value;render(1)"><option value="">Ordre manuel</option><option value="n" ${RSO=='n'?'selected':''}>Nom A → Z</option><option value="k" ${RSO=='k'?'selected':''}>K/D décroissant</option><option value="r" ${RSO=='r'?'selected':''}>Régularité</option><option value="f" ${RSO=='f'?'selected':''}>Forme récente</option><option value="o" ${RSO=='o'?'selected':''}>Rôle (IGL en premier)</option></select><button onclick="RCOMP=!RCOMP;try{localStorage.teamops_rcomp=RCOMP?1:0}catch(e){}render(1)">${RCOMP?'Vue détaillée':'Vue compacte'}</button><span class="m">${L.length}/${RT=='r'?nrep:act.length} joueur(s) affiché(s)</span>${RFR||RSO||q||window.RFN?'<button onclick="A.rfr()">Réinitialiser</button>':''}</div><div class="g">${L.map(p=>{const st=S.matches.flatMap(m=>(m.stats||[]).filter(s=>norm(s.n)==norm(p.name)&&s.k!=null)),k=st.reduce((s,x)=>s+(+x.k||0),0),d=st.reduce((s,x)=>s+(+x.d||0),0);if(RCOMP)return rcard(p,k,d,st);
- return`<div class="c rc${RCOL[p.id]?' rc-min':''}" style="border-left-color:${RC[RM[p.main]]||'#8d93a5'}">${rcBtn(p)}${av(p,40)}<b class="pn">${esc(p.name)}</b>${USER&&norm(p.name)==norm(USER.name)?' <span class="tag" style="color:var(--ok)">Toi</span>':''} <span class="tag">${p.active?'Actif':'Remplaçant'}</span>${roleBadges(p)}<div class="m">Style : ${esc(p.style)||'—'} · Com ${p.comm}/5 · ${(()=>{const L=ser(p.name,'',''),r=regOf(L);return r==null?`Régularité ${p.reg}/5 <span class="tag" title="Valeur saisie à la main : il faut 3 matchs avec stats pour le calcul automatique">manuel · ${L.length}/3 matchs</span>`:`Régularité ${r}/100 <b style="color:${regTier(r)[2]}">${regTier(r)[1]}</b> <span class="tag" title="100 − 75 % de l’écart moyen autour du K/D médian, calculé sur ${L.length} match(s) avec stats parmi ${S.matches.length}, tous types confondus (Practice, Tournoi, Playoff, Compétition)">auto · ${L.length}/${S.matches.length} matchs, tous types</span>`})()} · Dispo : ${esc(p.dispo)||'—'}</div>
+ return`<div class="c rc${RCOL[p.id]?' rc-min':''}" style="border-left-color:${RC[RM[p.main]]||'#8d93a5'}">${rcBtn(p)}${av(p,40)}<b class="pn">${esc(p.name)}</b>${USER&&norm(p.name)==norm(USER.name)?' <span class="tag" style="color:var(--ok)">Toi</span>':''} <span class="tag">${p.active?'Actif':'Remplaçant'}</span>${rkLink(p.name)}${roleBadges(p)}<div class="m">Style : ${esc(p.style)||'—'} · Com ${p.comm}/5 · ${(()=>{const L=ser(p.name,'',''),r=regOf(L);return r==null?`Régularité ${p.reg}/5 <span class="tag" title="Valeur saisie à la main : il faut 3 matchs avec stats pour le calcul automatique">manuel · ${L.length}/3 matchs</span>`:`Régularité ${r}/100 <b style="color:${regTier(r)[2]}">${regTier(r)[1]}</b> <span class="tag" title="100 − 75 % de l’écart moyen autour du K/D médian, calculé sur ${L.length} match(s) avec stats parmi ${S.matches.length}, tous types confondus (Practice, Tournoi, Playoff, Compétition)">auto · ${L.length}/${S.matches.length} matchs, tous types</span>`})()} · Dispo : ${esc(p.dispo)||'—'}</div>
  ${chips(p)}${(()=>{const a=autoSW(p);return`<div class="m" style="margin-bottom:4px">Points forts / faibles <span class="tag" title="Calculés automatiquement à partir des stats des matchs, comparées à la moyenne de l’équipe">auto</span>${a.wait?` · en attente de stats (${a.n}/3 matchs)`:` · ${a.n} match(s)`}</div>${a.wait?'':`<div class="ok swg">${swList(a.ok,'+')||'<span class="m">Aucun point fort marquant vs équipe.</span>'}</div><div class="bad swg">${swList(a.ko,'−')||'<span class="m">Aucun point faible marquant vs équipe.</span>'}</div>`}`})()}${formeHtml(p)}<div class="m"><span class="ok">+</span> <span class="m">Coach :</span> ${esc(p.str)||'—'}<br><span class="bad">−</span> <span class="m">Coach :</span> ${esc(p.weak)||'—'}<br>Perf : ${st.length?`${st.length}/${S.matches.length} match(s) avec stats, K/D ${d?(k/d).toFixed(2):'—'}`:'données insuffisantes'}<br>Notes : ${esc(p.notes)}</div>
  <div class="row" style="margin:8px 0 0"><button onclick="A.editP('${p.id}')">Modifier</button><button onclick="A.act('${p.id}')">${p.active?'→ Remplaçant':'→ Actif'}</button>${!RFR&&!RSO&&!q&&!window.RFN?`<button onclick="A.mv('${p.id}',-1)" title="Monter">↑</button><button onclick="A.mv('${p.id}',1)" title="Descendre">↓</button>`:''}<button class="x" onclick="A.delP('${p.id}')">Suppr.</button></div></div>`}).join('')||(RT=='r'?'<div class="c m">Aucun remplaçant. Passe un joueur en remplaçant avec « → Remplaçant » depuis l’onglet Joueurs.</div>':'<div class="c m">Aucun joueur actif. Clique « + Joueur » ou charge la démo (page Données).</div>')}</div>`}`},
 gen(){if(!window.GT)window.GT='mine';
@@ -2696,7 +2701,8 @@ function render(keep){mergeGames();if(['prep','opps','cmp'].includes(S.view)){S.
  $('asb').innerHTML=USER&&USER.as?`<span>👁 ${USER.self?'Vue joueur (ton compte)':'Vue de <b>'+esc(USER.name)+'</b>'}</span><button class="p" onclick="A.viewBack()">${USER.self?'↩ Repasser en admin':'↩ Retour à mon profil'}</button>`:'';
 
  if(USER)queueMicrotask(()=>prSync());
- const body=(S.view==='dash'?'<div id="prPanel">'+prView()+'</div>':'')+(['stats','matches'].includes(S.view)?feedInfo():'')+V[S.view]().replace(/<h2>.*?<\/h2>/,'');
+ const scope=['stats','matches'].includes(S.view);
+ const body=(S.view==='dash'?'<div id="prPanel">'+prView()+'</div>'+rkLink(USER?.name||''):'')+(S.view==='roster'?rkSetup():'')+(scope?rkNav():'')+(scope&&rk.on?rkView():(scope?feedInfo():'')+V[S.view]().replace(/<h2>.*?<\/h2>/,''));
  $('app').innerHTML=`<header class="ph ${S.view=="dash"?"summit":""}"><div><div class="bc">${esc(S.name)}${cg?' / '+cg:''}</div><h2><i>${cur[2]}</i>${cur[1]}</h2><div class="m">${cur[3]}</div></div>${S.view=='dash'?skyChoice():''}</header><div class="pb${keep?'':' in'}">${body}</div>`;
  if(!canEdit())document.querySelectorAll('#app [onchange*="A.tg"],#app [onchange*="A.pn"],#nm,#pw,#pl,#pg').forEach(e=>e.disabled=true);
  if(keep)scrollTo(0,y);
@@ -4136,6 +4142,87 @@ function heatCell(r,x,rows){
 }
 
 
+const rkNames=['MijeMije','Nawak','Ratatar','Lipton','Clem9','Axton','Nwadekajou','Rainout'];
+let rk={on:false,name:'',period:'',map:'',agent:'',limit:20};
+function rkList(){return (premier?.ranked||[]).filter(p=>rkNames.includes(p.alias)&&Array.isArray(p.games))}
+function rkSet(k,v){
+ rk[k]=v;rk.limit=20;
+ if(k==='name'){rk.map=rk.agent=rk.period=''}
+ render(1)
+}
+function rkOpen(i){rk.on=true;rk.name=rkNames[i];rk.map=rk.agent=rk.period='';rk.limit=20;go('stats')}
+function rkLink(name){
+ const i=rkNames.findIndex(a=>norm(a)===norm(name));
+ return i>=0&&rkList().some(p=>p.alias===rkNames[i])?`<button class="rkGo" onclick="rkOpen(${i})">Stats classées ↗</button>`:''
+}
+function rkSetup(){
+ if(!isAdmin())return '';
+ return `<details id="rkSetup" class="rkBox" ontoggle="if(!this.open){$('rkID').value='';$('rkOK').checked=false}"><summary>Associer un Riot ID · Compétitif</summary>
+ <p>Choisis un joueur EU et saisis son Riot ID. Il reste dans ce champ jusqu’à la copie. Seuls son pseudo Twixx et ses résultats classés seront publiés.</p>
+ <div class="rkLine"><select id="rkAlias" aria-label="Pseudo Twixx" onchange="$('rkKey').textContent='TWIXX_RANKED_'+this.value.toUpperCase();$('rkOK').checked=false;$('rkID').value='';$('rkMsg').textContent=''">${rkNames.map(n=>`<option value="${n}">${n}${rkList().some(p=>p.alias===n)?' · lié':''}</option>`).join('')}</select>
+ <input id="rkID" type="password" maxlength="36" placeholder="Pseudo#TAG" aria-label="Riot ID complet" autocomplete="new-password" spellcheck="false"></div>
+ <label><input id="rkOK" type="checkbox"> Ce joueur accepte la publication de ses statistiques par partie, solo et groupe compris, sous son pseudo Twixx.</label>
+ <p>Dans les <a href="https://github.com/MijeMije17/twixx-hq/settings/secrets/actions" target="_blank" rel="noopener noreferrer">secrets GitHub Actions ↗</a>, crée ou modifie le secret <strong id="rkKey">TWIXX_RANKED_MIJEMIJE</strong>. Colle la valeur copiée ci-dessous dans « Secret » puis enregistre.</p>
+ <div class="rkLine"><button onclick="rkCopy()">Copier la valeur privée</button><span id="rkMsg" role="status"></span></div>
+ <small>Import toutes les 30 min environ. Pour retirer un profil, remplace sa valeur par <b>off</b>. Les relevés précédents peuvent rester dans l’historique public GitHub.</small></details>`
+}
+async function rkCopy(){
+ const id=$('rkID').value.trim(),msg=$('rkMsg');
+ if(!isAdmin()||!$('rkOK').checked){msg.textContent='Confirme d’abord l’accord du joueur.';return}
+ if(!/^[^#\r\n/]{3,30}#[\p{L}\d]{3,5}$/u.test(id)){msg.textContent='Format attendu Pseudo#TAG';return}
+ try{await navigator.clipboard.writeText('PUBLIC:'+id);$('rkID').value='';$('rkOK').checked=false;msg.textContent='Valeur copiée. Colle-la dans '+$('rkKey').textContent+'.'}
+ catch{msg.textContent='Copie bloquée. Autorise le presse-papiers pour ce site.'}
+}
+function rkNav(){
+ return `<div class="rkLine rkSwitch"><button aria-pressed="${!rk.on}" onclick="rkSet('on',false)">Équipe Twixx</button><button aria-pressed="${rk.on}" onclick="rkSet('on',true)">Compétitif perso</button></div>`
+}
+function rkSummary(g){
+ const sum=(key,set=g)=>set.reduce((n,x)=>n+x[key],0);
+ function rate(key,den,mul=1){
+  const valid=g.filter(x=>x[key]!=null&&(den==='rounds'||x[den]!=null));
+  const n=den==='rounds'?sum('w',valid)+sum('l',valid):sum(den,valid);
+  return n?Math.round(mul*sum(key,valid)/n)+(mul===100?' %':''):'—'
+ }
+ const k=sum('k'),d=sum('d'),a=sum('a'),wins=g.filter(x=>x.w>x.l).length,loss=g.filter(x=>x.l>x.w).length;
+ return {wins,loss,wr:Math.round(100*wins/g.length)+' %',kd:d?(k/d).toFixed(2):'—',kda:k+' / '+d+' / '+a,adr:rate('damage','rounds'),acs:rate('score','rounds'),hs:rate('head','shots',100)}
+}
+function rkView(){
+ const profiles=rkList(),p=profiles.find(x=>x.alias===rk.name)||profiles.find(x=>norm(x.alias)===norm(USER?.name||''))||profiles[0];
+ const refresh=`<button onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Actualiser'}</button>`;
+ if(!p)return `<div class="rkBox">Aucun relevé personnel disponible. ${refresh}</div>`+rkSetup();
+ rk.name=p.alias;
+ const all=p.games,distinct=fn=>[...new Set(all.map(fn).filter(Boolean))];
+ const periods=[['','Tout l’historique'],['recent','20 derniers matchs'],['month','30 derniers jours'],...distinct(x=>x.date.slice(0,4)).map(y=>[y,'Année '+y]),...distinct(x=>x.act.split('A')[0]).map(y=>[y,'Saison '+y]),...distinct(x=>x.act).map(y=>[y,'Acte '+y])];
+ const select=(key,label,options)=>`<select aria-label="${label}" id="rk_${key}" onchange="rkSet('${key}',this.value)">${options.map(([v,t])=>`<option value="${esc(v)}" ${rk[key]===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+ const filter=(key,label)=>select(key,label,[['',label],...distinct(x=>x[key]).sort().map(v=>[v,v])]);
+ const q=rk.period,g=(q==='recent'?all.slice(0,20):all).filter(x=>(!q||q==='recent'||(q==='month'?x.time>=Date.now()-30*86400000:x.date.slice(0,4)===q||x.act===q||x.act.split('A')[0]===q))&&(!rk.map||x.map===rk.map)&&(!rk.agent||x.agent===rk.agent));
+ const date=x=>x.date.split('-').reverse().join('/');
+ let html=`<div class="rkLine">${select('name','Joueur',profiles.map(x=>[x.alias,x.alias]))}${select('period','Période',periods)}${filter('map','Toutes les maps')}${filter('agent','Tous les agents')}${refresh}</div>
+ <div class="m rkNote">${g.length?plural(g.length,'match')+' · '+date(g.at(-1))+' – '+date(g[0])+' · ':''}Historique HenrikDev potentiellement incomplet · ${prError||p.stale?'Dernier relevé disponible':'Mis à jour le'} ${prDate(p.updated)}</div>`;
+ if(!g.length)return html+'<div class="rkBox">Aucun match sur cette sélection. <button onclick="rkSet(\'name\',rk.name)">Effacer les filtres</button></div>'+rkSetup();
+ const r=rkSummary(g);
+ html+=`<div class="rkBox rkNumbers">${[['Victoires',r.wr,r.wins+' V · '+r.loss+' D'+(g.length>r.wins+r.loss?' · '+(g.length-r.wins-r.loss)+' N':'')],['K/D',r.kd,r.kda],['ADR',r.adr,'Dégâts / round'],['ACS',r.acs,'Score / round'],['HS',r.hs,'Tirs à la tête']].map(([label,v,h])=>`<div><small>${label}</small><strong>${v}</strong><small>${h}</small></div>`).join('')}</div>`;
+ function group(key,title){
+  const groups=new Map();
+  for(const x of g){if(!groups.has(x[key]))groups.set(x[key],[]);groups.get(x[key]).push(x)}
+  const entries=[...groups].sort((a,b)=>b[1].length-a[1].length);
+  return `<section class="rkBox"><h3>${title}</h3>${entries.map(([v,list],i)=>{
+    const s=rkSummary(list);
+    return (i===4?'<details><summary>Voir la suite</summary>':'')+`<button class="rkGroup" value="${esc(v)}" onclick="rkSet('${key}',this.value)"><b>${esc(v)}</b><span>${plural(list.length,'match')}</span><i><em style="width:${s.wr.replace(' ','')}"></em></i><b>${s.wr}</b><span>${s.kd} K/D</span></button>`
+  }).join('')}${entries.length>4?'</details>':''}</section>`
+ }
+ if(S.view==='stats')html+='<div class="rkSplit">'+group('agent','Agents')+group('map','Maps')+'</div>';
+ const limit=S.view==='stats'?5:rk.limit;
+ return html+`<section class="rkBox"><h3>${S.view==='stats'?'Dernières parties':'Parties classées'}</h3>
+ <div class="rkScroll"><table><thead><tr>${['Date','Map','Score','Agent','K / D / A','K/D','ADR','ACS','HS','Acte'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>
+ ${g.slice(0,limit).map(x=>{
+ const s=rkSummary([x]);
+ return `<tr><td>${date(x)}</td><td><b>${esc(x.map)}</b></td><td class="${x.w>x.l?'ok':x.w<x.l?'bad':''}"><b>${x.w} – ${x.l}</b></td><td>${esc(x.agent)}</td><td>${s.kda}</td><td>${s.kd}</td><td>${s.adr}</td><td>${s.acs}</td><td>${s.hs}</td><td>${esc(x.act||'—')}</td></tr>`
+ }).join('')}</tbody></table></div>
+ ${g.length>limit?(S.view==='stats'?`<button onclick="go('matches')">Voir les ${g.length} parties →</button>`:`<button onclick="rk.limit+=20;render(1)">Afficher la suite · ${g.length-limit} restantes</button>`):''}</section>`+rkSetup()
+}
+
+
 let premier=null,prBusy=false,prError=false,prLast=0;
 // Rebuild the read-only match overlay from the original entries on every new feed.
 let playerFilter='',apiOnly=false;
@@ -4222,8 +4309,8 @@ async function prSync(force=false){
  }
  if(!d)throw Error();
  if(!premier||Date.parse(d.updated)>=Date.parse(premier.updated))premier=d;
- try{localStorage.setItem(prKey,JSON.stringify(premier))}catch{}prError=false
- }catch{prError=true}finally{prBusy=false;if(premier&&USER&&(force||previous!==premier.updated)&&!document.querySelector('dialog[open]'))render(1);else prPaint()}
+ try{localStorage.setItem(prKey,JSON.stringify({...premier,ranked:[]}))}catch{}prError=false
+ }catch{prError=true}finally{prBusy=false;if((premier||force)&&USER&&!$('rkSetup')?.open&&(force||previous!==premier?.updated)&&!document.querySelector('dialog[open]'))render(1);else prPaint()}
 }
 setInterval(()=>prSync(),900000);
 document.addEventListener('visibilitychange',()=>prSync());
