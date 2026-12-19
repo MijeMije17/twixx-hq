@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "teamId": "20f3fcaa-a725-47e1-ac34-4b64d0fbb599",
+  "team": "Twixx",
+  "tag": "Twixx",
+  "region": "eu",
+  "seasonId": "08d281c5-4426-3aaa-3316-ebaf5f2c858a",
+  "season": "ACT VI",
+  "enrolled": false,
+  "promoted": false,
+  "provisional": false,
+  "conference": "EU_FRANCE",
+  "division": 13,
+  "points": 125,
+  "rank": 64,
+  "wins": 1,
+  "losses": 1,
+  "matches": 2,
+  "roundsWon": 23,
+  "roundsLost": 16,
+  "size": 7,
+  "players": [
+    "MijeMije",
+    "Clem9",
+    "Axton",
+    "nwadekajou",
+    "LIPTON828",
+    "NawaK",
+    "ratatar"
+  ],
+  "history": [
+    {
+      "date": "2026-10-24T18:37:00.542Z",
+      "before": 100,
+      "after": 125
+    },
+    {
+      "date": "2026-10-22T17:00:11.212Z",
+      "before": 0,
+      "after": 100
+    }
+  ],
+  "tournaments": [],
+  "previous": [
+    {
+      "season": "ACT V",
+      "wins": 0,
+      "losses": 0,
+      "points": 0
+    }
+  ],
+  "updated": "2026-12-19T12:37:20.649Z"
+}
