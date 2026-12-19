@@ -36,17 +36,24 @@ export async function ranked(api,members,prior,env=process.env,status={}){
  for(const alias of aliases){
   const secret=env['TWIXX_RANKED_'+alias.toUpperCase()]?.trim()||'';
   if(secret.toLowerCase()==='off'){status[alias]='off';continue}
-  const member=members[alias];
+  let member=members[alias];
   const old=prior?.ranked?.find(p=>p.alias===alias);
   let route;
   if(member)route='v1/by-puuid/stored-matches/eu/'+member;
   else if(alias==='Rainout'&&secret){
    const id=/^(?:PUBLIC:)?([^#\r\n/]{3,30})\s*#\s*([\p{L}\d]{3,5})$/u.exec(secret);
    if(!id||!id[1].trim()||/^\.+$/.test(id[1].trim())){status[alias]='format';continue}
-   route='v1/stored-matches/eu/'+encodeURIComponent(id[1].trim())+'/'+encodeURIComponent(id[2]);
+   route='v2/account/'+encodeURIComponent(id[1].trim())+'/'+encodeURIComponent(id[2]);
   }else if(alias==='Rainout'){status[alias]='missing';continue}
   try{
    if(!route)throw Error('roster');
+   if(!member){
+    const account=await api(route);
+    if(account?.region?.toLowerCase()!=='eu'){status[alias]='region';continue}
+    if(!/^[a-f0-9-]{36}$/i.test(account.puuid))throw Error();
+    member=account.puuid;
+    route='v1/by-puuid/stored-matches/eu/'+member;
+   }
    const batch=await api(route+'?mode=competitive');
    const games=rows(batch,member);
    if(batch.length&&!games.length)throw Error();

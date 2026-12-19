@@ -4158,7 +4158,7 @@ function rkLink(name){
 function rkSetup(){
  if(!isAdmin())return '';
  const states=premier?.rankedStatus||{};
- const labels={off:'Désactivé',format:'Format invalide · Pseudo#TAG attendu',missing:'Riot ID à ajouter',roster:'Absent du relevé Premier',unknown:'Compte EU introuvable',limit:'Quota atteint · nouvel essai automatique',error:'Service indisponible · nouvel essai automatique',empty:'Aucun match classé disponible'};
+ const labels={off:'Désactivé',format:'Format invalide · Pseudo#TAG attendu',missing:'Riot ID à ajouter',roster:'Absent du relevé Premier',region:'Compte hors EU',unknown:'Compte ou historique EU introuvable',limit:'Quota atteint · nouvel essai automatique',error:'Service indisponible · nouvel essai automatique',empty:'Aucun match classé disponible'};
  const list=rkList(),count=list.filter(p=>!p.stale).length;
  return `<details id="rkSetup" class="rkBox"><summary>Profils compétitifs · ${count}/8 synchronisés</summary>
  <p class="m">Les comptes de l’effectif Premier sont reliés automatiquement. Dernier relevé · ${premier?prDate(premier.updated):'en attente'}</p>
@@ -4166,7 +4166,7 @@ function rkSetup(){
  const p=list.find(x=>x.alias===alias),state=states[alias];
  return `<div class="rkState"><b>${alias}</b><span class="${p&&!p.stale?'ok':'m'}">${labels[state]||(p?plural(p.games.length,'match'):'En attente du relevé')}</span></div>`
  }).join('')}
- ${['missing','format','unknown'].includes(states.Rainout)?`<p><b>Ajouter Rainout</b> · Il ne figure pas dans l’effectif Premier. Dans GitHub, crée ou modifie le secret <code>TWIXX_RANKED_RAINOUT</code>. Sa valeur est simplement son Riot ID complet <b>Pseudo#TAG</b>.</p>
+ ${['missing','format','unknown','region'].includes(states.Rainout)?`<p><b>Ajouter Rainout</b> · Il ne figure pas dans l’effectif Premier. Dans GitHub, crée ou modifie le secret <code>TWIXX_RANKED_RAINOUT</code>. Sa valeur est simplement son Riot ID complet <b>Pseudo#TAG</b>.</p>
  <div class="rkLine"><button onclick="navigator.clipboard.writeText('TWIXX_RANKED_RAINOUT').then(()=>this.textContent='Nom copié').catch(()=>this.textContent='Sélectionne le nom ci-dessus')">Copier le nom du secret</button>
  <a href="https://github.com/MijeMije17/twixx-hq/settings/secrets/actions${states.Rainout==='missing'?'/new':''}" target="_blank" rel="noopener noreferrer">Ouvrir GitHub ↗</a></div>`:''}
  <p class="m">Import environ toutes les 30 min. Pour le lancer maintenant, ouvre <a href="https://github.com/MijeMije17/twixx-hq/actions/workflows/premier.yml" target="_blank" rel="noopener noreferrer">Premier Twixx ↗</a> et clique sur « Run workflow ». Reviens ici une fois terminé.</p>
