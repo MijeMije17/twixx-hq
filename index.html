@@ -1783,7 +1783,7 @@ html[data-sky] #nav a.on i{transform:scale(1.05)}
 @media(max-height:735px){html[data-sky] body:not(.mob):not(.navcol) #nav a{padding:2px 10px}html[data-sky] body:not(.mob) #nav{padding-top:10px;padding-bottom:8px}html[data-sky] body:not(.mob) #nav h1{padding-bottom:10px;margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.sigArt:before{display:none}html{scroll-behavior:auto}}
 
-</style></head><body>
+</style><style>.rkFresh{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;font-size:13px;margin:0 0 16px}.rkFresh span{color:var(--m)}.rkFresh a{margin-left:auto;color:var(--r)}.rkScroll td small{color:var(--m)}</style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
 /* ===== DONNÉES DE RÉFÉRENCE (à mettre à jour si le jeu évolue) : [rôle D/I/C/S, complexe(1)] ===== */
@@ -4341,7 +4341,7 @@ function rkSetup(){
  ${['missing','format','unknown','region'].includes(states.Rainout)?`<p><b>Ajouter Rainout</b> · Il ne figure pas dans l’effectif Premier. Dans GitHub, crée ou modifie le secret <code>TWIXX_RANKED_RAINOUT</code>. Sa valeur est simplement son Riot ID complet <b>Pseudo#TAG</b>.</p>
  <div class="rkLine"><button onclick="navigator.clipboard.writeText('TWIXX_RANKED_RAINOUT').then(()=>this.textContent='Nom copié').catch(()=>this.textContent='Sélectionne le nom ci-dessus')">Copier le nom du secret</button>
  <a href="https://github.com/MijeMije17/twixx-hq/settings/secrets/actions${states.Rainout==='missing'?'/new':''}" target="_blank" rel="noopener noreferrer">Ouvrir GitHub ↗</a></div>`:''}
- <p class="m">Import environ toutes les 30 min. Pour le lancer maintenant, ouvre <a href="https://github.com/MijeMije17/twixx-hq/actions/workflows/premier.yml" target="_blank" rel="noopener noreferrer">Premier Twixx ↗</a> et clique sur « Run workflow ». Reviens ici une fois terminé.</p>
+ <p class="m">Import prévu toutes les 15 min, selon la disponibilité de GitHub. ${premier?.lastScheduled?'Dernier passage automatique le '+prDate(premier.lastScheduled)+'.':'Aucun passage automatique confirmé.'} Pour le lancer maintenant, ouvre <a href="https://github.com/MijeMije17/twixx-hq/actions/workflows/premier.yml" target="_blank" rel="noopener noreferrer">Premier Twixx ↗</a> et clique sur « Run workflow ». Reviens ici une fois terminé.</p>
  <button onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Relire le dernier relevé'}</button>
  ${prError?'<span role="status"> Lecture impossible, réessaie plus tard.</span>':''}
  <details style="margin-top:14px"><summary>Retirer un profil</summary><p>Dans les <a target="_blank" rel="noopener noreferrer" href="https://github.com/MijeMije17/twixx-hq/settings/secrets/actions">secrets GitHub ↗</a>, crée ou modifie TWIXX_RANKED_ suivi du pseudo Twixx en majuscules et saisis <b>off</b>. Les anciens relevés peuvent rester dans l’historique public.</p></details></details>`
@@ -4360,9 +4360,17 @@ function rkSummary(g){
  const k=sum('k'),d=sum('d'),a=sum('a'),wins=g.filter(x=>x.w>x.l).length,loss=g.filter(x=>x.l>x.w).length;
  return {wins,loss,wr:Math.round(100*wins/g.length)+' %',kd:d?(k/d).toFixed(2):'—',kda:k+' / '+d+' / '+a,adr:rate('damage','rounds'),acs:rate('score','rounds'),hs:rate('head','shots',100)}
 }
+function rkFresh(p){
+ const last=p.games[0],late=Date.now()-Date.parse(p.updated)>45*60000;
+ const issue=prError?'Lecture impossible · dernier relevé conservé':p.stale?'HenrikDev indisponible pour ce joueur':late?'Import en retard':'';
+ return `<div class="rkFresh" role="status">${last?'<b>Dernier match classé · '+esc(last.map)+' '+last.w+'–'+last.l+' · '+prDate(last.time)+'</b>':''}<span>Relevé du ${prDate(p.updated)}</span>
+ ${issue?'<strong class="bad">'+issue+'</strong>':''}
+ ${prRead?'<span>'+prRead+'</span>':''}
+ ${isAdmin()?'<a href="https://github.com/MijeMije17/twixx-hq/actions/workflows/premier.yml" target="_blank" rel="noopener noreferrer" title="Dans GitHub, clique sur Run workflow pour demander un nouvel import">Lancer un import sur GitHub ↗</a>':''}</div>`
+}
 function rkView(){agiLoad();
  const profiles=rkList(),p=profiles.find(x=>x.alias===rk.name)||profiles.find(x=>norm(x.alias)===norm(USER?.name||''))||profiles[0];
- const refresh=`<button onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Actualiser'}</button>`;
+ const refresh=`<button onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Relire le relevé'}</button>`;
  if(!p)return `<div class="rkBox">Aucun relevé personnel disponible. ${refresh}</div>`+rkSetup();
  rk.name=p.alias;
  const all=p.games,distinct=fn=>[...new Set(all.map(fn).filter(Boolean))];
@@ -4372,7 +4380,7 @@ function rkView(){agiLoad();
  const q=rk.period,g=(q==='recent'?all.slice(0,20):all).filter(x=>(!q||q==='recent'||(q==='month'?x.time>=Date.now()-30*86400000:x.date.slice(0,4)===q||x.act===q||x.act.split('A')[0]===q))&&(!rk.map||x.map===rk.map)&&(!rk.agent||x.agent===rk.agent));
  const date=x=>x.date.split('-').reverse().join('/');
  let html=`<div class="rkLine">${select('name','Joueur',profiles.map(x=>[x.alias,x.alias]))}${select('period','Période',periods)}${filter('map','Toutes les maps')}${filter('agent','Tous les agents')}${refresh}</div>
- <div class="m rkNote">${g.length?plural(g.length,'match')+' · '+date(g.at(-1))+' – '+date(g[0])+' · ':''}Historique HenrikDev potentiellement incomplet · ${prError||p.stale?'Dernier relevé disponible':'Mis à jour le'} ${prDate(p.updated)}</div>`;
+ <div class="m rkNote">${g.length?plural(g.length,'match')+' · '+date(g.at(-1))+' – '+date(g[0])+' · ':''}Historique HenrikDev potentiellement incomplet · heure de Paris</div>${rkFresh(p)}`;
  if(!g.length)return html+'<div class="rkBox">Aucun match sur cette sélection. <button onclick="rkSet(\'name\',rk.name)">Effacer les filtres</button></div>'+rkSetup();
  const r=rkSummary(g);
  html+=`<div class="rkBox rkNumbers">${[['Victoires',r.wr,r.wins+' V · '+r.loss+' D'+(g.length>r.wins+r.loss?' · '+(g.length-r.wins-r.loss)+' N':'')],['K/D',r.kd,r.kda],['ADR',r.adr,'Dégâts / round'],['ACS',r.acs,'Score / round'],['HS',r.hs,'Tirs à la tête']].map(([label,v,h])=>`<div><small>${label}</small><strong>${v}</strong><small>${h}</small></div>`).join('')}</div>`;
@@ -4391,13 +4399,13 @@ function rkView(){agiLoad();
  <div class="rkScroll"><table><thead><tr>${['Date','Map','Score','Agent','K / D / A','K/D','ADR','ACS','HS','Acte'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>
  ${g.slice(0,limit).map(x=>{
  const s=rkSummary([x]);
- return `<tr><td>${date(x)}</td><td><b>${esc(x.map)}</b></td><td class="${x.w>x.l?'ok':x.w<x.l?'bad':''}"><b>${x.w} – ${x.l}</b></td><td>${esc(x.agent)}</td><td>${s.kda}</td><td>${s.kd}</td><td>${s.adr}</td><td>${s.acs}</td><td>${s.hs}</td><td>${esc(x.act||'—')}</td></tr>`
+ return `<tr><td>${date(x)} <small>${prDate(x.time).slice(-5)}</small></td><td><b>${esc(x.map)}</b></td><td class="${x.w>x.l?'ok':x.w<x.l?'bad':''}"><b>${x.w} – ${x.l}</b></td><td>${esc(x.agent)}</td><td>${s.kda}</td><td>${s.kd}</td><td>${s.adr}</td><td>${s.acs}</td><td>${s.hs}</td><td>${esc(x.act||'—')}</td></tr>`
  }).join('')}</tbody></table></div>
  ${g.length>limit?(S.view==='stats'?`<button onclick="go('matches')">Voir les ${g.length} parties →</button>`:`<button onclick="rk.limit+=20;render(1)">Afficher la suite · ${g.length-limit} restantes</button>`):''}</section>`+rkSetup()
 }
 
 
-let premier=null,prBusy=false,prError=false,prLast=0;
+let premier=null,prBusy=false,prError=false,prLast=0,prRead='',prPendingRender=false;
 // Rebuild the read-only match overlay from the original entries on every new feed.
 let playerFilter='',apiOnly=false;
 const syncedRows=new WeakMap();
@@ -4452,7 +4460,7 @@ function feedInfo(){
 const prKey='twixx.premier.eu.v1';
 function prValid(d){return d?.schema===1&&d.team==='Twixx'&&d.tag==='Twixx'&&d.region==='eu'&&Number.isFinite(Date.parse(d.updated))&&['wins','losses','matches','points','roundsWon','roundsLost','size','division'].every(k=>Number.isSafeInteger(d[k])&&d[k]>=0)&&['history','players','previous','tournaments'].every(k=>Array.isArray(d[k]))}
 try{const d=JSON.parse(localStorage.getItem(prKey));if(prValid(d))premier=d}catch{}
-function prDate(s){return new Date(s).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function prDate(s){return new Date(s).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
 function prView(){
  const d=premier,refresh=`<button type="button" class="prRefresh" onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Actualiser'}</button>`;
  if(!d)return isAdmin()?`<aside class="prPending"><b>Twixx · Premier EU</b><span>${prBusy?'Lecture du relevé…':prError?'Aucun relevé disponible. Les chiffres ci-dessous proviennent des saisies locales.':'En attente du premier relevé.'}</span>${refresh}</aside>`:'';
@@ -4469,24 +4477,43 @@ function prView(){
 }
 function prPaint(){const e=$('prPanel');if(!e)return;const open=$('prMore')?.open;e.innerHTML=prView();if(open&&$('prMore'))$('prMore').open=true}
 async function prSync(force=false){
- if(!USER||document.hidden||prBusy||(!force&&Date.now()-prLast<900000))return;
- prBusy=true;prLast=Date.now();prPaint();const previous=premier?.updated;
+ if(!USER||document.hidden||prBusy||(!force&&Date.now()-prLast<120000))return;
+ prBusy=true;prLast=Date.now();prPaint();const previous=premier?.updated,missing=!premier?.ranked?.length,failed=prError;
+ prRead='';
  try{
  let d;
  for(const url of ['https://raw.githubusercontent.com/MijeMije17/twixx-hq/premier-data/premier.json','https://api.github.com/repos/MijeMije17/twixx-hq/contents/premier.json?ref=premier-data']){
   try{
-   const r=await fetch(url,{cache:'no-store',credentials:'omit',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(8000)});
+   const stamp=force?Date.now():Math.floor(Date.now()/120000);
+   const r=await fetch(url+(url.includes('?')?'&':'?')+'v='+stamp,{cache:'no-store',credentials:'omit',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(12000)});
    if(!r.ok)continue;
    const candidate=await r.json();
-   if(prValid(candidate)){d=candidate;break}
+   if(prValid(candidate)){
+    if(!d||Date.parse(candidate.updated)>Date.parse(d.updated))d=candidate;
+    if(Date.parse(d.updated)>=Date.now()-45*60000&&(!previous||Date.parse(d.updated)>=Date.parse(previous)))break
+   }
   }catch{}
  }
  if(!d)throw Error();
  if(!premier||Date.parse(d.updated)>=Date.parse(premier.updated))premier=d;
  try{localStorage.setItem(prKey,JSON.stringify({...premier,ranked:[]}))}catch{}prError=false
- }catch{prError=true}finally{prBusy=false;const open=$('rkSetup')?.open;if((premier||force)&&USER&&(force||previous!==premier?.updated)&&!document.querySelector('dialog[open]')){render(1);if(open&&$('rkSetup'))$('rkSetup').open=true}else prPaint()}
+ }catch{prError=true}finally{
+  prBusy=false;
+  if(force&&!prError)prRead=previous===premier?.updated?'Relevé inchangé':'Nouveau relevé chargé';
+  prPendingRender=prPendingRender||force||previous!==premier?.updated||(missing&&!!premier?.ranked?.length)||failed!==prError||rk.on&&['stats','matches'].includes(S.view)&&Date.now()-Date.parse(premier?.updated)>45*60000&&!document.querySelector('.rkFresh .bad');
+  if(!prRepaint())prPaint()
+ }
 }
-setInterval(()=>prSync(),900000);
+function prRepaint(){
+ if(!prPendingRender||!USER||document.querySelector('dialog[open]'))return false;
+ const open=$('rkSetup')?.open,detail=$('prMore')?.open;
+ prPendingRender=false;render(1);
+ if(open&&$('rkSetup'))$('rkSetup').open=true;
+ if(detail&&$('prMore'))$('prMore').open=true;
+ return true
+}
+document.addEventListener('close',()=>{if(prPendingRender)queueMicrotask(prRepaint)},true);
+setInterval(()=>prSync(),120000);
 document.addEventListener('visibilitychange',()=>prSync());
 
 
