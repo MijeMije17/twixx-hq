@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/premier.yml', '.github/scripts/premier.mjs']
+    paths: ['.github/workflows/premier.yml', '.github/scripts/premier.mjs', '.github/scripts/ranked.mjs']
   schedule:
     - cron: '12,42 * * * *'
 permissions:
@@ -31,6 +31,14 @@ jobs:
         env:
           HENRIK_API_KEY: ${{ secrets.HENRIK_API_KEY }}
           PREMIER_RIOT_ID: ${{ secrets.PREMIER_RIOT_ID }}
+          TWIXX_RANKED_MIJEMIJE: ${{ secrets.TWIXX_RANKED_MIJEMIJE }}
+          TWIXX_RANKED_NAWAK: ${{ secrets.TWIXX_RANKED_NAWAK }}
+          TWIXX_RANKED_RATATAR: ${{ secrets.TWIXX_RANKED_RATATAR }}
+          TWIXX_RANKED_LIPTON: ${{ secrets.TWIXX_RANKED_LIPTON }}
+          TWIXX_RANKED_CLEM9: ${{ secrets.TWIXX_RANKED_CLEM9 }}
+          TWIXX_RANKED_AXTON: ${{ secrets.TWIXX_RANKED_AXTON }}
+          TWIXX_RANKED_NWADEKAJOU: ${{ secrets.TWIXX_RANKED_NWADEKAJOU }}
+          TWIXX_RANKED_RAINOUT: ${{ secrets.TWIXX_RANKED_RAINOUT }}
           PREMIER_TEAM_ID: ${{ vars.PREMIER_TEAM_ID }}
         run: |
           if [ -z "$HENRIK_API_KEY" ]; then
