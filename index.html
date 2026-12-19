@@ -1939,6 +1939,7 @@ body:has(.tc) #top{display:none!important}
 .tcBoard canvas{align-self:center}
 .tcLive #tcCode{font-family:monospace!important}
 
+.tcSpecs{display:grid;gap:4px;padding:9px 10px;background:#142b36;border-left:2px solid #65efdb;border-radius:4px 10px 10px 4px;font-size:13px}.tcSpecs strong{color:var(--ice)}.tcSpecs a{font-size:12px;color:#bfceff}.tcSide{align-self:start}.tcBoard{align-self:start}.tcSpecs small{line-height:1.35}.tcSpecs b{font-weight:600}
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -4911,29 +4912,77 @@ function img(src){
  if(!images.has(src)){const im=new Image();im.crossOrigin='anonymous';im.onload=im.onerror=()=>{if($('tcCanvas'))draw()};images.set(src,im);im.src=src+'?twixx=board'}
  const im=images.get(src);return im.naturalWidth?im:null
 }
-// Gabarits indicatifs en mètres, par ordre des compétences de la fiche.
-const templates={
- Gekko:'c5 c12 c4 c6',Fade:'c7 c25 f15 b35',Breach:'c12 b30 b10 b32',Deadlock:'c5 c6 c7 b20',Tejo:'c5 c5 b30 f12',Raze:'c4 c6 f12 c6',Chamber:'c13 c6 p p','KAY/O':'c4 c12 c15 c15',Skye:'f15 c12 c18 p',Cypher:'c4 f20 w12 p',Sova:'c5 c30 f15 b55',Miks:'c6 c5 p b30',Killjoy:'c5 c5 f25 c32',Harbor:'w30 b20 c5 b30',Vyse:'w10 c12 c6 c25',Viper:'c5 w40 c5 c10',Hush:'c10 p b16 c6',Phoenix:'w18 c5 c12 p',Veto:'c6 c5 p c6',Astra:'c5 c5 c5 w60',Brimstone:'c6 c5 c5 c10',Iso:'b20 b24 p b14',Clove:'p c5 p c6',Neon:'p c5 b25 p',Yoru:'b15 c12 p p',Waylay:'p c6 b15 b32',Sage:'c6 p w10 p',Reyna:'p p c12 p',Omen:'b25 c5 p p',Jett:'p b12 c4 p'
-};
+const measures={"Gekko":[{"kind":"c","len":15,"info":"Limite du cône · détection maximale · recherche 5 s · déclenchement à 6 m","src":"Wingman"},{"kind":"c","len":2.5,"info":"Plasma à l’impact · détection maximale 45 m","src":"Dizzy"},{"kind":"c","len":6.2,"w":5.5,"info":"Zone extérieure et cœur","src":"Mosh_Pit"},{"kind":"c","len":5,"info":"Impact · bond de 13 m · détention 6 s","src":"Thrash"}],"Fade":[{"kind":"c","len":6.58,"info":"Capture pendant 4,5 s","src":"Seize"},{"kind":"c","len":30,"info":"Vision directe · œil actif 1,5 s","src":"Haunt"},{"kind":"c","len":15,"info":"Détection maximale · piste à 10 m · recherche 2,5 s","src":"Prowler"},{"kind":"b","len":40,"w":20,"info":"Affaiblissement 8 s","src":"Nightfall"}],"Breach":[{"kind":"p","len":0,"reach":35,"info":"Mur traversé sur 10 m max · flash 2,25 s max","src":"Flashpoint"},{"kind":"b","len":56,"w":8,"offset":8,"info":"Longueur selon charge de 8 à 56 m · étourdissement 2,5 s","src":"Fault_Line"},{"kind":"b","len":10,"w":6,"reach":35,"info":"Depuis le mur · cylindre de rayon 3 m","src":"Aftershock"},{"kind":"b","len":32,"w":18,"offset":8,"info":"8 vagues · étourdissement 4 s","src":"Rolling_Thunder"}],"Deadlock":[{"kind":"b","len":9,"w":8,"reach":14,"info":"Profondeur 2 m · étourdissement 2,5 s","src":"Sonic_Sensor"},{"kind":"x","len":10,"info":"Quatre bras de 10 m max · durée 30 s","src":"Barrier_Mesh"},{"kind":"c","len":6.5,"info":"Zone du filet","src":"GravNet"},{"kind":"b","len":40,"w":6,"info":"Trajet maximal droit · capture finale de rayon 6,5 m","src":"Annihilation"}],"Tejo":[{"kind":"c","len":4.5,"w":2.5,"reach":45,"info":"Par missile · deux zones possibles","src":"Guided_Salvo"},{"kind":"c","len":5.25,"w":1.25,"info":"Étourdissement 2,5 s","src":"Special_Delivery"},{"kind":"b","len":32,"w":12,"reach":52.5,"info":"16 segments successifs","src":"Armageddon"},{"kind":"c","len":16,"info":"Impulsion · détection 18 m · suppression 8 s","src":"Stealth_Drone"}],"Raze":[{"kind":"c","len":5,"w":2,"info":"Explosion du pack","src":"Blast_Pack"},{"kind":"c","len":5.5,"w":2.5,"info":"Grenade initiale · sous-munitions de rayon 5,25 m","src":"Paint_Shells"},{"kind":"c","len":6,"w":2,"info":"Explosion · détection jusqu’à 15 m","src":"Boom_Bot"},{"kind":"c","len":7,"w":4,"info":"Impact de la roquette","src":"Showstopper"}],"Chamber":[{"kind":"c","len":18,"reach":8.5,"info":"Zone de téléportation","src":"Rendezvous"},{"kind":"c","len":10,"w":6,"reach":12,"info":"Détection 10 m · ralentissement 6 m pendant 4 s","src":"Trademark"},{"kind":"p","len":0,"info":"Arme de précision · tir direct","src":"Headhunter"},{"kind":"c","len":6,"info":"Ralentissement au point d’élimination","src":"Tour_De_Force"}],"KAY/O":[{"kind":"c","len":4,"w":1,"info":"4 impulsions sur 4 s","src":"FRAG-ment"},{"kind":"p","len":0,"info":"Flash jusqu’à 2,25 s","src":"FLASH-drive"},{"kind":"c","len":15,"info":"Suppression 8 s","src":"ZERO-point"},{"kind":"c","len":42.5,"info":"Impulsions pendant 12 s · suppression 4 s","src":"NULL-cmd"}],"Skye":[{"kind":"c","len":3.5,"info":"Explosion · vision 22,5 m · bond 12 m","src":"Trailblazer"},{"kind":"p","len":0,"info":"Vol 2 s · flash jusqu’à 2,25 s","src":"Guiding_Light"},{"kind":"c","len":18,"info":"Soin en ligne de vue","src":"Regrowth"},{"kind":"p","len":0,"info":"Traque mobile · vision réduite 3 s","src":"Seekers"}],"Cypher":[{"kind":"c","len":3.72,"info":"Durée totale 7,25 s","src":"Cyber_Cage"},{"kind":"p","len":0,"reach":20,"info":"Hauteur maximale 4,5 m · caméra visible à 8 ou 12 m selon activité","src":"Spycam"},{"kind":"w","len":15,"reach":20,"info":"Longueur maximale entre deux surfaces · détection 3 m","src":"Trapwire"},{"kind":"p","len":0,"reach":18,"info":"Cible un corps adverse","src":"Neural_Theft"}],"Sova":[{"kind":"c","len":4,"w":1.5,"info":"Dégâts à l’impact","src":"Shock_Bolt"},{"kind":"c","len":30,"info":"Détection en ligne de vue · révélation 0,75 s","src":"Recon_Bolt"},{"kind":"p","len":0,"info":"Drone mobile pendant 7 s","src":"Owl_Drone"},{"kind":"b","len":66,"w":3.52,"info":"Rayon du tir 1,76 m","src":"Hunter's_Fury"}],"Miks":[{"kind":"c","len":5.5,"info":"Étourdissement jusqu’à 2 s","src":"M-pulse"},{"kind":"c","len":4.72,"reach":55.5,"info":"Durée totale 16,75 s","src":"Waveform"},{"kind":"p","len":0,"info":"Amélioration pendant 8 s","src":"Harmonize"},{"kind":"f","len":40,"w":60,"info":"Recul 5 m · affaiblissement 8 s","src":"Bassquake"}],"Killjoy":[{"kind":"c","len":4.5,"info":"Dégâts pendant 5 s · détection de la grenade à 5,25 m","src":"Nanoswarm"},{"kind":"c","len":5.5,"reach":10,"info":"Détection · reste actif à 40 m de Killjoy","src":"Alarmbot"},{"kind":"p","len":0,"reach":4.5,"info":"Angle de détection 100° · activation à 40 m de Killjoy","src":"Turret"},{"kind":"c","len":32.5,"info":"Préparation 13 s · détention 8 s","src":"Lockdown"}],"Harbor":[{"kind":"w","len":60,"info":"Trajet maximal avant courbure · mur actif 15 s","src":"High_Tide"},{"kind":"c","len":6,"info":"Vision réduite et ralentissement 2 s","src":"Storm_Surge"},{"kind":"c","len":4.6,"reach":80,"info":"Durée totale 19,25 s","src":"Cove"},{"kind":"b","len":34,"w":21,"offset":8,"info":"Vague à 8 m/s · ralentissement 2 s","src":"Reckoning"}],"Vyse":[{"kind":"w","len":12,"w":1,"reach":15,"info":"Mur de 1 à 12 m · durée totale 6 s","src":"Shear"},{"kind":"c","len":10,"reach":20,"info":"Détection de la rose · flash jusqu’à 2 s","src":"Arc_Rose"},{"kind":"c","len":6.25,"info":"Durée totale 6 s · détection 3,5 m","src":"Razorvine"},{"kind":"c","len":28,"info":"Préparation 4,4 s · armes bloquées 8 s","src":"Steel_Garden"}],"Viper":[{"kind":"c","len":4.5,"info":"Fumée liée au carburant","src":"Poison_Cloud"},{"kind":"w","len":58,"info":"Entre le premier et le dernier des 30 émetteurs espacés de 2 m","src":"Toxic_Screen"},{"kind":"c","len":4.5,"info":"Sol actif 6,5 s · vulnérabilité 2 s","src":"Snake_Bite"},{"kind":"c","len":9,"reach":7.25,"info":"Enveloppe maximale · vision 8,1 m · dépend du terrain","src":"Viper's_Pit"}],"Hush":[{"kind":"p","len":0,"info":"Flash jusqu’à 1,5 s","src":"Flashbulb"},{"kind":"p","len":0,"info":"Dé actif jusqu’à 3 ou 8 s selon le tir","src":"Displacement"},{"kind":"l","len":17,"info":"Distance de déploiement de l’ancre","src":"Flow"},{"kind":"p","len":0,"info":"Dimensions non confirmées","src":"Suspension"}],"Phoenix":[{"kind":"w","len":21,"info":"Longueur de 1 à 21 m avant courbure · durée 8 s","src":"Blaze"},{"kind":"c","len":4.5,"info":"Feu pendant 4 s","src":"Hot_Hands"},{"kind":"p","len":0,"info":"Flash jusqu’à 1,5 s","src":"Curveball"},{"kind":"p","len":0,"info":"Retour au marqueur après 10 s maximum","src":"Run_It_Back"}],"Veto":[{"kind":"c","len":18,"reach":7,"info":"Interception pendant 9 s","src":"Interceptor"},{"kind":"c","len":30,"reach":20,"info":"Zone de téléportation","src":"Crosscut"},{"kind":"p","len":0,"info":"Amélioration personnelle","src":"Evolution"},{"kind":"c","len":6.58,"info":"Détection et capture · zone active 4,5 s","src":"Chokehold"}],"Astra":[{"kind":"c","len":4.75,"info":"Étourdissement 2,5 s","src":"Nova_Pulse"},{"kind":"c","len":4.75,"info":"Fumée 14,25 s","src":"Nebula_/_Dissipate"},{"kind":"c","len":4.75,"info":"Attraction 2 s · vulnérabilité 2,5 s","src":"Gravity_Well"},{"kind":"g","len":1,"info":"Traverse la carte · durée 21 s","src":"Cosmic_Divide"}],"Brimstone":[{"kind":"c","len":6,"info":"Balise 12 s · effet 4 s","src":"Stim_Beacon"},{"kind":"c","len":4.5,"info":"Durée totale 8 s","src":"Incendiary"},{"kind":"c","len":4.15,"reach":55,"info":"Durée 19,25 s","src":"Sky_Smoke"},{"kind":"c","len":9,"reach":60,"info":"Pleine puissance pendant 3 s","src":"Orbital_Strike"}],"Iso":[{"kind":"b","len":34.875,"w":6,"info":"Vulnérabilité 4 s","src":"Undercut"},{"kind":"b","len":36,"w":15,"info":"Duel jusqu’à 13 s","src":"Kill_Contract"},{"kind":"p","len":0,"info":"Bouclier personnel","src":"Double_Tap"},{"kind":"l","len":27.5,"w":0,"offset":5,"info":"Trajet du mur · tir alternatif 13,75 m","src":"Contingency"}],"Clove":[{"kind":"p","len":0,"info":"Surcharge de santé 10 s","src":"Pick-me-up"},{"kind":"c","len":4,"reach":60,"info":"En vie 14 s · après élimination, portée 42,5 m et durée 6 s","src":"Ruse"},{"kind":"p","len":0,"info":"Résurrection 1,5 s","src":"Not_Dead_Yet"},{"kind":"c","len":4,"info":"Décomposition jusqu’à 90 PV · restauration incluse sur 5 s","src":"Meddle"}],"Neon":[{"kind":"l","len":7,"info":"Glissade","src":"High_Gear"},{"kind":"c","len":5,"info":"Étourdissement 2,5 s par impact","src":"Relay_Bolt"},{"kind":"d","len":46.5,"w":3.5,"offset":-1.5,"info":"Deux murs espacés de 3,5 m · durée 4 s","src":"Fast_Lane"},{"kind":"p","len":0,"info":"Tir continu","src":"Overdrive"}],"Yoru":[{"kind":"p","len":0,"info":"Leurre 10 s · flash jusqu’à 2 s","src":"Fakeout"},{"kind":"p","len":0,"info":"Flash jusqu’à 1,5 s","src":"Blindside"},{"kind":"c","len":4,"info":"Détection de la balise · durée 20 s","src":"Gatecrash"},{"kind":"c","len":15,"info":"Détection pendant la dérive · durée 10 s","src":"Dimensional_Drift"}],"Waylay":[{"kind":"p","len":0,"info":"Retour au point de départ","src":"Refract"},{"kind":"c","len":6,"info":"Entrave pendant 3 s","src":"Saturate"},{"kind":"l","len":9,"info":"Par déplacement · deux utilisations","src":"Lightspeed"},{"kind":"b","len":36,"w":13.5,"offset":3,"info":"Entrave 6 s","src":"Convergent_Paths"}],"Sage":[{"kind":"p","len":0,"info":"Zone dépendante du sol · durée 7 s","src":"Slow_Orb"},{"kind":"p","len":0,"info":"Soin ciblé pendant 5 s","src":"Healing_Orb"},{"kind":"w","len":10.4,"w":1.5,"reach":15,"info":"4 segments · durée totale 40 s","src":"Barrier_Orb"},{"kind":"p","len":0,"reach":12,"info":"Réanimation 1,3 s","src":"Resurrection"}],"Reyna":[{"kind":"p","len":0,"info":"Soin pendant 3 s","src":"Devour"},{"kind":"p","len":0,"info":"Intangibilité 1,5 s","src":"Dismiss"},{"kind":"l","len":10,"info":"Déploiement de l’œil · vision réduite 1,6 s","src":"Leer"},{"kind":"p","len":0,"info":"Amélioration personnelle","src":"Empress"}],"Omen":[{"kind":"b","len":25,"w":8.6,"info":"Vitesse 20 m/s · vision réduite 2 s","src":"Paranoia"},{"kind":"c","len":4.1,"reach":80,"info":"Fumée pendant 15 s","src":"Dark_Cover"},{"kind":"p","len":0,"reach":15,"info":"Téléportation 1,2 s · son à l’arrivée sur 12,5 m","src":"Shrouded_Step"},{"kind":"p","len":0,"info":"Téléportation globale · son à 22,5 m","src":"From_the_Shadows"}],"Jett":[{"kind":"p","len":0,"info":"Ascension verticale 5 m","src":"Updraft"},{"kind":"l","len":11,"info":"Distance de base","src":"Tailwind"},{"kind":"c","len":3.35,"info":"Fumée 2,5 s","src":"Cloudburst"},{"kind":"p","len":0,"info":"Couteaux · tir direct","src":"Blade_Storm"}]};
 const px={Ascent:7,Split:7.8,Fracture:7.8,Bind:5.9,Breeze:7,Abyss:8.1,Lotus:7.2,Sunset:7.8,Pearl:7.8,Summit:7.5,Icebox:7.2,Corrode:7,Haven:7.5};
-let visible=true,custom='',sizeM=5;
-const kinds={c:'Rayon',b:'Couloir',f:'Cône',w:'Mur',p:'Repère'};
-function preset(n,k){const v=templates[n]?.split(' ')[k]||'p';return [v[0],Number(v.slice(1))||5]}
-function area(c,a){
- const [kind,len]=preset(a.name,a.ability),form=a.form||kind;if(form==='p')return;
- const [x,y]=a.pts[0],[u,v]=a.pts[1]||[x,y],s=px[doc().map]||7;
- const r=a.pts[1]?Math.max(4,Math.hypot(u-x,v-y)):len*s;
- c.save();c.translate(flip?1000-x:x,flip?1000-y:y);c.rotate((a.pts[1]?Math.atan2(v-y,u-x):-Math.PI/2)+(flip?Math.PI:0));
- const w=form==='w'?s:form==='b'?s*(a.name==='Breach'&&a.ability===3?11:4):0;
- c.fillStyle=a.ink+'42';c.strokeStyle=a.ink;c.lineWidth=2.5;c.beginPath();
- if(form==='c')c.arc(0,0,r,0,Math.PI*2);
- else if(form==='f'){c.moveTo(0,0);c.arc(0,0,r,-Math.PI/4,Math.PI/4);c.closePath()}
- else c.rect(0,-w,r,w*2);
- c.fill();c.stroke();c.setLineDash([6,5]);c.beginPath();c.moveTo(0,0);c.lineTo(r,0);c.stroke();c.setLineDash([]);
- c.translate(r,0);c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fillStyle=a.ink;c.fill();c.strokeStyle='#101726';c.stroke();
- c.rotate(-((a.pts[1]?Math.atan2(v-y,u-x):-Math.PI/2)+(flip?Math.PI:0)));c.font='bold 17px Segoe UI';c.textAlign='center';c.lineWidth=5;
- const txt='≈ '+Math.round(r/s*10)/10+' m';const ty=a.pts[1]&&(flip?-1:1)*(a.pts[1][1]-y)>0?33:-16;c.strokeText(txt,0,ty);c.fillText(txt,0,ty);c.restore()
+let visible=true,skillMode=0,preview=null;
+const kinds={c:'Rayon',b:'Couloir',f:'Cône',w:'Mur',p:'Repère',x:'Croix',l:'Trajet',d:'Double mur',g:'Mur global'};
+const fmtM=n=>Number(n.toFixed(3)).toLocaleString('fr-FR')+' m';
+function spec(n,k,mode=0){
+ const z=measures[n][k];
+ if(mode===1&&z.src==='Ruse')return {...z,reach:42.5};
+ if(mode===1&&z.src==='Contingency')return {...z,len:13.75};
+ if(mode===1&&z.src==='Paint_Shells')return {...z,len:5.25};
+ return z
 }
+function aim(a,to){
+ const z=spec(a.name,a.ability,a.mode),[x,y]=a.pts[0],s=px[doc().map];
+ a.form=z.kind;a.auto=true;
+ if(z.kind==='p'){a.pts.length=1;return}
+ const angle=to?Math.atan2(to[1]-y,to[0]-x):flip?Math.PI/2:-Math.PI/2;
+ const min={Fault_Line:8,Blaze:1,Shear:1,Trapwire:0.1,High_Tide:0.1,Annihilation:0.1}[z.src];
+ const len=to&&min!=null?limit(min,Math.hypot(to[0]-x,to[1]-y)/s-(z.offset||0),z.len):z.len;
+ const dist=s*(len+(z.offset||0));
+ a.pts[1]=[x+Math.cos(angle)*dist,y+Math.sin(angle)*dist]
+}
+function area(c,a){
+ const z=spec(a.name,a.ability,a.mode),form=a.auto?z.kind:a.form||z.kind;if(form==='p')return;
+ const [x,y]=a.pts[0],[u,v]=a.pts[1]||[x,y-z.len*px[doc().map]],s=px[doc().map];
+ const r=Math.hypot(u-x,v-y),ang=Math.atan2(v-y,u-x)+(flip?Math.PI:0);
+ const start=a.auto?(z.offset||0)*s:0,depth=r-start;
+ const w=a.auto?(z.w||0)*s/2:form==='w'?s:s*4;
+ c.save();c.translate(flip?1000-x:x,flip?1000-y:y);c.rotate(ang);
+ c.fillStyle=a.ink+'42';c.strokeStyle=a.ink;c.lineWidth=2.5;
+ const circle=(cx,radius)=>{c.beginPath();c.arc(cx,0,radius,0,Math.PI*2);c.fill();c.stroke()};
+ const line=(x1,y1,x2,y2)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()};
+ if(form==='c'){
+ if(a.auto&&['Wingman','Prowler'].includes(z.src)){c.setLineDash([6,6]);c.fillStyle=a.ink+'0c'}
+ circle(0,r);if(a.auto&&z.w){c.setLineDash([5,4]);circle(0,s*z.w)}
+ }else if(form==='f'){const half=a.auto?z.w*Math.PI/360:Math.PI/4;c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-half,half);c.closePath();c.fill();c.stroke()}
+ else if(form==='x'){c.lineWidth=5;line(-r,0,r,0);line(0,-r,0,r)}
+ else if(form==='g'){c.lineWidth=6;line(-1500,0,1500,0)}
+ else if(form==='d'){c.lineWidth=4;line(start,-w,r,-w);line(start,w,r,w)}
+ else if(form==='l'||!w){c.lineWidth=4;line(start,0,r,0)}
+ else {c.fillRect(start,-w,depth,2*w);c.strokeRect(start,-w,depth,2*w);if(a.auto&&z.src==='Annihilation')circle(r,6.5*s)}
+ c.setLineDash([6,5]);c.lineWidth=2;line(0,0,r,0);c.setLineDash([]);
+ c.translate(r,0);c.rotate(-ang);
+ c.beginPath();c.arc(0,0,6,0,Math.PI*2);c.fillStyle=a.ink;c.fill();c.strokeStyle='#101726';c.stroke();
+ c.font='bold 17px Segoe UI';c.textAlign='center';c.lineWidth=5;
+ const txt=form==='g'?'':(a.auto?'':'≈ ')+fmtM(depth/s);
+ const ty=Math.sin(ang)>0?55:-16;c.strokeText(txt,0,ty);c.fillText(txt,0,ty);c.restore()
+}
+function skillCard(list){
+ const z=spec(agent,skill,skillMode),{len,w,offset,reach,kind,src}=z;
+ const modes={Ruse:['En vie','Après élimination'],Paint_Shells:['Grenade','Sous-munition'],Contingency:['Tir principal','Tir alternatif']}[src];
+ const size=kind==='p'?'Repère seul':kind==='g'?'Carte entière':(kind==='c'&&['Wingman','Prowler'].includes(src)?'Détection max.':kinds[kind])+' · '+fmtM(len)+(w?kind==='c'?' · intérieur '+fmtM(w):kind==='f'?' · '+w+'°':' × '+fmtM(w):'');
+ return `<div class="tcSpecs"><strong>${esc(agents[agent][1][skill][0])}</strong>
+ ${modes?list('Variante',modes,'variant',skillMode):''}
+ <b>${size}</b>${offset?'<small>Départ à '+fmtM(Math.abs(offset))+(offset>0?' devant':' derrière')+'</small>':''}
+ ${reach?'<small>Portée de pose · '+fmtM(reach)+'</small>':''}
+ <small>${esc(z.info)}</small><a target="_blank" rel="noopener noreferrer" href="https://wiki.playvalorant.com/en-us/${esc(src)}">Fiche VALORANT Wiki ↗</a></div>`
+}
+function reachRing(c){
+ if(t!==11)return;
+ const z=spec(agent,skill,skillMode),actor=phase().items.find(a=>a.type===1&&a.name===agent&&a.ink===colors[color]);
+ if(!z.reach||!actor)return;
+ const [x,y]=actor.pts[0],p=drag?.item?.pts[0]||preview?.pts[0],s=px[doc().map],dist=p?Math.hypot(x-p[0],y-p[1])/s:0;
+ c.save();c.translate(flip?1000-x:x,flip?1000-y:y);
+ c.strokeStyle=c.fillStyle=dist>z.reach?'#ff7b82':'#ffdc87';c.lineWidth=3;c.setLineDash([8,6]);c.beginPath();c.arc(0,0,z.reach*s,0,Math.PI*2);c.stroke();
+ if(p){c.beginPath();c.moveTo(0,0);c.lineTo((p[0]-x)*(flip?-1:1),(p[1]-y)*(flip?-1:1));c.stroke()}
+ c.font='bold 19px Segoe UI';c.textAlign='center';c.strokeStyle='#101726';c.setLineDash([]);c.lineWidth=5;
+ const txt=(dist>z.reach?'Hors portée · ':'Pose · ')+(p?fmtM(dist)+' / ':'')+fmtM(z.reach);
+ c.strokeText(txt,0,-43);c.fillText(txt,0,-43);c.restore()
+}
+
 function draw(out){
  const cv=out||$('tcCanvas');if(!cv||!doc())return;
  const c=cv.getContext('2d'),[url,sites]=maps[doc().map],base=img(url),z=out?1:zoom;
@@ -4947,6 +4996,7 @@ function draw(out){
  else label(images.get(url)?.complete?'Plan indisponible · Vérifie la connexion':'Chargement du plan…',500,500,23);
  for(const [area,region,x,y] of sites){const site=region==='Site';if(site||labels)label(site?area:region,flip?1000-x:x,flip?1000-y:y,site?34:16,site?'#ffde8a':'#d7e4ff')}
  if(visible)for(const a of phase().items)if(a.type===11)area(c,a);
+ if(!out&&visible&&t===11){if(preview&&!drag){c.save();c.globalAlpha=.78;area(c,preview);c.restore()}reachRing(c)}
  for(const item of phase().items){
  const {type:k,ink,name,ability,text}=item,pts=item.pts.map(([x,y])=>flip?[1000-x,1000-y]:[x,y]),[x,y]=pts[0],[u,v]=pts.at(-1),r=Math.hypot(u-x,v-y);
  c.save();c.lineCap=c.lineJoin='round';c.lineWidth=6;c.fillStyle=c.strokeStyle=ink;
@@ -4979,11 +5029,13 @@ function hit(p){
 }
 const dist2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function mount(){
+ preview=null;
  const cv=$('tcCanvas');if(!cv)return;
  draw();
  const at=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top].map((x,j)=>Math.round(limit(0,500+(flip?-1:1)*(x*1000/b.width-500-pan[j])/zoom,1000)))};
  cv.onpointerdown=e=>{
  if(drag||timer||e.button!==0)return;
+ preview=null;
  const p=at(e),a=phase().items,n=hit(p);
  if(t===0&&n<0&&zoom===1){say('Choisis un agent ou un outil puis place-le sur le plan');return}
  if(t===7&&!word.trim()){$('tcRoot').querySelector('[aria-label=Annotation]').focus();return}
@@ -4992,26 +5044,34 @@ function mount(){
  if(t===8&&n<0)return;
  remember();
  if(t===8){a.splice(n,1);draw();savePlan();return}
- if(t===0){const obj=a[n];if(obj.type===11&&visible&&obj.pts[1]&&dist2(p,obj.pts[1])<18)drag={id:e.pointerId,item:obj,resize:true};else drag={id:e.pointerId,p,item:a[n],origin:copy(a[n].pts)}}
+ if(t===0){const obj=a[n];if(obj.type===1){agent=obj.name;skill=-1}if(obj.type===11){agent=obj.name;skill=obj.ability;skillMode=obj.mode||0}
+ if(obj.type===11&&visible&&(!obj.auto||obj.form!=='c')&&obj.pts[1]&&dist2(p,obj.pts[1])<18)drag={id:e.pointerId,item:obj,resize:true};else drag={id:e.pointerId,p,item:a[n],origin:copy(a[n].pts)}}
  else{
  const item={type:t,ink:colors[color],name:agent,ability:skill,text:t===7||t===10?word:t===11?agents[agent][1][skill][0]:'',pts:[p]};
- if(t===11){item.form=custom;if(custom!=='p')item.pts.push([p[0],p[1]-sizeM*px[doc().map]])}
+ if(t===11){item.mode=skillMode;aim(item)}
  a.push(item);drag={id:e.pointerId,p,item}
  }
  draw()
  };
+ cv.onpointerleave=()=>{if(preview){preview=null;draw()}};
+ let pending=false;
  cv.onpointermove=e=>{
+ if(!drag&&t===11&&visible&&e.pointerType==='mouse'&&!timer){
+ preview={name:agent,ability:skill,mode:skillMode,pts:[at(e)],ink:colors[color]};aim(preview);
+ if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;if(preview&&cv.isConnected)draw()})}return
+ }
  if(!drag||drag.id!==e.pointerId)return;
  const p=at(e),d=drag;
  if(d.pan){const s=1000/cv.getBoundingClientRect().width;pan=d.pan.map((x,j)=>limit(-zoom*450,x+s*(j?e.clientY-d.y:e.clientX-d.x),zoom*450))}
- else if(d.resize||t===11&&d.item.form!=='p'){if(dist2(d.item.pts[0],p)>6)d.item.pts[1]=p}
+ else if(t===11&&d.item.form==='c'){d.item.pts[0]=p;aim(d.item)}
+ else if(d.resize||t===11&&d.item.form!=='p'){if(dist2(d.item.pts[0],p)>6){if(d.item.auto)aim(d.item,p);else d.item.pts[1]=p}}
  else if(d.origin)d.item.pts=d.origin.map((pt,n)=>pt.map((v,j)=>n&&d.item.type===11?v+limit(0,d.origin[0][j]+p[j]-d.p[j],1000)-d.origin[0][j]:limit(0,v+p[j]-d.p[j],1000)));
  else if(t===2){if(dist2(p,d.item.pts.at(-1))>3)d.item.pts.push(p)}
  else if([3,4,5,10].includes(t))d.item.pts[1]=p;
  else d.item.pts[0]=p;
  draw()
  };
- cv.onpointerup=cv.onlostpointercapture=e=>{if(!drag||drag.id!==e.pointerId)return;drag=null;savePlan();if([1,6,7,11].includes(t)){t=0;refresh()}else draw()};
+ cv.onpointerup=cv.onlostpointercapture=e=>{if(!drag||drag.id!==e.pointerId)return;const selected=[1,11].includes(drag.item?.type)&&t===0;drag=null;savePlan();if(selected||[1,6,7,11].includes(t)){t=0;refresh()}else draw()};
  cv.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?.25:-.25)};
 }
 function scale(v){zoom=v?limit(1,zoom+v,4):1;if(zoom===1)pan=[0,0];draw();$('tcZoom').textContent=Math.round(zoom*100)+' %'}
@@ -5034,17 +5094,19 @@ function panel(){
  ${list('Compo Twixx',comps().map(c=>c.name||c.map),'comp')}
  <div class="tcRow"><img onerror="this.hidden=true" src="${agents[agent][0]}" alt="">${list('Agent',names,'agent',names.indexOf(agent))}${btn('Poser','tool1',t===1)}</div>
  <div class="tcRow tcIcons">${agents[agent][1].map(([n,url],j)=>`<button aria-label="${esc(n)}" title="${esc(n)}" class="${t===11&&skill===j?'on':''}" onclick="Tac.pick('ability',${j})">${url?`<img onerror="this.replaceWith(this.alt)" alt="${esc(n.slice(0,3))}" src="${url}">`:esc(n.slice(0,2))}</button>`).join('')}</div>
- ${t===11?`<strong style="color:var(--ice)">${esc(agents[agent][1][skill][0])}</strong><div class="tcRow">${list('Forme',Object.values(kinds),'form',Object.keys(kinds).indexOf(custom))}${custom==='p'?'':list('Portée',Array.from({length:60},(_,j)=>(j+1)+' m'),'size',sizeM-1)}</div><small>Clic pour poser · glisse pour orienter et régler la portée.</small>`:'<small>Choisis une compétence ou déplace le point de portée.</small>'}<small>Zones estimées, sans collision avec les murs.</small></div>
+ ${skill>=0?skillCard(list):'<small>Choisis une compétence pour afficher ses mesures.</small>'}
+ <small>Échelle de la map · vue au sol sans obstacles ni relief.</small>
+ ${f.items.some(a=>a.type===11&&!a.auto)?btn('Recalibrer cette phase','calibrate',false,'Appliquer les mesures aux anciens tracés de compétences'):''}</div>
  <div class="tcLayer"><div class="tcRow tcColors">${colors.map((hex,j)=>`<button aria-label="${['Alliés','Adversaires','Jaune','Violet','Blanc'][j]}" class="${j===color?'on':''}" onclick="Tac.pick('color',${j})"><i style="--ink:${hex}"></i></button>`).join('')}</div>
  <div class="tcRow">${tools.map((k,j)=>j===1?'':btn(k,'tool'+j,t===j)).join('')}</div>
  ${[7,10].includes(t)?field(word,'word',36):''}
- <small>${t===10?'Trace du point de lancer à la cible.':t===0?'Glisse un élément pour le déplacer.':t===4?'Tire depuis le centre pour régler le rayon.':t===1?'Touche la map pour placer '+agent+'.':'Outil actif · '+(tools[t]||'Compétence')}</small>
+ <small>${t===10?'Trace du point de lancer à la cible.':t===0?'Glisse un élément pour le déplacer.':t===4?'Tire depuis le centre pour régler le rayon.':t===1?'Touche la map pour placer '+agent+'.':t===11?'Clic pour poser · glisse pour orienter. La portée de pose apparaît si l’agent est placé.':'Outil actif · '+tools[t]}</small>
  <div class="tcRow">${btn('↶','undo',false,'Annuler')}${btn('↷','redo',false,'Rétablir')}${btn('Effacer','clear',false,'Vider cette phase')}</div></div>
  <div class="tcLayer">${plans().length?list('Reprendre un plan',plans().map(z=>z.name),'plan'):''}
  <textarea id="tcNotes" placeholder="Consignes de la phase…" maxlength="1200" aria-label="Consignes" oninput="Tac.edit('note',this.value)">${esc(f.note)}</textarea></div></aside></div>
  <div class="tcRow">${btn(timer?'■ Arrêter':'▶ Lire','play',!!timer)}${d.steps.map((_,j)=>btn('Phase '+(j+1),'step'+j,i===j)).join('')}${btn('＋ Phase','add',false,'Copier cette phase et continuer')}${list('Durée',[1,2,3,4,5,6,8,10,15,20,30].map(v=>v+' s'),'time',[1,2,3,4,5,6,8,10,15,20,30].indexOf(f.duration))}${btn('Retirer','remove',false,'Retirer la phase')}</div>
  <div class="tcRow" style="margin-top:12px">${list('Bibliothèque',lib.map(p=>p.name.startsWith(p.map+' · ')?p.name:p.map+' · '+p.name),'lib',idx)}${btn('Dupliquer','copy')}${btn('PNG','png')}${btn('Exporter','file')}${btn('Importer','read')}<input hidden type="file" id="tcFile" accept=".json" onchange="Tac.read(this.files[0])"><small id="tcStatus">${esc(msg)}</small></div>
- <details><summary>Gestion du plan et aide</summary><p>Chaque map possède ses propres plans. Le rouge identifie les adversaires. La main déplace le plan après zoom. Une nouvelle phase reprend la précédente. Les gabarits de compétences sont indicatifs. Ajuste leur taille en déplaçant le point coloré. Les plans restent dans ce navigateur. Transmets le fichier JSON pour continuer sur un autre appareil. Plans et icônes via Valorant-API.</p>
+ <details><summary>Gestion du plan et aide</summary><p>Chaque map possède ses propres plans. Le rouge identifie les adversaires. La main déplace le plan après zoom. Une nouvelle phase reprend la précédente. Les dimensions fixes suivent les mesures du wiki. Tire pour orienter une compétence, ou pour régler une longueur variable. Place d’abord l’agent de la même couleur pour voir son rayon de pose en jaune quand il est connu. Les anciens tracés restent libres tant que tu ne les recalibres pas. Les plans restent dans ce navigateur. Transmets le fichier JSON pour continuer sur un autre appareil. Plans et icônes via Valorant-API.</p>
  ${lib.length>1?btn('Supprimer ce plan','delete'):''}</details></div>`
 }
 function update(fn){remember();fn();savePlan();refresh()}
@@ -5054,9 +5116,9 @@ function pick(k,j){
  if(k==='map'){const m=MAPS[j],n=lib.findLastIndex(p=>p.map===m);if(n<0)newPlan(m);else open(n)}
  if(k==='lib')open(j);
  if(k==='side')return update(()=>{flip=!!j;doc().side=j?'Défense':'Attaque'});
- if(k==='agent'){agent=Object.keys(agents).sort()[j];t=1}
- if(k==='ability'){skill=j;t=11;[custom,sizeM]=preset(agent,j);visible=true}
- if(k==='form')custom=Object.keys(kinds)[j];if(k==='size')sizeM=j+1;
+ if(k==='agent'){skill=-1;skillMode=0;agent=Object.keys(agents).sort()[j];t=1}
+ if(k==='ability'){skill=j;t=11;skillMode=0;visible=true}
+ if(k==='variant'){skillMode=j;t=11;visible=true}
  if(k==='color')color=j;
  if(k==='time')return update(()=>phase().duration=[1,2,3,4,5,6,8,10,15,20,30][j]);
  if(k==='comp')return update(()=>{
@@ -5074,6 +5136,7 @@ function act(k){
  if(k==='play')return play();
  if(k==='undo')return history(undo,redo);
  if(k==='redo')return history(redo,undo);
+ if(k==='calibrate')return update(()=>{for(const a of phase().items)if(a.type===11&&!a.auto)aim(a,a.pts[1])});
  if(k==='clear')return update(()=>phase().items=[]);
  if(k==='add')return update(()=>{doc().steps.splice(i+1,0,{...copy(phase()),note:''});i++});
  if(k==='remove'){if(doc().steps.length<2)return say('Garde au moins une phase');return update(()=>{doc().steps.splice(i,1);i=Math.max(0,i-1)})}
@@ -5105,7 +5168,7 @@ function validate(raw){
  return {note:str(f.note,1200),duration:f.duration,items:f.items.map(a=>{
  if(![1,2,3,4,5,6,7,10,11].includes(a.type)||!colors.includes(a.ink)||!Object.hasOwn(agents,a.name)||!a.pts.length||!a.pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=(a.type===11?-1000:0)&&v<=(a.type===11?2000:1000))))throw Error();
  if(a.type===11&&(!Number.isInteger(a.ability)||!agents[a.name][1][a.ability]))throw Error();
- return {form:Object.hasOwn(kinds,a.form)?a.form:undefined,name:a.name,ink:a.ink,type:a.type,text:str(a.text,200),pts:a.pts,ability:a.type===11?a.ability:-1}
+ return {auto:a.auto===true,mode:a.mode===1?1:0,form:Object.hasOwn(kinds,a.form)?a.form:undefined,name:a.name,ink:a.ink,type:a.type,text:str(a.text,200),pts:a.pts,ability:a.type===11?a.ability:-1}
  })}
  })}
 }
