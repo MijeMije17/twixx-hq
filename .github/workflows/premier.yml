@@ -1,0 +1,52 @@
+name: Premier Twixx
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/premier.yml', '.github/scripts/premier.mjs']
+  schedule:
+    - cron: '12,42 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: premier-twixx
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Dernier relevé
+        run: |
+          if git ls-remote --exit-code origin refs/heads/premier-data > /dev/null; then
+            git fetch --depth=1 origin refs/heads/premier-data
+            git show FETCH_HEAD:premier.json > previous.json
+            git rev-parse FETCH_HEAD > .previous-commit
+          elif [ "$?" != 2 ]; then
+            exit 1
+          fi
+      - name: Synchroniser Twixx EU
+        env:
+          HENRIK_API_KEY: ${{ secrets.HENRIK_API_KEY }}
+          PREMIER_RIOT_ID: ${{ secrets.PREMIER_RIOT_ID }}
+          PREMIER_TEAM_ID: ${{ vars.PREMIER_TEAM_ID }}
+        run: |
+          if [ -z "$HENRIK_API_KEY" ]; then
+            echo "::warning::Secret HENRIK_API_KEY absent. Aucun relevé publié."
+            exit 0
+          fi
+          node .github/scripts/premier.mjs
+      - name: Publier seulement le relevé
+        run: |
+          test -f premier.json || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w premier.json)
+          tree=$(printf '100644 blob %s\tpremier.json\n' "$blob" | git mktree)
+          args=()
+          if test -f .previous-commit; then args=(-p "$(cat .previous-commit)"); fi
+          commit=$(git commit-tree "$tree" "${args[@]}" -m 'Relevé Premier EU')
+          git push origin "$commit:refs/heads/premier-data"
+
