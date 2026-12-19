@@ -60,7 +60,14 @@ export async function collect(api,prior){
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const prior=fs.existsSync('previous.json')?JSON.parse(fs.readFileSync('previous.json','utf8')):null;
  if(!process.env.HENRIK_API_KEY)throw Error('Configurer le secret HENRIK_API_KEY');
- const data=await collect(query,prior);
+ let data;
+ try {data=await collect(query,prior)}
+ catch(e){
+  const reason=/^HenrikDev HTTP [0-9]{3}$/.test(e.message)?e.message:
+   /^(Identité|Identifiant|Saison|Champ numérique|Bilan Premier|Riot ID|Réponse HenrikDev)/.test(e.message)?e.message:'Service Premier inaccessible';
+  console.error('::error::'+reason);
+  process.exit(1);
+ }
+ console.log('::notice::Twixx EU vérifiée. '+data.matches+' matchs, '+data.points+' points.');
  fs.writeFileSync('premier.json',JSON.stringify({...data,updated:new Date().toISOString()},null,2)+'\n');
 }
-
