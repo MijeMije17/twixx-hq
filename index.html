@@ -1929,6 +1929,15 @@ body:has(.tc) #top{display:none!important}
 @media(max-width:650px){.tc{padding:7px;font-size:13px}.tcSide{display:flex}.tcRow{gap:4px}#app .tc :is(button,select){padding:6px}.tc .tcScale{position:static;padding:4px}.tc .tcTag{font-size:10px;top:2px;left:2px}.tcBody{gap:6px}.tcSide .tcLayer{padding-top:6px}.tcSide .tcRow button{min-height:40px!important}}
 
 .tcRow select{max-width:100%}.tc select{overflow:hidden;text-overflow:ellipsis}.tcLayer:first-child{padding-top:0;border-top:0}.tcRow>small{overflow-wrap:anywhere}#app .tc .tcSide img[hidden]{display:none}#app .tc .tcScale button{background:#12162af5!important}.tc .tcBoard canvas{filter:none!important}.tc details button{margin:4px!important}.tc details textarea{min-height:60px!important}
+.tc details.tcLive{margin:0 0 10px;padding:4px 10px 5px;background:#141e32;border:1px solid #65efdb38;border-radius:12px}
+.tcLive summary{color:#f4f6ff;font-size:14px;font-weight:600}
+.tcLive summary span{color:var(--ice);float:right;font-weight:500;max-width:70%;overflow-wrap:anywhere}
+.tcLive summary:after{content:'';display:block;clear:both}
+.tcLive p{margin:6px;max-width:90ch}.tcLive small{display:block;margin:6px}
+.tc .tcSide .tcLayer select{flex:auto}
+.tc .tcScale{max-width:100%}
+.tcBoard canvas{align-self:center}
+.tcLive #tcCode{font-family:monospace!important}
 
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
@@ -4875,7 +4884,7 @@ function hqScores(m){
 
 const Tac=(()=>{
 const maps={"Ascent": ["https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/displayicon.png", [["A", "Tree", 398, 295], ["A", "Lobby", 603, 259], ["A", "Main", 484, 201], ["A", "Window", 241, 292], ["A", "Site", 350, 142], ["Attacker Side", "Spawn", 817, 569], ["B", "Lobby", 717, 678], ["B", "Main", 405, 712], ["B", "Boat House", 270, 887], ["Mid", "Bottom", 397, 495], ["B", "Site", 285, 737], ["Mid", "Catwalk", 525, 411], ["Mid", "Cubby", 455, 336], ["Defender Side", "Spawn", 132, 434], ["A", "Garden", 285, 309], ["Mid", "Market", 298, 497], ["Mid", "Courtyard", 493, 488], ["Mid", "Link", 514, 617], ["Mid", "Pizza", 306, 447], ["A", "Rafters", 239, 144], ["Mid", "Top", 665, 380], ["A", "Wine", 486, 58]]], "Split": ["https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/displayicon.png", [["A", "Back", 229, 125], ["A", "Lobby", 650, 166], ["A", "Main", 492, 208], ["A", "Rafters", 354, 274], ["A", "Ramps", 472, 360], ["A", "Screens", 150, 257], ["A", "Sewer", 658, 318], ["A", "Site", 315, 184], ["A", "Tower", 316, 336], ["Attacker Side", "Spawn", 847, 549], ["B", "Alley", 213, 788], ["B", "Back", 264, 940], ["B", "Link", 657, 700], ["B", "Garage", 542, 868], ["B", "Rafters", 369, 747], ["B", "Site", 354, 867], ["B", "Stairs", 315, 615], ["B", "Tower", 430, 684], ["B", "Lobby", 687, 797], ["Defender Side", "Spawn", 143, 530], ["Mid", "Bottom", 616, 548], ["Mid", "Mail", 467, 607], ["Mid", "Top", 484, 540], ["Mid", "Vent", 426, 451]]], "Fracture": ["https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/displayicon.png", [["Attacker Side", "Bridge", 498, 126], ["B", "Bench", 331, 261], ["B", "Arcade", 231, 362], ["B", "Tower", 120, 442], ["B", "Site", 93, 518], ["B", "Generator", 293, 504], ["B", "Link", 343, 438], ["B", "Canteen", 312, 601], ["A", "Link", 659, 487], ["Defender Side", "Spawn", 504, 442], ["B", "Main", 140, 690], ["B", "Tree", 236, 769], ["B", "Tunnel", 240, 579], ["A", "Hall", 717, 761], ["A", "Door", 708, 703], ["A", "Rope", 639, 638], ["A", "Main", 826, 697], ["A", "Site", 820, 522], ["A", "Drop", 777, 430], ["A", "Dish", 666, 275], ["A", "Gate", 679, 145], ["Attacker Side", "Spawn", 483, 817]]], "Bind": ["https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/displayicon.png", [["A", "Exit", 924, 522], ["A", "Link", 518, 592], ["A", "Lobby", 763, 607], ["A", "Short", 624, 497], ["A", "Site", 734, 333], ["A", "Teleporter", 606, 411], ["Attacker Side", "Spawn", 582, 958], ["B", "Exit", 473, 441], ["B", "Hall", 285, 202], ["B", "Link", 422, 592], ["B", "Fountain", 259, 629], ["B", "Long", 193, 515], ["B", "Short", 397, 530], ["B", "Site", 292, 312], ["B", "Teleporter", 151, 435], ["B", "Window", 323, 447], ["A", "Bath", 839, 430], ["Attacker Side", "Cave", 592, 736], ["A", "Cubby", 587, 460], ["Defender Side", "Spawn", 517, 104], ["B", "Elbow", 158, 306], ["B", "Garden", 247, 428], ["A", "Lamps", 582, 339], ["A", "Tower", 728, 208]]], "Breeze": ["https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/displayicon.png", [["Mid", "Hall", 639, 535], ["A", "Bridge", 712, 245], ["Defender Side", "Spawn", 712, 210], ["Defender Side", "Arches", 374, 175], ["Mid", "Wood Doors", 644, 495], ["Mid", "Pillar", 498, 541], ["Mid", "Top", 502, 401], ["Mid", "Nest", 484, 228], ["B", "Window", 173, 677], ["B", "Main", 154, 585], ["B", "Elbow", 262, 506], ["B", "Site", 70, 382], ["B", "Tunnel", 364, 382], ["A", "Ramp", 656, 322], ["B", "Back", 68, 305], ["B", "Wall", 255, 235], ["Mid", "Cannon", 336, 630], ["Mid", "Bottom", 498, 723], ["A", "Lobby", 703, 921], ["A", "Shop", 763, 683], ["A", "Site", 908, 495], ["A", "Pyramids", 847, 469], ["Attacker Side", "Spawn", 434, 873]]], "Abyss": ["https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/displayicon.png", [["A", "Bridge", 470, 38], ["A", "Link", 302, 273], ["A", "Lobby", 775, 237], ["A", "Main", 634, 192], ["A", "Site", 484, 152], ["Attacker Side", "Spawn", 901, 423], ["A", "Tower", 490, 255], ["Mid", "Bend", 587, 638], ["B", "Link", 310, 662], ["B", "Lobby", 826, 796], ["B", "Main", 624, 860], ["B", "Nest", 674, 903], ["Mid", "Bottom", 547, 532], ["B", "Site", 405, 858], ["Mid", "Catwalk", 543, 451], ["B", "Danger", 557, 974], ["Defender Side", "Spawn", 73, 423], ["Mid", "Library", 451, 526], ["A", "Secret", 188, 194], ["A", "Security", 259, 103], ["Mid", "Top", 308, 437], ["B", "Tower", 298, 818], ["A", "Vent", 474, 362]]], "Lotus": ["https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png", [["A", "Top", 818, 251], ["A", "Drop", 893, 233], ["A", "Site", 855, 361], ["A", "Hut", 855, 348], ["A", "Tree", 855, 475], ["A", "Door", 829, 514], ["A", "Main", 754, 537], ["A", "Rubble", 809, 601], ["A", "Root", 692, 601], ["A", "Lobby", 666, 724], ["C", "Lobby", 341, 817], ["B", "Pillars", 503, 661], ["B", "Main", 451, 567], ["C", "Door", 329, 571], ["B", "Site", 503, 459], ["A", "Link", 605, 485], ["B", "Upper", 564, 365], ["C", "Waterfall", 311, 434], ["C", "Link", 356, 377], ["A", "Stairs", 733, 323], ["C", "Mound", 341, 640], ["C", "Main", 228, 535], ["C", "Bend", 75, 510], ["C", "Site", 148, 437], ["C", "Hall", 148, 349], ["C", "Gravel", 329, 274], ["Defender Side", "Spawn", 577, 220], ["Attacker Side", "Spawn", 511, 817]]], "Sunset": ["https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/displayicon.png", [["B", "Boba", 126, 344], ["Mid", "Tiles", 531, 656], ["B", "Market", 235, 531], ["B", "Site", 44, 562], ["B", "Main", 59, 672], ["B", "Lobby", 297, 781], ["Mid", "Bottom", 342, 656], ["Mid", "Courtyard", 406, 562], ["A", "Lobby", 656, 656], ["A", "Main", 672, 547], ["A", "Link", 734, 344], ["A", "Site", 750, 438], ["A", "Elbow", 828, 500], ["A", "Alley", 781, 250], ["Defender Side", "Spawn", 345, 219], ["Mid", "Top", 344, 360], ["Attacker Side", "Spawn", 469, 986]]], "Pearl": ["https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/displayicon.png", [["B", "Hall", 94, 331], ["Mid", "Doors", 527, 549], ["Mid", "Connector", 621, 444], ["Defender Side", "Water", 621, 307], ["Defender Side", "Spawn", 510, 51], ["A", "Flowers", 676, 193], ["A", "Secret", 779, 100], ["A", "Dugout", 937, 318], ["A", "Site", 915, 400], ["Defender Side", "Records", 366, 216], ["Mid", "Top", 537, 754], ["B", "Tunnel", 312, 216], ["B", "Tower", 258, 250], ["A", "Main", 779, 419], ["A", "Restaurant", 700, 570], ["B", "Link", 434, 565], ["A", "Art", 746, 560], ["A", "Link", 776, 444], ["Mid", "Plaza", 455, 702], ["Mid", "Shops", 367, 854], ["B", "Club", 367, 854], ["B", "Ramp", 184, 780], ["B", "Main", 139, 600], ["B", "Site", 258, 464], ["B", "Screen", 90, 428], ["Attacker Side", "Spawn", 434, 959]]], "Summit": ["https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/displayicon.png", [["Mid", "Bottom", 484, 416], ["Mid", "Top", 537, 677], ["A", "Lobby", 694, 741], ["A", "Main", 694, 566], ["A", "Garden", 792, 403], ["A", "Site", 917, 403], ["A", "Art", 792, 265], ["A", "Cave", 957, 265], ["A", "Hall", 692, 265], ["A", "Link", 651, 360], ["B", "Lobby", 289, 595], ["Defender Side", "Spawn", 511, 73], ["Mid", "Window", 484, 326], ["B", "Gym", 280, 190], ["B", "Trophy", 323, 298], ["B", "Tower", 156, 216], ["B", "Drop", 53, 240], ["B", "Site", 151, 338], ["B", "Link", 331, 416], ["Mid", "Fountain", 511, 553], ["Mid", "Bend", 636, 493], ["Mid", "Tiles", 365, 607], ["B", "Main", 186, 491], ["Attacker Side", "Spawn", 40, 896]]], "Icebox": ["https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/displayicon.png", [["B", "Garage", 358, 395], ["A", "Belt", 399, 823], ["A", "Nest", 525, 783], ["A", "Pipes", 493, 747], ["A", "Rafters", 766, 769], ["A", "Screen", 700, 672], ["A", "Site", 691, 765], ["Attacker Side", "Spawn", 140, 587], ["B", "Yellow", 458, 157], ["B", "Back", 768, 287], ["B", "Cubby", 390, 229], ["B", "Green", 410, 337], ["B", "Hall", 680, 283], ["B", "Hut", 777, 407], ["B", "Kitchen", 705, 465], ["B", "Orange", 583, 350], ["B", "Site", 646, 180], ["B", "Snowman", 745, 143], ["B", "Snow Pile", 640, 432], ["B", "Tube", 552, 470], ["Defender Side", "Spawn", 970, 575], ["Mid", "Blue", 530, 508], ["Mid", "Boiler", 671, 548], ["Mid", "Pallet", 588, 625], ["B", "Fence", 719, 279]]], "Corrode": ["https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/displayicon.png", [["A", "Crane", 243, 203], ["A", "Elbow", 381, 109], ["A", "Link", 453, 375], ["A", "Lobby", 708, 197], ["A", "Main", 612, 85], ["A", "Pocket", 470, 109], ["A", "Site", 398, 258], ["Attacker Side", "Spawn", 923, 502], ["A", "Yard", 470, 197], ["B", "Arch", 218, 717], ["B", "Elbow", 321, 891], ["B", "Link", 398, 590], ["B", "Lobby", 720, 617], ["B", "Main", 579, 690], ["Mid", "Bottom", 538, 491], ["B", "Site", 444, 690], ["B", "Tower", 321, 746], ["Defender Side", "Spawn", 124, 499], ["Mid", "Stairs", 423, 491], ["Mid", "Window", 309, 491], ["Mid", "Top", 398, 491]]], "Haven": ["https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/displayicon.png", [["A", "Garden", 742, 410], ["A", "Link", 290, 324], ["A", "Lobby", 624, 385], ["A", "Long", 576, 177], ["A", "Sewer", 500, 384], ["A", "Site", 402, 170], ["Attacker Side", "Spawn", 895, 512], ["B", "Back", 294, 495], ["B", "Site", 401, 501], ["C", "Link", 343, 649], ["C", "Lobby", 664, 766], ["C", "Long", 644, 894], ["C", "Garage", 493, 629], ["C", "Window", 419, 643], ["C", "Site", 418, 821], ["C", "Cubby", 601, 802], ["Defender Side", "Spawn", 140, 422], ["Mid", "Doors", 624, 631], ["Mid", "Courtyard", 590, 506], ["Mid", "Window", 676, 496], ["A", "Tower", 308, 139]]]},agents={"Gekko": ["https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/displayicon.png", [["Altego", "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/ability1/displayicon.png"], ["Verti", "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/ability2/displayicon.png"], ["Pogo", "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/grenade/displayicon.png"], ["Mordicus", "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/abilities/ultimate/displayicon.png"]]], "Fade": ["https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/displayicon.png", [["Capture", "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ability1/displayicon.png"], ["Hanteur", "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ability2/displayicon.png"], ["R\u00f4deur", "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/grenade/displayicon.png"], ["Nuit tombante", "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ultimate/displayicon.png"]]], "Breach": ["https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/displayicon.png", [["Point d'ignition", "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ability1/displayicon.png"], ["Ligne de fracture", "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ability2/displayicon.png"], ["R\u00e9plique", "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/grenade/displayicon.png"], ["Onde sismique", "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ultimate/displayicon.png"]]], "Deadlock": ["https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/displayicon.png", [["Radar ultrason", "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/ability1/displayicon.png"], ["Disque barri\u00e8re", "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/grenade/displayicon.png"], ["GravNet", "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/ability2/displayicon.png"], ["Annihilation", "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/abilities/ultimate/displayicon.png"]]], "Tejo": ["https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/displayicon.png", [["Salve autoguid\u00e9e", "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/ability2/displayicon.png"], ["Livraison sp\u00e9ciale", "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/ability1/displayicon.png"], ["Apocalypse", "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/ultimate/displayicon.png"], ["Drone furtif", "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/abilities/grenade/displayicon.png"]]], "Raze": ["https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png", [["Pack explosif", "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ability1/displayicon.png"], ["Grenade gigogne", "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ability2/displayicon.png"], ["Boum Bot", "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/grenade/displayicon.png"], ["Bouquet final", "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ultimate/displayicon.png"]]], "Chamber": ["https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/displayicon.png", [["Rendez-vous", "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/ability2/displayicon.png"], ["Guet-apens", "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/grenade/displayicon.png"], ["Chasseur de t\u00eates", "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/ability1/displayicon.png"], ["Tour de force", "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/abilities/ultimate/displayicon.png"]]], "KAY/O": ["https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/displayicon.png", [["FRAG/ment", "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/grenade/displayicon.png"], ["M\u00c9MOIRE/flash", "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ability1/displayicon.png"], ["POINT/z\u00e9ro", "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ability2/displayicon.png"], ["CMD/null", "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ultimate/displayicon.png"]]], "Skye": ["https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/displayicon.png", [["\u00c9claireur", "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ability1/displayicon.png"], ["Guide \u00e9clatant", "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ability2/displayicon.png"], ["Revitalisation", "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/grenade/displayicon.png"], ["Traqueurs", "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ultimate/displayicon.png"]]], "Cypher": ["https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/displayicon.png", [["Cybercage", "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ability1/displayicon.png"], ["Cam\u00e9ra espionne", "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ability2/displayicon.png"], ["Fil de d\u00e9tente", "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/grenade/displayicon.png"], ["Vol neural", "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ultimate/displayicon.png"]]], "Sova": ["https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png", [["\u00c9lectrofl\u00e8che", "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ability1/displayicon.png"], ["Fl\u00e8che de reconnaissance", "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ability2/displayicon.png"], ["Drone rapace", "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/grenade/displayicon.png"], ["Fureur du chasseur", "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ultimate/displayicon.png"]]], "Miks": ["https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png", [["M-pulsion", "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/grenade/displayicon.png"], ["Forme d'onde", "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ability2/displayicon.png"], ["Harmonisation", "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ability1/displayicon.png"], ["Basse sismique", "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ultimate/displayicon.png"]]], "Killjoy": ["https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/displayicon.png", [["Essaim de nanites", "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/grenade/displayicon.png"], ["Bot-alarme", "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ability1/displayicon.png"], ["Tourelle", "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ability2/displayicon.png"], ["Confinement", "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ultimate/displayicon.png"]]], "Harbor": ["https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/displayicon.png", [["Mar\u00e9e haute", "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ability1/displayicon.png"], ["Temp\u00eate d\u00e9ferlante", "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/grenade/displayicon.png"], ["D\u00f4me aqueux", "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ability2/displayicon.png"], ["Raz-de-mar\u00e9e", "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ultimate/displayicon.png"]]], "Vyse": ["https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/displayicon.png", [["Cisaille", "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/ability1/displayicon.png"], ["Rose m\u00e9tallique", "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/ability2/displayicon.png"], ["Ronces barbel\u00e9es", "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/grenade/displayicon.png"], ["Jardin d'acier", "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/abilities/ultimate/displayicon.png"]]], "Viper": ["https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/displayicon.png", [["Nuage de poison", "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ability1/displayicon.png"], ["\u00c9cran toxique", "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ability2/displayicon.png"], ["Morsure du serpent", "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/grenade/displayicon.png"], ["Nid de vip\u00e8res", "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ultimate/displayicon.png"]]], "Hush": ["https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/displayicon.png", [["Ampoule aveuglante", "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ability1/displayicon.png"], ["D\u00e9placement", "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ability2/displayicon.png"], ["Flux", "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/grenade/displayicon.png"], ["Suspension", "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ultimate/displayicon.png"]]], "Phoenix": ["https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/displayicon.png", [["Brasier", "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/grenade/displayicon.png"], ["Mains br\u00fblantes", "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/ability1/displayicon.png"], ["Balle courbe", "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/ability2/displayicon.png"], ["Revanche", "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/abilities/ultimate/displayicon.png"]]], "Veto": ["https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/displayicon.png", [["Intercepteur", "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/ability2/displayicon.png"], ["Vortex", "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/grenade/displayicon.png"], ["\u00c9volution", "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/ultimate/displayicon.png"], ["\u00c9tranglement", "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/abilities/ability1/displayicon.png"]]], "Astra": ["https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/displayicon.png", [["Impulsion nova", "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ability1/displayicon.png"], ["N\u00e9buleuse", "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ability2/displayicon.png"], ["Puits de gravit\u00e9", "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/grenade/displayicon.png"], ["Division cosmique", "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ultimate/displayicon.png"]]], "Brimstone": ["https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/displayicon.png", [["Balise stimulante", "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/grenade/displayicon.png"], ["Bombe incendiaire", "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ability1/displayicon.png"], ["Frappe fumig\u00e8ne", "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ability2/displayicon.png"], ["Rayon orbital", "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ultimate/displayicon.png"]]], "Iso": ["https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/displayicon.png", [["Sape", "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/ability1/displayicon.png"], ["Duel \u00e0 huis clos", "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/ultimate/displayicon.png"], ["Tir coupl\u00e9", "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/ability2/displayicon.png"], ["Contingence", "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/abilities/grenade/displayicon.png"]]], "Clove": ["https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/displayicon.png", [["Coup de boost", "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/grenade/displayicon.png"], ["Ruse", "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/ability2/displayicon.png"], ["Toujours debout", "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/ultimate/displayicon.png"], ["Trouble-f\u00eate", "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/abilities/ability1/displayicon.png"]]], "Neon": ["https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/displayicon.png", [["Vitesse sup\u00e9rieure", "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/ability2/displayicon.png"], ["\u00c9clair relais", "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/ability1/displayicon.png"], ["Voie rapide", "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/grenade/displayicon.png"], ["Ultra-vitesse", "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/abilities/ultimate/displayicon.png"]]], "Yoru": ["https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/displayicon.png", [["Feinte", "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/grenade/displayicon.png"], ["Angle mort", "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/ability1/displayicon.png"], ["Visite surprise", "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/ability2/displayicon.png"], ["Transfert dimensionnel", "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/abilities/ultimate/displayicon.png"]]], "Waylay": ["https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/displayicon.png", [["R\u00e9fraction", "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/ability2/displayicon.png"], ["Saturation", "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/grenade/displayicon.png"], ["Vitesse lumi\u00e8re", "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/ability1/displayicon.png"], ["Crois\u00e9e des chemins", "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/abilities/ultimate/displayicon.png"]]], "Sage": ["https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/displayicon.png", [["Orbe de lenteur", "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ability1/displayicon.png"], ["Orbe de soin", "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ability2/displayicon.png"], ["Orbe barri\u00e8re", "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/grenade/displayicon.png"], ["R\u00e9surrection", "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ultimate/displayicon.png"]]], "Reyna": ["https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/displayicon.png", [["D\u00e9voration", "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/ability1/displayicon.png"], ["Rebuffade", "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/ability2/displayicon.png"], ["\u0152illade", "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/grenade/displayicon.png"], ["Imp\u00e9ratrice", "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/abilities/ultimate/displayicon.png"]]], "Omen": ["https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/displayicon.png", [["Parano\u00efa", "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ability1/displayicon.png"], ["Voile sombre", "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ability2/displayicon.png"], ["Voie des ombres", "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/grenade/displayicon.png"], ["Depuis les ombres", "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ultimate/displayicon.png"]]], "Jett": ["https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/displayicon.png", [["Courant ascendant", "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ability1/displayicon.png"], ["Vent arri\u00e8re", "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ability2/displayicon.png"], ["Averse", "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/grenade/displayicon.png"], ["Temp\u00eate de lames", "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ultimate/displayicon.png"]]]},colors=['#64f0e2','#ff677d','#ffd978','#c99fff','#ffffff'],tools=['Déplacer','Agent','Crayon','Flèche','Zone','Mur','Spike','Texte','Gomme','Main','Lineup'],images=new Map(),copy=structuredClone;
-let owner='',lib=[],idx=0,i=0,t=0,color=0,agent='Omen',skill=-1,labels=false,flip=false,zoom=1,pan=[0,0],drag,undo=[],redo=[],timer=0,selectMap='',msg='',word='',before='',conn,peer,remote=false;
+let owner='',lib=[],idx=0,i=0,t=0,color=0,agent='Omen',skill=-1,labels=false,flip=false,zoom=1,pan=[0,0],drag,undo=[],redo=[],timer=0,selectMap='',msg='',word='',before='',remote=false;
 const doc=()=>lib[idx],phase=()=>doc().steps[i],key=()=> 'twixx.tactics.v1.'+owner,
 fresh=map=>({map,name:map+' · Nouveau plan',side:'Attaque',steps:[{note:'',duration:4,items:[]}]}),
 newPlan=map=>{lib.push(fresh(map));open(lib.length-1)},
@@ -4894,13 +4903,36 @@ function stop(){clearTimeout(timer);timer=0}
 function play(){
  if(timer){stop();refresh();return}
  i=0;
- function next(){timer=setTimeout(()=>{if(i+1<doc().steps.length){i++;next()}else{stop();refresh()}},phase().duration*1000);refresh()}
+ function next(){broadcast();timer=setTimeout(()=>{if(i+1<doc().steps.length){i++;next()}else{stop();refresh()}},phase().duration*1000);refresh()}
  next()
 }
 function img(src){
  if(!src)return null;
  if(!images.has(src)){const im=new Image();im.crossOrigin='anonymous';im.onload=im.onerror=()=>{if($('tcCanvas'))draw()};images.set(src,im);im.src=src+'?twixx=board'}
  const im=images.get(src);return im.naturalWidth?im:null
+}
+// Gabarits indicatifs en mètres, par ordre des compétences de la fiche.
+const templates={
+ Gekko:'c5 c12 c4 c6',Fade:'c7 c25 f15 b35',Breach:'c12 b30 b10 b32',Deadlock:'c5 c6 c7 b20',Tejo:'c5 c5 b30 f12',Raze:'c4 c6 f12 c6',Chamber:'c13 c6 p p','KAY/O':'c4 c12 c15 c15',Skye:'f15 c12 c18 p',Cypher:'c4 f20 w12 p',Sova:'c5 c30 f15 b55',Miks:'c6 c5 p b30',Killjoy:'c5 c5 f25 c32',Harbor:'w30 b20 c5 b30',Vyse:'w10 c12 c6 c25',Viper:'c5 w40 c5 c10',Hush:'c10 p b16 c6',Phoenix:'w18 c5 c12 p',Veto:'c6 c5 p c6',Astra:'c5 c5 c5 w60',Brimstone:'c6 c5 c5 c10',Iso:'b20 b24 p b14',Clove:'p c5 p c6',Neon:'p c5 b25 p',Yoru:'b15 c12 p p',Waylay:'p c6 b15 b32',Sage:'c6 p w10 p',Reyna:'p p c12 p',Omen:'b25 c5 p p',Jett:'p b12 c4 p'
+};
+const px={Ascent:7,Split:7.8,Fracture:7.8,Bind:5.9,Breeze:7,Abyss:8.1,Lotus:7.2,Sunset:7.8,Pearl:7.8,Summit:7.5,Icebox:7.2,Corrode:7,Haven:7.5};
+let visible=true,custom='',sizeM=5;
+const kinds={c:'Rayon',b:'Couloir',f:'Cône',w:'Mur',p:'Repère'};
+function preset(n,k){const v=templates[n]?.split(' ')[k]||'p';return [v[0],Number(v.slice(1))||5]}
+function area(c,a){
+ const [kind,len]=preset(a.name,a.ability),form=a.form||kind;if(form==='p')return;
+ const [x,y]=a.pts[0],[u,v]=a.pts[1]||[x,y],s=px[doc().map]||7;
+ const r=a.pts[1]?Math.max(4,Math.hypot(u-x,v-y)):len*s;
+ c.save();c.translate(flip?1000-x:x,flip?1000-y:y);c.rotate((a.pts[1]?Math.atan2(v-y,u-x):-Math.PI/2)+(flip?Math.PI:0));
+ const w=form==='w'?s:form==='b'?s*(a.name==='Breach'&&a.ability===3?11:4):0;
+ c.fillStyle=a.ink+'42';c.strokeStyle=a.ink;c.lineWidth=2.5;c.beginPath();
+ if(form==='c')c.arc(0,0,r,0,Math.PI*2);
+ else if(form==='f'){c.moveTo(0,0);c.arc(0,0,r,-Math.PI/4,Math.PI/4);c.closePath()}
+ else c.rect(0,-w,r,w*2);
+ c.fill();c.stroke();c.setLineDash([6,5]);c.beginPath();c.moveTo(0,0);c.lineTo(r,0);c.stroke();c.setLineDash([]);
+ c.translate(r,0);c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fillStyle=a.ink;c.fill();c.strokeStyle='#101726';c.stroke();
+ c.rotate(-((a.pts[1]?Math.atan2(v-y,u-x):-Math.PI/2)+(flip?Math.PI:0)));c.font='bold 17px Segoe UI';c.textAlign='center';c.lineWidth=5;
+ const txt='≈ '+Math.round(r/s*10)/10+' m';const ty=a.pts[1]&&(flip?-1:1)*(a.pts[1][1]-y)>0?33:-16;c.strokeText(txt,0,ty);c.fillText(txt,0,ty);c.restore()
 }
 function draw(out){
  const cv=out||$('tcCanvas');if(!cv||!doc())return;
@@ -4914,11 +4946,12 @@ function draw(out){
  if(base){c.save();if(flip){c.translate(1000,1000);c.rotate(Math.PI)}c.globalAlpha=.88;c.drawImage(base,0,0,1000,1000);c.restore()}
  else label(images.get(url)?.complete?'Plan indisponible · Vérifie la connexion':'Chargement du plan…',500,500,23);
  for(const [area,region,x,y] of sites){const site=region==='Site';if(site||labels)label(site?area:region,flip?1000-x:x,flip?1000-y:y,site?34:16,site?'#ffde8a':'#d7e4ff')}
+ if(visible)for(const a of phase().items)if(a.type===11)area(c,a);
  for(const item of phase().items){
  const {type:k,ink,name,ability,text}=item,pts=item.pts.map(([x,y])=>flip?[1000-x,1000-y]:[x,y]),[x,y]=pts[0],[u,v]=pts.at(-1),r=Math.hypot(u-x,v-y);
  c.save();c.lineCap=c.lineJoin='round';c.lineWidth=6;c.fillStyle=c.strokeStyle=ink;
  if(k===1||k===11){
- const radius=k===1?32:24,src=k===1?agents[name]?.[0]:agents[name]?.[1][ability]?.[1],icon=img(src);
+ const radius=k===1?30:17,src=k===1?agents[name]?.[0]:agents[name]?.[1][ability]?.[1],icon=img(src);
  disk(x,y,radius,'#12162c',ink);
  if(icon){c.save();c.clip();const w=radius*(k===1?1:.76);c.drawImage(icon,x-w,y-w,2*w,2*w);c.restore()}
  else label(name.slice(0,2),x,y);
@@ -4959,9 +4992,10 @@ function mount(){
  if(t===8&&n<0)return;
  remember();
  if(t===8){a.splice(n,1);draw();savePlan();return}
- if(t===0){drag={id:e.pointerId,p,item:a[n],origin:copy(a[n].pts)}}
+ if(t===0){const obj=a[n];if(obj.type===11&&visible&&obj.pts[1]&&dist2(p,obj.pts[1])<18)drag={id:e.pointerId,item:obj,resize:true};else drag={id:e.pointerId,p,item:a[n],origin:copy(a[n].pts)}}
  else{
  const item={type:t,ink:colors[color],name:agent,ability:skill,text:t===7||t===10?word:t===11?agents[agent][1][skill][0]:'',pts:[p]};
+ if(t===11){item.form=custom;if(custom!=='p')item.pts.push([p[0],p[1]-sizeM*px[doc().map]])}
  a.push(item);drag={id:e.pointerId,p,item}
  }
  draw()
@@ -4970,7 +5004,8 @@ function mount(){
  if(!drag||drag.id!==e.pointerId)return;
  const p=at(e),d=drag;
  if(d.pan){const s=1000/cv.getBoundingClientRect().width;pan=d.pan.map((x,j)=>limit(-zoom*450,x+s*(j?e.clientY-d.y:e.clientX-d.x),zoom*450))}
- else if(d.origin)d.item.pts=d.origin.map(pt=>pt.map((v,j)=>limit(0,v+p[j]-d.p[j],1000)));
+ else if(d.resize||t===11&&d.item.form!=='p'){if(dist2(d.item.pts[0],p)>6)d.item.pts[1]=p}
+ else if(d.origin)d.item.pts=d.origin.map((pt,n)=>pt.map((v,j)=>n&&d.item.type===11?v+limit(0,d.origin[0][j]+p[j]-d.p[j],1000)-d.origin[0][j]:limit(0,v+p[j]-d.p[j],1000)));
  else if(t===2){if(dist2(p,d.item.pts.at(-1))>3)d.item.pts.push(p)}
  else if([3,4,5,10].includes(t))d.item.pts[1]=p;
  else d.item.pts[0]=p;
@@ -4992,14 +5027,14 @@ function panel(){
  list=(label,a,fn,selected=-1)=>`<select aria-label="${label}" onchange="Tac.pick('${fn}',+this.value)">${selected<0?'<option value="-1">'+label+'</option>':''}${a.map((v,j)=>`<option value="${j}" ${j===selected?'selected':''}>${esc(v)}</option>`).join('')}</select>`,
  field=(v,k,max)=>`<input aria-label="${k==='name'?'Nom du plan':'Annotation'}" placeholder="${k==='name'?'Nom du plan':'Texte à placer'}" maxlength="${max}" value="${esc(v)}" oninput="Tac.edit('${k}',this.value)">`,
  sides=['Attaque','Défense'],names=Object.keys(agents).sort();
- return `<div class="tcRow">${peer?btn(online()?conn?.host?'En direct · '+(online()+1)+' ×':'En direct ×':'Connexion ×','close',true,'Quitter la session'):''}${list('Map',MAPS,'map',MAPS.indexOf(d.map))}${list('Camp',sides,'side',sides.indexOf(d.side))}${field(d.name,'name',65)}${btn('＋ Plan','new')}${btn('↗','full',false,'Plein écran')}</div>
+ return `${liveUI(btn)}<div id="tcWorkspace" ${room&&!room.host&&!room.synced?'inert':''}><div class="tcRow">${list('Map',MAPS,'map',MAPS.indexOf(d.map))}${list('Camp',sides,'side',sides.indexOf(d.side))}${field(d.name,'name',65)}${btn('＋ Plan','new')}${btn('↗','full',false,'Plein écran')}</div>
  <div class="tcBody"><div class="tcBoard"><canvas width="1600" height="1600" id="tcCanvas" aria-label="Plan tactique de ${esc(d.map)}"></canvas><div class="tcTag">${esc(d.map)} · ${i+1}/${d.steps.length}</div>
- <div class="tcRow tcScale">${btn('Noms','labels',labels,'Afficher les lieux')}${btn('↻','flip',false,'Retourner la map')}${btn('−','out')}<button id="tcZoom" onclick="Tac.do('reset')">${Math.round(zoom*100)} %</button>${btn('+','in')}</div></div>
+ <div class="tcRow tcScale">${btn('Zones','areas',visible)}${btn('Noms','labels',labels,'Afficher les lieux')}${btn('↻','flip',false,'Retourner la map')}${btn('−','out')}<button id="tcZoom" onclick="Tac.do('reset')">${Math.round(zoom*100)} %</button>${btn('+','in')}</div></div>
  <aside class="tcSide"><div class="tcLayer">
  ${list('Compo Twixx',comps().map(c=>c.name||c.map),'comp')}
  <div class="tcRow"><img onerror="this.hidden=true" src="${agents[agent][0]}" alt="">${list('Agent',names,'agent',names.indexOf(agent))}${btn('Poser','tool1',t===1)}</div>
  <div class="tcRow tcIcons">${agents[agent][1].map(([n,url],j)=>`<button aria-label="${esc(n)}" title="${esc(n)}" class="${t===11&&skill===j?'on':''}" onclick="Tac.pick('ability',${j})">${url?`<img onerror="this.replaceWith(this.alt)" alt="${esc(n.slice(0,3))}" src="${url}">`:esc(n.slice(0,2))}</button>`).join('')}</div>
- <small>${t===11?esc(agents[agent][1][skill][0]):'Choisis une compétence à placer'}</small></div>
+ ${t===11?`<strong style="color:var(--ice)">${esc(agents[agent][1][skill][0])}</strong><div class="tcRow">${list('Forme',Object.values(kinds),'form',Object.keys(kinds).indexOf(custom))}${custom==='p'?'':list('Portée',Array.from({length:60},(_,j)=>(j+1)+' m'),'size',sizeM-1)}</div><small>Clic pour poser · glisse pour orienter et régler la portée.</small>`:'<small>Choisis une compétence ou déplace le point de portée.</small>'}<small>Zones estimées, sans collision avec les murs.</small></div>
  <div class="tcLayer"><div class="tcRow tcColors">${colors.map((hex,j)=>`<button aria-label="${['Alliés','Adversaires','Jaune','Violet','Blanc'][j]}" class="${j===color?'on':''}" onclick="Tac.pick('color',${j})"><i style="--ink:${hex}"></i></button>`).join('')}</div>
  <div class="tcRow">${tools.map((k,j)=>j===1?'':btn(k,'tool'+j,t===j)).join('')}</div>
  ${[7,10].includes(t)?field(word,'word',36):''}
@@ -5009,23 +5044,19 @@ function panel(){
  <textarea id="tcNotes" placeholder="Consignes de la phase…" maxlength="1200" aria-label="Consignes" oninput="Tac.edit('note',this.value)">${esc(f.note)}</textarea></div></aside></div>
  <div class="tcRow">${btn(timer?'■ Arrêter':'▶ Lire','play',!!timer)}${d.steps.map((_,j)=>btn('Phase '+(j+1),'step'+j,i===j)).join('')}${btn('＋ Phase','add',false,'Copier cette phase et continuer')}${list('Durée',[1,2,3,4,5,6,8,10,15,20,30].map(v=>v+' s'),'time',[1,2,3,4,5,6,8,10,15,20,30].indexOf(f.duration))}${btn('Retirer','remove',false,'Retirer la phase')}</div>
  <div class="tcRow" style="margin-top:12px">${list('Bibliothèque',lib.map(p=>p.name.startsWith(p.map+' · ')?p.name:p.map+' · '+p.name),'lib',idx)}${btn('Dupliquer','copy')}${btn('PNG','png')}${btn('Exporter','file')}${btn('Importer','read')}<input hidden type="file" id="tcFile" accept=".json" onchange="Tac.read(this.files[0])"><small id="tcStatus">${esc(msg)}</small></div>
- <details ${peer?'open':''}><summary>Session en direct · ${online()?conn?.host?'connectée · '+(online()+1)+' participants':'connectée à l’organisateur':'jusqu’à 6 participants'}</summary>
- <p>Connexion directe WebRTC. Échangez les codes en privé avec un coéquipier de confiance. La connexion peut révéler votre adresse IP à ce joueur et au serveur STUN de Google. Certains réseaux bloquent la connexion. Seul le plan ouvert est partagé. Modifiez-le à tour de rôle. Les pseudos et notes du plan sont inclus. L’organisateur crée une invitation différente par joueur et relaie les modifications. Changer de plan ou quitter la page termine la connexion.</p>
- ${peer?btn('Fermer la session','close'):btn('Créer une invitation','invite')}
- <textarea id="tcCode" style="display:block;width:100%;margin:8px 0" placeholder="Colle ici l’invitation ou la réponse">${esc(code)}</textarea>
- ${peer&&conn?.readyState==='open'?(conn.host&&links.size<5?btn('Inviter un autre joueur','invite'):''):(code?btn('Copier le code','clip'):'')+(!peer||conn?.host?btn(peer?'Valider la réponse':'Répondre à une invitation','join'):'')}</details>
- <details><summary>Gestion du plan et aide</summary><p>Chaque map possède ses propres plans. Le rouge identifie les adversaires. La main déplace le plan après zoom. Une nouvelle phase reprend la précédente. Les portées sont dessinées à la main. Les plans restent dans ce navigateur. Transmets le fichier JSON pour continuer sur un autre appareil. Plans et icônes via Valorant-API.</p>
- ${lib.length>1?btn('Supprimer ce plan','delete'):''}</details>`
+ <details><summary>Gestion du plan et aide</summary><p>Chaque map possède ses propres plans. Le rouge identifie les adversaires. La main déplace le plan après zoom. Une nouvelle phase reprend la précédente. Les gabarits de compétences sont indicatifs. Ajuste leur taille en déplaçant le point coloré. Les plans restent dans ce navigateur. Transmets le fichier JSON pour continuer sur un autre appareil. Plans et icônes via Valorant-API.</p>
+ ${lib.length>1?btn('Supprimer ce plan','delete'):''}</details></div>`
 }
 function update(fn){remember();fn();savePlan();refresh()}
 function edit(k,v){if(k==='word'){word=v;return}if(k==='name')doc().name=v;else phase().note=v;savePlan()}
 function pick(k,j){
- if(j<0)return;
+ if(j<0)return;if(room&&['map','lib'].includes(k)){refresh();return status('Quitte le salon pour changer de plan')}
  if(k==='map'){const m=MAPS[j],n=lib.findLastIndex(p=>p.map===m);if(n<0)newPlan(m);else open(n)}
  if(k==='lib')open(j);
  if(k==='side')return update(()=>{flip=!!j;doc().side=j?'Défense':'Attaque'});
  if(k==='agent'){agent=Object.keys(agents).sort()[j];t=1}
- if(k==='ability'){skill=j;t=11}
+ if(k==='ability'){skill=j;t=11;[custom,sizeM]=preset(agent,j);visible=true}
+ if(k==='form')custom=Object.keys(kinds)[j];if(k==='size')sizeM=j+1;
  if(k==='color')color=j;
  if(k==='time')return update(()=>phase().duration=[1,2,3,4,5,6,8,10,15,20,30][j]);
  if(k==='comp')return update(()=>{
@@ -5037,6 +5068,8 @@ function pick(k,j){
 }
 function download(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Twixx-'+doc().map+'-P'+(i+1)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function act(k){
+ if(room&&['new','copy','delete','read'].includes(k))return status('Quitte le salon pour changer de plan');
+ if(room&&!room.host&&(k.startsWith('step')||['play','add','remove'].includes(k)))return status('Les phases sont pilotées par l’hôte');
  if(k==='full')return (document.fullscreenElement?document.exitFullscreen():$('tcRoot').requestFullscreen()).catch(()=>say('Plein écran indisponible'));
  if(k==='play')return play();
  if(k==='undo')return history(undo,redo);
@@ -5056,10 +5089,11 @@ function act(k){
  if(k==='new')newPlan(doc().map);
  if(k==='copy'){lib.push(copy(doc()));open(lib.length-1);doc().name=doc().name.slice(0,55)+' (copie)';savePlan()}
  if(k==='delete'&&lib.length>1){lib.splice(idx,1);open(Math.max(0,idx-1))}
+ if(k==='areas')visible=!visible;
  if(k==='labels')labels=!labels;
  if(k==='flip')flip=!flip;
  if(k.startsWith('tool'))t=+k.slice(4);
- if(k.startsWith('step'))i=+k.slice(4);
+ if(k.startsWith('step')){i=+k.slice(4);broadcast()}
  refresh()
 }
 function validate(raw){
@@ -5069,68 +5103,121 @@ function validate(raw){
  return {map:d.map,name:str(d.name,250),side:d.side,steps:d.steps.map(f=>{
  if(![1,2,3,4,5,6,8,10,15,20,30].includes(f.duration)||f.items.length>1500)throw Error();
  return {note:str(f.note,1200),duration:f.duration,items:f.items.map(a=>{
- if(![1,2,3,4,5,6,7,10,11].includes(a.type)||!colors.includes(a.ink)||!Object.hasOwn(agents,a.name)||!a.pts.length||!a.pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1000)))throw Error();
+ if(![1,2,3,4,5,6,7,10,11].includes(a.type)||!colors.includes(a.ink)||!Object.hasOwn(agents,a.name)||!a.pts.length||!a.pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=(a.type===11?-1000:0)&&v<=(a.type===11?2000:1000))))throw Error();
  if(a.type===11&&(!Number.isInteger(a.ability)||!agents[a.name][1][a.ability]))throw Error();
- return {name:a.name,ink:a.ink,type:a.type,text:str(a.text,200),pts:a.pts,ability:a.type===11?a.ability:-1}
+ return {form:Object.hasOwn(kinds,a.form)?a.form:undefined,name:a.name,ink:a.ink,type:a.type,text:str(a.text,200),pts:a.pts,ability:a.type===11?a.ability:-1}
  })}
  })}
 }
 async function read(file){if(!file)return;try{if(file.size>3000000)throw Error();lib.push(validate(await file.text()));open(lib.length-1);refresh()}catch{say('Fichier de stratégie invalide')}}
-let code='';
-const links=new Map(),online=()=>[...links.values()].filter(ch=>ch?.readyState==='open').length;
-function broadcast(skip){
- if(!links.size)return;
- const text=JSON.stringify(doc());
- if(new Blob([text]).size>60000){say('Plan trop volumineux pour la session en direct');return}
- for(const ch of links.values())if(ch&&ch!==skip&&ch.readyState==='open'&&ch.synced)ch.send(text)
+let room=null,liveOpen=false,draft='',info='',loading,server='E';
+const servers={E:'wss://broker.emqx.io:8084/mqtt',H:'wss://broker.hivemq.com:8884/mqtt'};
+const enc=new TextEncoder(),hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
+function status(s){info=s;if($('tcInfo'))$('tcInfo').textContent=s}
+function disconnect(){
+ const r=room;room=null;draft='';info='';liveOpen=false;
+ if(!r)return;
+ clearInterval(r.pulse);clearTimeout(r.pending);clearTimeout(r.wait);r.client?.end(true)
 }
-function drop(pc){
- const ch=links.get(pc);links.delete(pc);
- if(ch){ch.onmessage=ch.onopen=ch.onclose=null;ch.close()}
- pc.onconnectionstatechange=pc.ondatachannel=null;pc.close();
- if(peer===pc){peer=[...links.keys()].at(-1)||null;conn=links.get(peer)||null;code=''}
+function liveUI(btn){
+ return `<details class="tcLive" ${liveOpen?'open':''} ontoggle="if(this.isConnected)Tac.expand(this.open)"><summary>Multijoueur <span id="tcInfo" role="status">${esc(info||'Créer ou rejoindre')}</span></summary>
+ ${room?`<div class="tcRow">${room.host?'<input id="tcCode" readonly value="'+room.code+'" onclick="this.select()">'+btn('Copier le code','clip'):'<b>Participant</b>'}${btn('Quitter','close')}</div>
+ <small>${room.host?'Envoie ce même code en privé à chaque joueur.':'Les phases suivent l’hôte.'} Modifiez le plan à tour de rôle. Quitte le salon pour changer de plan.</small>`:
+ `<p>Le relais public choisi voit les connexions. Le plan, les pseudos et les notes sont chiffrés dans le navigateur. Toute personne ayant le code peut les lire et les modifier. Partage-le uniquement avec ton équipe.</p>
+ <div class="tcRow"><select aria-label="Relais" onchange="Tac.server(this.value)"><option value="E" ${server==='E'?'selected':''}>EMQX</option><option value="H" ${server==='H'?'selected':''}>HiveMQ</option></select>${btn('Créer le salon','invite')}<input id="tcJoin" placeholder="Code du salon" autocomplete="off" maxlength="60" value="${esc(draft)}" oninput="Tac.draft(this.value)">${btn('Rejoindre','join')}</div>`}</details>`
 }
-function disconnect(){for(const pc of [...links.keys()])drop(pc);code=''}
-function attach(channel,host){
- const pc=peer;links.set(pc,channel);channel.host=host;
- conn=channel;channel.synced=host;
- channel.onopen=()=>{code='';say('Session connectée');if(host)savePlan();refresh()};
- channel.onclose=()=>{drop(pc);say('Déconnexion du participant');refresh()};
- let first=!host;
- channel.onmessage=e=>{
- try{
- const next=validate(e.data);
- remote=channel;channel.synced=true;stop();drag=null;
- if(first){first=false;lib.push(next);idx=lib.length-1;i=t=0;flip=next.side==='Défense'}
- else lib[idx]=next;
- i=Math.min(i,next.steps.length-1);undo=[];redo=[];savePlan();refresh()
- }catch{say('Mise à jour refusée')}finally{remote=false}
- }
+function loadMQ(){
+ if(window.mqtt)return Promise.resolve();
+ return loading||=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./mqtt.min.js';s.onload=resolve;s.onerror=()=>{loading=null;reject(Error())};document.head.append(s)})
 }
 async function live(k){
  if(k==='close'){disconnect();refresh();return}
- if(k==='clip'){try{await navigator.clipboard.writeText(code||$('tcCode').value);say('Code copié')}catch{$('tcCode').select()}return}
+ if(k==='clip'){try{await navigator.clipboard.writeText(room.code);status('Code copié')}catch{$('tcCode').select();status('Copie la sélection')}return}
+ if(room)return;
+ const host=k==='invite',code=host?'TX'+server+'-'+hex(16):$('tcJoin').value.trim().replace(/\s/g,'');
+ if(!/^TX[EH]-[a-f0-9]{32}$/.test(code))return status('Code incomplet · demande le nouveau code TX à l’hôte');
+ const r=room={host,code,id:hex(10),peers:new Map(),rev:0,seen:0,queue:Promise.resolve()};
+ stop();liveOpen=true;status('Connexion…');refresh();
  try{
- const host=k==='invite',data=host?null:JSON.parse(atob($('tcCode').value.trim()));
- if(peer&&!host){if(data.type!=='answer')throw Error();await peer.setRemoteDescription(data);return}
- if(!host&&data.type!=='offer')throw Error();
- if(links.size>=5)return;
- const pc=peer=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
- links.set(pc,null);conn=null;
- pc.onconnectionstatechange=()=>{if(links.has(pc)&&pc.connectionState==='failed'){drop(pc);say('Connexion impossible · Utilise Exporter');refresh()}};
- if(host)attach(pc.createDataChannel('plan'),true);
- else{pc.ondatachannel=e=>{if(peer===pc&&!conn)attach(e.channel,false)};await pc.setRemoteDescription(data)}
- say('Création du code…');
- await pc.setLocalDescription(host?await pc.createOffer():await pc.createAnswer());
- if(pc.iceGatheringState!=='complete')await new Promise(r=>{pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')r()};setTimeout(r,5000)});
- if(peer!==pc||conn?.readyState==='open')return;
- code=btoa(JSON.stringify(pc.localDescription));refresh();$('tcCode').value=code;$('tcCode').select();
- say(host?'Envoie ce code puis colle la réponse ici':'Renvoie ce code à l’organisateur')
- }catch{if(peer&&conn?.readyState!=='open')drop(peer);refresh();say('Code invalide ou connexion indisponible')}
+ await loadMQ();
+ const raw=Uint8Array.from(code.slice(4).match(/../g),v=>parseInt(v,16));
+ r.key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+ r.topic='twixx/v3/'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw))).join('-');
+ if(r!==room)return;
+ const c=r.client=window.mqtt.connect(servers[code[2]],{keepalive:25,reconnectPeriod:3500,connectTimeout:9000,queueQoSZero:false,resubscribe:false});
+ const show=()=>{if(room!==r)return;
+ const now=Date.now();for(const [id,at] of r.peers)if(now-at>25000)r.peers.delete(id);
+ if(!host&&now-r.seen>25000)r.synced=false;
+ const workspace=$('tcWorkspace');if(workspace)workspace.inert=!host&&!r.synced;
+ status(!r.ready?'Relais indisponible · reconnexion…':host?'Hôte · '+(1+r.peers.size)+' en ligne':now-r.seen>25000?'En attente de l’hôte · vérifie le code':'Connecté · '+(r.count||2)+' en ligne')};
+ const pulse=()=>{if(!r.ready||room!==r)return;show();sendRoom(r,host?'ping':r.synced?'here':'join')};
+ r.pulse=setInterval(pulse,8000);
+ c.on('error',()=>{if(room===r)status('Relais inaccessible · essaie l’autre relais')});
+ c.on('close',()=>{r.ready=r.synced=false;show()});
+ c.on('connect',()=>c.subscribe(r.topic,{qos:1},(err,g)=>{
+ if(room!==r)return;
+ if(err||!g?.length||g[0].qos>1){status('Salon inaccessible · essaie l’autre relais');return}
+ r.ready=true;show();pulse()
+ }));
+ c.on('message',(topic,p)=>{if(topic!==r.topic||p.length>250000)return;
+ r.queue=r.queue.then(async()=>{
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:p.subarray(0,12)},r.key,p.subarray(12));
+ if(room!==r)return;
+ const m=JSON.parse(new TextDecoder().decode(bytes));
+ if(m.id===r.id||!Number.isFinite(m.rev)||Math.abs(Date.now()-m.time)>300000)return;
+ if(host){
+ r.peers.set(m.id,Date.now());
+ if(m.kind==='join')sendRoom(r,'state');
+ if(m.kind==='edit'){
+ let ack='';
+ if(m.rev===r.rev&&!drag&&!r.pending){applyRoom(r,m);r.rev++;ack=m.edit}
+ sendRoom(r,'state',ack)
+ }
+ }else if(['state','ping'].includes(m.kind)){
+ r.seen=Date.now();r.count=m.count;
+ if(m.kind==='ping'){if(!r.synced||m.rev>r.rev||r.sent)sendRoom(r,'join')}
+ else if(!r.synced||m.rev>=r.rev){
+ const own=r.sent&&m.ack===r.sent;
+ if(own){r.rev=m.rev;r.sent=null;if(r.dirty){r.dirty=false;broadcast()}}
+ else if(!r.synced||m.rev>r.rev||r.sent){clearTimeout(r.pending);r.pending=null;r.sent=null;r.dirty=false;applyRoom(r,m);r.synced=true;r.rev=m.rev}
+ }
+ }
+ if(r.lastCount!==r.peers.size||r.lastShown!==r.synced){r.lastCount=r.peers.size;r.lastShown=r.synced;show()}
+ }).catch(()=>{})
+ })
+ }catch{if(room===r){disconnect();liveOpen=true;status('Connexion impossible · ouvre la version en ligne et réessaie');refresh()}}
 }
-return {view,leave,do:act,edit,pick,read,fromMap(){selectMap=S.sel;go('tactic')}}
+function applyRoom(r,m){
+ const next=validate(m.plan);
+ if(!r.host&&!r.received){lib.push(next);idx=lib.length-1;t=0;flip=next.side==='Défense';r.received=true}
+ else lib[idx]=next;
+ if(!r.host)r.synced=true;if(!r.host)i=limit(0,Number.isInteger(m.phase)?m.phase:0,next.steps.length-1);
+ i=Math.min(i,next.steps.length-1);
+ drag=null;undo=[];redo=[];
+ remote=true;try{savePlan()}finally{remote=false}
+ const el=document.activeElement,field=el?.matches('#tcNotes,[aria-label="Nom du plan"]')?el.getAttribute('aria-label'):null,pos=field?el.selectionStart:0;
+ refresh();
+ if(field){const a=$('tcRoot').querySelector('[aria-label="'+field+'"]');a.focus({preventScroll:true});a.setSelectionRange(pos,pos)}
+}
+async function sendRoom(r,kind,ack=''){
+ if(!r.ready||room!==r)return;
+ try{
+ const iv=crypto.getRandomValues(new Uint8Array(12)),plan=['state','edit'].includes(kind)?JSON.stringify(doc()):undefined;
+ const data=enc.encode(JSON.stringify({kind,ack,edit:r.sent,id:r.id,rev:r.rev,count:1+r.peers.size,time:Date.now(),phase:i,plan}));
+ if(data.length>245000){r.sent=null;return status('Plan trop gros · divise-le en plusieurs plans')}
+ const result=await crypto.subtle.encrypt({name:'AES-GCM',iv},r.key,data);
+ const packet=new Uint8Array(12+result.byteLength);packet.set(iv);packet.set(new Uint8Array(result),12);
+ if(room===r&&r.ready)r.client.publish(r.topic,packet,{qos:plan?1:0,retain:false})
+ }catch{if(room===r)status('Envoi impossible · vérifie la connexion')}
+}
+function broadcast(skip){
+ const r=room;if(!r||skip)return;
+ if(!r.host&&!r.synced)return;
+ if(!r.host&&r.sent){r.dirty=true;return}
+ clearTimeout(r.pending);r.pending=setTimeout(()=>{r.pending=null;if(r.host)r.rev++;else r.sent=hex(8);sendRoom(r,r.host?'state':'edit')},180)
+}
+return {expand:v=>liveOpen=v,draft:v=>draft=v,server:v=>server=v,view,leave,do:act,edit,pick,read,fromMap(){selectMap=S.sel;go('tactic')}}
 })();
-
 
 function prView(){
  const d=premier,refresh=`<button type="button" class="prRefresh" onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Actualiser'}</button>`;
