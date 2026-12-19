@@ -1720,6 +1720,16 @@ html body #app .matchJump small{color:var(--m)}
 @media(max-width:850px){.prMetrics{grid-template-columns:repeat(2,1fr)}.prTop small{margin-left:0}.prView{padding:14px}.prTop{gap:7px}.prTop strong{width:100%}}
 body.on-dash #app .dsh-grid.prFour{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){body.on-dash #app .dsh-grid.prFour{grid-template-columns:minmax(0,1fr)}}
+
+.feedInfo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--m);margin:0 0 16px}
+.feedInfo strong{font-weight:600;color:var(--t)}.feedInfo small{margin-left:auto;font-size:12px}
+#app .feedInfo button{padding:5px 10px;font-size:13px}
+#app #autoGames[aria-pressed=true],#app .focusPlayer td{background:rgba(var(--rr),.14);color:var(--t)}
+#app #autoGames[aria-pressed=true]{border-color:var(--r)}
+.feedMark{font-size:11px;font-weight:600;color:var(--ok);background:#35be9717;padding:2px 7px;border-radius:6px}
+.feedLine{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#app .finder select{min-width:145px;max-width:100%}
+@media(max-width:760px){.feedInfo{gap:7px}.feedInfo>span{width:100%}.feedInfo small{margin-left:0;margin-right:auto}#app .finder #playerFilter{flex:1}#app .mx summary:has(.feedMark,.feedLine){display:flex;flex-wrap:wrap;gap:8px}#app .finder input{width:100%;min-width:140px}}
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -1944,11 +1954,11 @@ const verBanner=()=>hasNew()?'<div class="c" style="border-left:3px solid var(--
 const K='teamops_v1',def=()=>({name:'TWIXX HQ',pts:{win:100,loss:25,goal:600},rank:[],players:[],maps:[...MAPS],matches:[],strats:[],comps:[],w:{m:40,c:25,s:20,h:15},staff:[],coach:null,preps:[],must:'',ban:'',sel:'Bind',gp:[],view:'dash',col:false,ign:[],opps:[],planning:[],moments:[],wmaps:{},push:{api:'',pub:'',tz:'Europe/Paris'}});
 let S;try{S=Object.assign(def(),JSON.parse(localStorage[K]||'{}'))}catch(e){S=def()}
 if(S.name==='TEAM OPS — VALORANT')S.name='TWIXX HQ';S.pts=Object.assign({win:100,loss:25,goal:600},S.pts||{});if(!Array.isArray(S.rank))S.rank=[];
-const UIK=['view','col','sel','w','must','ban'],strip=o=>{const c={...o};UIK.forEach(k=>delete c[k]);return JSON.stringify(c)};
-let BASEJ='',BASES='';const setBase=()=>{BASEJ=JSON.stringify(S);BASES=strip(S)};
+const UIK=['view','col','sel','w','must','ban'],strip=o=>{const c=manualState(o);UIK.forEach(k=>delete c[k]);return JSON.stringify(c)};
+let BASEJ='',BASES='';const setBase=()=>{BASEJ=JSON.stringify(manualState(S));BASES=strip(S)};
 const save=()=>{try{
  if(!canEdit()&&BASES&&strip(S)!==BASES){const ui={};UIK.forEach(k=>ui[k]=S[k]);S=Object.assign(def(),JSON.parse(BASEJ),ui);toast('Modification réservée à l’admin');render(1);return}
- localStorage[K]=JSON.stringify(S);if(canEdit())setBase()}catch(e){toast('Sauvegarde locale impossible')}};
+ localStorage[K]=JSON.stringify(manualState(S));if(canEdit())setBase()}catch(e){toast('Sauvegarde locale impossible')}};
 const SYNC_LS='teamops_sync';let SYNC;try{SYNC=Object.assign({url:SYNC_DEFAULT,key:SYNC_KEY_DEFAULT,last:''},JSON.parse(localStorage[SYNC_LS]||'{}'))}catch(e){SYNC={url:SYNC_DEFAULT,key:SYNC_KEY_DEFAULT,last:''}}
 if(!SYNC.url&&SYNC_DEFAULT)SYNC.url=SYNC_DEFAULT;
 const saveSync=()=>{try{localStorage[SYNC_LS]=JSON.stringify(SYNC)}catch(e){}};
@@ -2275,8 +2285,8 @@ function dashG(){
  <div class="g"><div class="c"><h3>Derniers résultats</h3>${S.matches.slice(-5).reverse().map(m=>`<div>${esc(m.date)} <b class="${m.res=='V'?'ok':'bad'}">${esc(m.res)}</b> ${esc(m.score)} vs ${esc(m.opp)}</div>`).join('')||'<span class="m">Aucun match.</span>'}</div>
  <div class="c"><h3>Victoires par type de match</h3>${MTYPES.map(t=>{const l=S.matches.filter(m=>mty(m)==t);return l.length?`<div class="dr"><span>${t} — ${wr(l)}% (${l.length})</span>${bar(wr(l))}</div>`:''}).join('')||'<span class="m">Aucune donnée.</span>'}</div></div>`}
 function rosterG(){const act=S.players.filter(p=>p.active);return`<h2>Roster</h2><div class="g">${act.map(p=>`<div class="c" style="border-left-color:${RC[RM[p.main]]||'#8d93a5'}">${av(p,40)}<b class="pn">${esc(p.name)}</b>${roleBadges(p)}</div>`).join('')||'<div class="c m">Aucun joueur.</div>'}</div>`}
-function matchesG(){const L=S.matches.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))),W=L.filter(m=>m.res=='V').length,D=L.filter(m=>m.res=='D').length;
- return`<h2>Matchs</h2>${L.length?`<div class="mx-sum"><b>${L.length} match${L.length>1?'s':''}</b><span class="ok">${W} V</span><span class="bad">${D} D</span><span class="m">${wr(L)}% de victoires</span></div>`:''}${L.slice(0,40).map(m=>{const col=m.res=='V'?'var(--ok)':m.res=='D'?'#ff6672':'#8d93a5';return`<div class="c mx" style="margin-bottom:10px;border-left-color:${col}"><div class="mx-sum" style="margin:0;gap:10px;flex-wrap:wrap"><span class="mx-d">${esc(m.date)}</span><span class="rb ${m.res}">${m.res=='V'?'VICTOIRE':m.res=='D'?'DÉFAITE':'NUL'} ${esc(m.score)}</span><b>${esc(m.map)}</b><span>vs ${esc(m.opp)}</span><span class="tag" style="color:${TC[mty(m)]||'#8d93a5'}">${esc(mty(m))}</span></div></div>`}).join('')||'<div class="gx-empty"><b>Aucun match enregistré</b></div>'}`}
+function matchesG(){const picker=playerPick(),L=S.matches.filter(byPlayer).sort((a,b)=>String(b.date).localeCompare(String(a.date))),W=L.filter(m=>m.res=='V').length,D=L.filter(m=>m.res=='D').length;
+ return`<h2>Matchs</h2><div class="qbar">${picker}</div>${L.length?`<div class="mx-sum"><b>${L.length} match${L.length>1?'s':''}</b><span class="ok">${W} V</span><span class="bad">${D} D</span><span class="m">${wr(L)}% de victoires</span></div>`:''}${L.slice(0,40).map(m=>{const col=m.res=='V'?'var(--ok)':m.res=='D'?'#ff6672':'#8d93a5';return`<div class="c mx" style="margin-bottom:10px;border-left-color:${col}"><div class="mx-sum" style="margin:0;gap:10px;flex-wrap:wrap"><span class="mx-d">${esc(m.date)}</span><span class="rb ${m.res}">${m.res=='V'?'VICTOIRE':m.res=='D'?'DÉFAITE':'NUL'} ${esc(m.score)}</span><b>${esc(m.map)}</b><span>vs ${esc(m.opp)}</span><span class="tag" style="color:${TC[mty(m)]||'#8d93a5'}">${esc(mty(m))}</span>${performanceRow(m)}</div></div>`}).join('')||'<div class="gx-empty"><b>Aucun match pour cette sélection</b></div>'}`}
 const V={
 dash(){if(isGuest()||(!canEdit()&&!S.matches.length&&!S.rank.length&&!pts().t))return dashG();const A=S.players.filter(p=>p.active),n=S.matches.length,g=wr(S.matches),ms=mapStats(),rec=[];
  if(n<5)rec.push(`Statistiques insuffisantes : ${n}/5 matchs enregistrés pour des recommandations fiables.`);
@@ -2360,14 +2370,14 @@ maps(){
 
  <h3 style="margin-top:20px">Plans (${ps.length}${ps.length!=allp.length?' sur '+allp.length:''})</h3>${allp.length?`<div class="row"><div class="gx-pills" style="margin:0">${[['','Tous',allp.length],...['Attaque','Défense','Reprise de site'].map(s=>[s,s,allp.filter(z=>z.side==s).length])].map(([k,l,n])=>`<button class="${PSF==k?'on':''}" onclick="PSF='${k}';render(1)">${l}<em>${n}</em></button>`).join('')}</div><input id="sq" type="search" placeholder="Chercher dans les plans…" value="${esc(PSQ)}" oninput="PSQ=this.value;render(1)" style="min-width:200px"></div>`:''}
  <div class="g">${ps.map(s=>`<details class="c pln" ${PSO[s.id]?'open':''} ontoggle="PSO['${s.id}']=this.open"><summary><b>${esc(s.name)}</b> <span class="tag">${esc(s.side)}</span>${typeof stTag=='function'?stTag(s):''}${s.obj?`<span class="m">${esc(String(s.obj).slice(0,70))}</span>`:''}</summary><div class="pln-b">${[['Objectif',s.obj],['Compo',s.comp],['Rôles',s.roles],['Actions',s.steps],['Timing',s.timing],['Utilitaires',s.util],['Infos',s.calls],['Plan B',s.planB],['Abandon / rotation',s.abort]].filter(x=>x[1]&&String(x[1]).trim()).map(([l,v])=>`<div><b class="m">${l}</b><div>${esc(v)}</div></div>`).join('')||'<div class="m">Plan vide : clique sur Modifier pour le compléter.</div>'}</div><div class="row" style="margin-bottom:14px"><button onclick="A.editS('${s.id}')">Modifier</button><button onclick="A.dupS('${s.id}')">Dupliquer</button><button onclick="A.cpS('${s.id}')">Copier</button><button class="x" onclick="A.delS('${s.id}')">Suppr.</button></div></details>`).join('')||`<div class="c m">${allp.length?'Aucun plan pour ce filtre.':'Aucun plan enregistré.'}</div>`}</div>`},
-matches(){if(isGuest())return matchesG();const q=(window.MQ||'').trim().toLowerCase(),base=S.matches.filter(m=>(!MF||m.map==MF)&&(!q||(String(m.opp)+' '+m.map+' '+m.date).toLowerCase().includes(q))),bt=base.filter(m=>tf(m,MT)),L=bt.filter(m=>!MR||m.res==MR),W=L.filter(m=>m.res=='V').length,D=L.filter(m=>m.res=='D').length,N=L.length-W-D,
+matches(){if(isGuest())return matchesG();const picker=playerPick(),q=(window.MQ||'').trim().toLowerCase(),base=S.matches.filter(m=>byPlayer(m)&&(!MF||m.map==MF)&&(!q||(String(m.opp)+' '+m.map+' '+m.date).toLowerCase().includes(q))),bt=base.filter(m=>tf(m,MT)),L=bt.filter(m=>!MR||m.res==MR),W=L.filter(m=>m.res=='V').length,D=L.filter(m=>m.res=='D').length,N=L.length-W-D,
  arr=(MD=='asc'?L.slice():L.slice().reverse()).sort((a,b)=>String(a.date).localeCompare(String(b.date))*(MD=='asc'?1:-1)),sh=arr.slice(0,MN),
  TP=[['','Tous'],['★','★ Importants'],...MTYPES.map(t=>[t,t])],RP=[['','Tous'],['V','Victoires'],['D','Défaites'],['N','Nuls']],
  row=m=>{const col=m.res=='V'?'var(--ok)':m.res=='D'?'#ff6672':'#8d93a5',db=[['Ce qui a fonctionné',m.ok],['Ce qui a raté',m.ko],['Rounds décisifs',m.rounds],['Communication',m.comm],['Ajustements',m.adj]].filter(x=>x[1]&&String(x[1]).trim());
-  return`<details class="c mx" style="margin-bottom:10px;border-left-color:${col}" ${MO[m.id]?'open':''} ontoggle="MO['${m.id}']=this.open"><summary><span class="mx-d">${esc(m.date)}</span><span class="rb ${m.res}">${m.res=='V'?'VICTOIRE':m.res=='D'?'DÉFAITE':'NUL'} ${esc(m.score)}</span><b>${esc(m.map)}</b><span>vs ${esc(m.opp)}</span><span class="tag" style="color:${TC[mty(m)]||'#8d93a5'}">${esc(mty(m))}${isImp(m)?' ★':''}</span>${m.vod?`<a class="tag" href="${esc(m.vod)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Ouvrir la VOD du match">▶ VOD</a>`:''}</summary><div class="mx-b"><div class="m">Départ : ${esc(m.side)||'—'} · Compo : ${esc((m.agents||[]).join(', '))||'—'}</div>${m.vod?`<div style="margin-top:8px"><a href="${esc(m.vod)}" target="_blank" rel="noopener noreferrer"><button type="button" class="p">▶ Regarder la VOD</button></a></div>`:''}
-  ${(m.stats||[]).length?`<div style="overflow-x:auto;margin-top:10px"><table><tr><th>Joueur</th><th>Agent</th>${SC.map(c=>`<th title="${c[2]}">${c[1]}</th>`).join('')}</tr>${m.stats.map(s=>`<tr><td>${av(s.n,22)}${esc(s.n)}${isSubRow(s)?' <span class="tag" title="Remplaçant lors de ce match">Remplaçant</span>':''}</td><td>${s.ag?`<span class="ch" style="--rc:${AG[s.ag]?RC[AG[s.ag][0]]:'#8d93a5'}">${esc(s.ag)}</span>`:'—'}</td>${SC.map(c=>`<td>${(s[c[0]]!=null&&s[c[0]]!=='')?s[c[0]]:'—'}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="m" style="margin-top:10px">Aucune stat saisie pour ce match.</div>'}
-  ${db.length?`<div class="mx-db">${db.map(([l,v])=>`<div><b>${l}</b>${esc(v)}</div>`).join('')}</div>`:'<div class="m" style="margin:10px 0">Aucun débrief rédigé.</div>'}<div class="row" style="margin:0"><button onclick="A.editM('${m.id}')">Modifier</button><button class="x" onclick="A.delM('${m.id}')">Suppr.</button></div></div></details>`};
- return`<div class="qbar finder"><button class="p" onclick="A.editM()">+ Match</button><input id="mq" type="search" aria-label="Recherche" placeholder="Adversaire, map ou date" value="${esc(window.MQ)}" oninput="MQ=this.value;MN=15;render(1)"><button aria-expanded="${filterOpen}" onclick="filterOpen=!filterOpen;render(1)">Filtres${[MF,MT,MR,MD=='asc'].filter(Boolean).length?' · '+[MF,MT,MR,MD=='asc'].filter(Boolean).length:''} ${filterOpen?'−':'+'}</button>${MF||MQ||MT||MR||MD=='asc'?'<button onclick="A.mfr()">Effacer</button>':''}</div>
+  return`<details class="c mx" style="margin-bottom:10px;border-left-color:${col}" ${MO[m.id]?'open':''} ontoggle="MO['${m.id}']=this.open"><summary><span class="mx-d">${esc(m.date)}</span><span class="rb ${m.res}">${m.res=='V'?'VICTOIRE':m.res=='D'?'DÉFAITE':'NUL'} ${esc(m.score)}</span><b>${esc(m.map)}</b><span>vs ${esc(m.opp)}</span><span class="tag" style="color:${TC[mty(m)]||'#8d93a5'}">${esc(mty(m))}${isImp(m)?' ★':''}</span>${performanceRow(m)}${m.vod?`<a class="tag" href="${esc(m.vod)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Ouvrir la VOD du match">▶ VOD</a>`:''}</summary><div class="mx-b">${m.twixxSource?'<div class="m">HenrikDev · KAST estimé avec une fenêtre de 5 s pour les échanges.</div>':''}<div class="m">Départ : ${esc(m.side)||'—'} · Compo : ${esc((m.agents||[]).join(', '))||'—'}</div>${m.vod?`<div style="margin-top:8px"><a href="${esc(m.vod)}" target="_blank" rel="noopener noreferrer"><button type="button" class="p">▶ Regarder la VOD</button></a></div>`:''}
+  ${(m.stats||[]).length?`<div style="overflow-x:auto;margin-top:10px"><table><tr><th>Joueur</th><th>Agent</th>${SC.map(c=>`<th title="${c[2]}">${c[1]}</th>`).join('')}</tr>${m.stats.map(s=>`<tr class="${playerFilter===s.n?'focusPlayer':''}"><td>${av(s.n,22)}${esc(s.n)}${isSubRow(s)?' <span class="tag" title="Remplaçant lors de ce match">Remplaçant</span>':''}</td><td>${s.ag?`<span class="ch" style="--rc:${AG[s.ag]?RC[AG[s.ag][0]]:'#8d93a5'}">${esc(s.ag)}</span>`:'—'}</td>${SC.map(c=>`<td>${(s[c[0]]!=null&&s[c[0]]!=='')?s[c[0]]:'—'}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="m" style="margin-top:10px">Aucune stat saisie pour ce match.</div>'}
+  ${db.length?`<div class="mx-db">${db.map(([l,v])=>`<div><b>${l}</b>${esc(v)}</div>`).join('')}</div>`:'<div class="m" style="margin:10px 0">Aucun débrief rédigé.</div>'}<div class="row" style="margin:0"><button onclick="A.editM('${m.id}')">Modifier</button>${m.twixxSource?'':`<button class="x" onclick="A.delM('${m.id}')">Suppr.</button>`}</div></div></details>`};
+ return`<div class="qbar finder"><button class="p" onclick="A.editM()">+ Match</button>${picker}<input id="mq" type="search" aria-label="Recherche" placeholder="Adversaire, map ou date" value="${esc(window.MQ)}" oninput="MQ=this.value;MN=15;render(1)"><button id="autoGames" aria-pressed="${apiOnly}" onclick="apiOnly=!apiOnly;MN=15;render(1)">Automatiques</button><button aria-expanded="${filterOpen}" onclick="filterOpen=!filterOpen;render(1)">Filtres${[MF,MT,MR,MD=='asc'].filter(Boolean).length?' · '+[MF,MT,MR,MD=='asc'].filter(Boolean).length:''} ${filterOpen?'−':'+'}</button>${playerFilter||apiOnly||MF||MQ||MT||MR||MD=='asc'?'<button onclick="A.mfr()">Effacer</button>':''}</div>
  ${filterOpen?`<div class="qbar fset">${[['MF','Map',[['','Toutes les maps'],...S.maps.map(x=>[x,x])]],['MT','Type',TP],['MR','Résultat',RP],['MD','Date',[['desc','Plus récents'],['asc','Plus anciens']]]].map(([key,title,opts])=>`<label>${title}<select onchange="A.mf('${key}',this.value)">${opts.map(([k,l])=>`<option value="${esc(k)}" ${window[key]===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`).join('')}</div>`:''}
 
 
@@ -2491,7 +2501,7 @@ xt(k){XT=k;render(1)},
 sfr(){SM='';ST='';render(1)},
 rfr(){RFR='';RFS='';RSO='';window.RFN='';window.RQ='';render(1)},
 mf(k,v){window[k]=v;MN=15;render(1)},
-mfr(){MD='desc';MF='';MQ='';MT='';MR='';MN=15;render(1)},
+mfr(){playerFilter='';apiOnly=false;MD='desc';MF='';MQ='';MT='';MR='';MN=15;render(1)},
 more(){MN+=15;render(1)},
 mall(o){S.matches.forEach(m=>MO[m.id]=o);render(1)},
 prevAv(){const g=n=>{const e=document.querySelector('#dlg [name='+n+']');return e?e.value:''};$('avp').innerHTML=av({name:g('name')||'?',photo:g('photo'),main:g('main'),ring:g('ring')},64)},
@@ -2634,7 +2644,7 @@ async sync(){
   const d=JSON.parse(await r.text());
   if(!Array.isArray(d.players)||!Array.isArray(d.matches))throw new Error('format invalide');
   if(!confirm('Remplacer tes données par la version partagée ('+d.players.length+' joueur(s), '+d.matches.length+' match(s)) ?\n\nTes données actuelles sont sauvegardées : tu pourras annuler juste après.'))return;
-  try{localStorage.teamops_prev=JSON.stringify(S)}catch(e){if(!confirm('Impossible de sauvegarder tes données actuelles avant remplacement (stockage du navigateur plein). Continuer sans pouvoir annuler ?'))return}
+  try{localStorage.teamops_prev=JSON.stringify(manualState(S))}catch(e){if(!confirm('Impossible de sauvegarder tes données actuelles avant remplacement (stockage du navigateur plein). Continuer sans pouvoir annuler ?'))return}
   const keep={view:S.view,col:S.col,sel:S.sel};
   const jv=d._appv;delete d._appv;S=Object.assign(def(),d,keep);fixMaps();setBase();save();const vr=verCheck(jv);
   SYNC.last=new Date().toLocaleString('fr-FR');SYNC.ts=Date.now();saveSync();render();toast('Mise à jour réussie · '+S.players.length+' joueur(s), '+S.matches.length+' match(s)');chkSession();
@@ -2657,7 +2667,10 @@ async autoSync(){
   if(SYNC.h===h)return;
   const d=JSON.parse(t);if(!Array.isArray(d.players)||!Array.isArray(d.matches))return;
   if(document.querySelector('dialog[open]'))return;
-  try{localStorage.teamops_prev=JSON.stringify(S)}catch(e){}
+  // Ne pas effacer de matchs locaux si le partage est en retard.
+  const localGames=manualState(S).matches;
+  if(localGames.length>d.matches.length&&localGames.some(m=>!m.demo&&m.id&&!d.matches.some(x=>x.id===m.id)))return;
+  try{localStorage.teamops_prev=JSON.stringify(manualState(S))}catch(e){}
   const keep={view:S.view,col:S.col,sel:S.sel},jv=d._appv;delete d._appv;
   S=Object.assign(def(),d,keep);fixMaps();setBase();save();verCheck(jv);
   SYNC.h=h;SYNC.last=new Date().toLocaleString('fr-FR');SYNC.ts=Date.now();saveSync();render(1);chkSession();
@@ -2674,7 +2687,7 @@ Object.assign(A,{chf(k,v){window[k]=v;render(1)},prAll(o){window.PRO=window.PRO|
 window.PRO=window.PRO||{};window.PSO=window.PSO||{};window.OPO=window.OPO||{};
 const FABS={matches:()=>A.editM(),roster:()=>RT=='s'?A.editSt():A.editP(),plan:()=>A.editPl(),gen:()=>A.editC(),maps:()=>mapOpen?A.editS():A.addMap()};
 function fabGo(){const f=FABS[S.view];if(f&&canEdit())f()}
-function render(keep){if(['prep','opps','cmp'].includes(S.view)){S.view='dash';try{history.replaceState(null,'','#dash')}catch{}}if(!V[S.view]||!navOK(S.view))S.view='dash';const y=scrollY,fe=document.activeElement,fid=fe&&fe.id,fs=fe&&fe.selectionStart,bd=BD();
+function render(keep){mergeGames();if(['prep','opps','cmp'].includes(S.view)){S.view='dash';try{history.replaceState(null,'','#dash')}catch{}}if(!V[S.view]||!navOK(S.view))S.view='dash';const y=scrollY,fe=document.activeElement,fid=fe&&fe.id,fs=fe&&fe.selectionStart,bd=BD();
  const cur=NAV.find(n=>n[0]==S.view)||NAV[0],cg=NAV.slice(0,NAV.indexOf(cur)+1).reduce((g,n)=>n[5]||g,'');
  document.body.classList.toggle('navcol',!!(USER&&PROF.col=='1'));document.body.classList.toggle('menu-lg',!!(USER&&PROF.menu=='lg'));document.body.classList.toggle('mob',isMob());document.body.classList.toggle('ro',!canEdit());document.body.classList.toggle('guest',isGuest());document.body.classList.toggle('nofab',!(canEdit()&&FABS[S.view]));
  $('nav').innerHTML=`<h1>${mark}<span class="nt">${esc(S.name)}</span></h1>${acctChip()}<button class="ks" onclick="pal()" title="Recherche rapide (Ctrl+K)"><span>${vector("find",17)}</span><span class="nt">Rechercher…</span><kbd class="nt">Ctrl K</kbd></button>`+NAVV().map(([k,l,ic,ds,pr,gr],i)=>(gr?`<div class="gl">${gr}</div>`:'')+`<a tabindex="0" class="${S.view==k?'on':''}${navPin().includes(k)||isGuest()?'':' sec'}" style="--po:${navPin().indexOf(k)}" title="${l}${i<10?' (touche '+(i==9?0:i+1)+')':''}" onclick="navTo('${k}')" onkeydown="if(event.key=='Enter')navTo('${k}')"><i>${ic}</i><span>${l}</span>${bd[k]?`<em>${bd[k]}</em>`:''}</a>`).join('')+`<a tabindex="0" class="more-m${isMob()&&!navPin().includes(S.view)?' on':''}" onclick="A.more()"><i>⋯</i><span>Plus</span>${isMob()&&(NQ.length||issues().length)?`<em>${NQ.length+issues().length}</em>`:''}</a><button class="tg" onclick="A.menu()" title="Réduire ou agrandir le menu">${USER&&PROF.col=='1'?'»':'‹  Réduire'}</button>`;
@@ -2682,8 +2695,8 @@ function render(keep){if(['prep','opps','cmp'].includes(S.view)){S.view='dash';t
  document.title=S.name+' · '+cur[1];
  $('asb').innerHTML=USER&&USER.as?`<span>👁 ${USER.self?'Vue joueur (ton compte)':'Vue de <b>'+esc(USER.name)+'</b>'}</span><button class="p" onclick="A.viewBack()">${USER.self?'↩ Repasser en admin':'↩ Retour à mon profil'}</button>`:'';
 
- if(USER&&S.view==='dash')queueMicrotask(()=>prSync());
- const body=(S.view==='dash'?'<div id="prPanel">'+prView()+'</div>':'')+V[S.view]().replace(/<h2>.*?<\/h2>/,'');
+ if(USER)queueMicrotask(()=>prSync());
+ const body=(S.view==='dash'?'<div id="prPanel">'+prView()+'</div>':'')+(['stats','matches'].includes(S.view)?feedInfo():'')+V[S.view]().replace(/<h2>.*?<\/h2>/,'');
  $('app').innerHTML=`<header class="ph ${S.view=="dash"?"summit":""}"><div><div class="bc">${esc(S.name)}${cg?' / '+cg:''}</div><h2><i>${cur[2]}</i>${cur[1]}</h2><div class="m">${cur[3]}</div></div>${S.view=='dash'?skyChoice():''}</header><div class="pb${keep?'':' in'}">${body}</div>`;
  if(!canEdit())document.querySelectorAll('#app [onchange*="A.tg"],#app [onchange*="A.pn"],#nm,#pw,#pl,#pg').forEach(e=>e.disabled=true);
  if(keep)scrollTo(0,y);
@@ -2760,7 +2773,7 @@ A.pub=async()=>{if(!canEdit())return deny();const t=ghTok(),g=ghGist();
  if(!g)return toast('Le lien partagé n’est pas un lien de gist GitHub : la publication directe n’est pas possible. Vérifie le lien dans Données › Mise à jour partagée.');
  if(!confirm('Publier tes données sur le lien partagé ?\n\nLes joueurs les recevront avec « Mettre à jour depuis le lien ».'))return;
  try{toast('Publication…');
-  const r=await fetch('https://api.github.com/gists/'+g.id,{method:'PATCH',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({files:{[g.file]:{content:JSON.stringify({...S,_appv:APP_VERSION},null,1)}}})});
+  const r=await fetch('https://api.github.com/gists/'+g.id,{method:'PATCH',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({files:{[g.file]:{content:JSON.stringify({...manualState(S),_appv:APP_VERSION},null,1)}}})});
   if(!r.ok)throw new Error(r.status==401?'jeton invalide ou expiré':r.status==403?'accès refusé (permission « gist » manquante ?)':r.status==404?'gist introuvable (il doit appartenir au compte du jeton)':'HTTP '+r.status);
   const n=new Date().toLocaleString('fr-FR');try{localStorage.teamops_lastexp=Date.now();localStorage.teamops_lastpub=n}catch(e){}
   if(S.view=='data')render(1);toast('Publié sur GitHub · '+S.players.length+' joueur(s), '+S.matches.length+' match(s)');
@@ -4009,7 +4022,7 @@ function pgSum(v){const td=ymd(new Date()),ms=S.matches.slice().sort((a,b)=>Stri
 let UNDOS=null,UNDOT=0;
 function cdUndoBar(snap){UNDOS=snap;let e=$('undo');if(!e){e=document.createElement('div');e.id='undo';e.setAttribute('role','status');$('app').prepend(e)}$('app').prepend(e);e.innerHTML='<span>Suppression effectuée.</span><button type="button" onclick="A.undo()">Annuler</button>';e.className='s';clearTimeout(UNDOT);UNDOT=setTimeout(()=>{e.className='';UNDOS=null},9000)}
 A.undo=function(){if(!UNDOS||!canEdit())return;try{S=Object.assign(def(),JSON.parse(UNDOS))}catch(e){return toast('Restauration impossible')}UNDOS=null;clearTimeout(UNDOT);const e=$('undo');if(e)e.className='';save();render(1);toast('Suppression annulée')};
-['delM','delP','delPr','delS','delComp','delE','delO','delSt','delPl','delRank'].forEach(n=>{const f=A[n];if(typeof f!='function')return;A[n]=function(){const snap=JSON.stringify(S);const r=f.apply(this,arguments);try{if(JSON.stringify(S)!==snap)cdUndoBar(snap)}catch(e){}return r}});
+['delM','delP','delPr','delS','delComp','delE','delO','delSt','delPl','delRank'].forEach(n=>{const f=A[n];if(typeof f!='function')return;A[n]=function(){const snap=JSON.stringify(manualState(S));const r=f.apply(this,arguments);try{if(JSON.stringify(manualState(S))!==snap)cdUndoBar(snap)}catch(e){}return r}});
 
 /* --- Palette Ctrl+K : cartes, collection, aide --- */
 {const _pi=palItems;palItems=function(q){const it=_pi(q);if(q&&q[0]=='+')return it;const nq=norm(q||''),ex=[{g:'Aller à',t:'Cartes spéciales',s:'MVP du mois, meilleur tournoi, records, aces',ic:'▣',f:()=>{CDT='special';navTo('cards')}},{g:'Aller à',t:'Collection de cartes',s:'Toutes les cartes d’un joueur',ic:'▣',f:()=>{CDT='coll';navTo('cards')}},{g:'Aide',t:'Comment ça marche ? (légende et glossaire)',s:'Aide de la page en cours',ic:'?',f:()=>A.hw()}];
@@ -4097,7 +4110,7 @@ function mapPage(m){
  ${canEdit()||fields.some(([k])=>nt[k])?`<details class="notes" ${!canEdit()?'open':''}><summary>Notes tactiques</summary><div class="spread">${fields.filter(([k])=>canEdit()||nt[k]).map(([k,l])=>`<label>${l}${canEdit()?`<textarea onchange="mcMn('${k}',this.value)">${esc(nt[k]||'')}</textarea>`:`<p>${esc(nt[k])}</p>`}</label>`).join('')}</div></details>`:''}`
 }
 function focusSaved(i){GT='mine';window.CMF='';focusTeam=i;save();render();if(S.view==='gen'){scrollTo(0,0);document.querySelector('.booklist [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}}
-function jumpGame(i){const g=S.matches[i];MQ='';MR=MT='';MD='desc';MF=g.map;MN=S.matches.length;MO[g.id]=true;go('matches');requestAnimationFrame(()=>[...document.querySelectorAll('.mx')].find(x=>x.getAttribute('ontoggle')?.includes("'"+g.id+"'"))?.scrollIntoView({block:'center'}))}
+function jumpGame(i){const g=S.matches[i];playerFilter='';apiOnly=false;MQ='';MR=MT='';MD='desc';MF=g.map;MN=S.matches.length;MO[g.id]=true;go('matches');requestAnimationFrame(()=>[...document.querySelectorAll('.mx')].find(x=>x.getAttribute('ontoggle')?.includes("'"+g.id+"'"))?.scrollIntoView({block:'center'}))}
 function jumpTeam(i){GT='mine';window.CMF=S.comps[i].map;focusTeam=i;go('gen')}
 let focusTeam=-1;
 function playbook(){
@@ -4124,6 +4137,57 @@ function heatCell(r,x,rows){
 
 
 let premier=null,prBusy=false,prError=false,prLast=0;
+// Rebuild the read-only match overlay from the original entries on every new feed.
+let playerFilter='',apiOnly=false;
+const syncedRows=new WeakMap();
+function manualState(state){
+ return {...state,matches:state.matches.flatMap(m=>syncedRows.has(m)?(syncedRows.get(m)?[syncedRows.get(m)]:[]):[m])}
+}
+function teamName(n){
+ const key=norm(n),alias={lipton828:'lipton'};
+ return (S.players.find(p=>norm(p.name)===key)||S.players.find(p=>alias[key]&&norm(p.name)===alias[key]))?.name||n
+}
+function mergeGames(){
+ if(!USER||!Array.isArray(premier?.games))return;
+ const rows=manualState(S).matches.slice(),used=new Set();
+ const sameScore=(a,b)=>String(a).replace(/\D+/g,'-')===String(b).replace(/\D+/g,'-');
+ for(const g of premier.games){
+  if(!/^api-[a-f0-9]{24}$/.test(g.id)||used.has(g.id)||!Array.isArray(g.stats)||g.stats.length!==5||!MTYPES.includes(g.type)||!/^\d{4}-\d\d-\d\d$/.test(g.date))continue;
+  const stats=g.stats.map(s=>({n:teamName(s.n),ag:s.ag,...Object.fromEntries(SC.map(([k])=>[k,s[k]]).filter(([,v])=>Number.isFinite(v)))}));
+  const exact=rows.find(m=>m.id===g.id||m.twixxSource===g.id);
+  const candidates=rows.filter(m=>!used.has(m.id)&&!m.twixxSource&&m.date===g.date&&norm(m.map)===norm(g.map)&&mty(m)===g.type&&
+   (sameScore(m.score,g.score)||g.type!=='Compétition'&&norm(m.opp)===norm(g.opp)));
+  const old=exact||(candidates.length===1?candidates[0]:candidates.find(m=>norm(m.opp)===norm(g.opp)&&sameScore(m.score,g.score)));
+  const fresh={...g,stats,id:old?.id||g.id,twixxSource:g.id};
+  if(old){
+   Object.assign(fresh,{...old,stats,twixxSource:g.id,score:g.score,res:g.res,agents:g.agents});
+   for(const s of stats){
+    const prior=(old.stats||[]).find(x=>norm(teamName(x.n))===norm(s.n));
+    if(prior)Object.assign(s,{...prior,...s});
+   }
+   rows[rows.indexOf(old)]=fresh;
+  }else rows.push(fresh);
+  used.add(g.id);used.add(fresh.id);syncedRows.set(fresh,old||null);
+ }
+ S.matches=rows.sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.time||'').localeCompare(String(b.time||'')));
+}
+function playerPick(){
+ const names=[...new Set(S.matches.flatMap(m=>(m.stats||[]).filter(s=>s.k!=null||s.ag).map(s=>s.n)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ if(!names.includes(playerFilter))playerFilter='';
+ return `<select aria-label="Filtrer par joueur" id="playerFilter" onchange="playerFilter=this.value;MN=15;render(1)"><option value="">Tous les joueurs</option>${names.map(n=>`<option value="${esc(n)}" ${n===playerFilter?'selected':''}>${esc(n)}</option>`).join('')}</select>`
+}
+function byPlayer(m){return (!apiOnly||!!m.twixxSource)&&(!playerFilter||(m.stats||[]).some(s=>s.n===playerFilter&&(s.k!=null||s.ag)))}
+function performanceRow(m){
+ const s=playerFilter&&(m.stats||[]).find(x=>x.n===playerFilter);
+ return (m.twixxSource?'<span class="feedMark" title="Données automatiques HenrikDev">Auto</span>':'')+(s?`<span class="feedLine">${esc(s.ag||'')} · ${[s.k,s.d,s.a].map(v=>esc(v??'—')).join(' / ')}</span>`:'')
+}
+function feedInfo(){
+ if(!premier?.games)return '';
+ const games=S.matches.filter(m=>m.twixxSource);
+ return `<div class="feedInfo"><span><strong>${plural(games.length,'match')} synchronisé${games.length>1?'s':''}</strong> · ${games.filter(isImp).length} Premier · ${games.filter(m=>!isImp(m)).length} en compétition à cinq</span><small>${prDate(premier.updated)}</small><button onclick="prSync(true)" ${prBusy?'disabled':''}>Actualiser</button></div>`
+}
+
+
 const prKey='twixx.premier.eu.v1';
 function prValid(d){return d?.schema===1&&d.team==='Twixx'&&d.tag==='Twixx'&&d.region==='eu'&&Number.isFinite(Date.parse(d.updated))&&['wins','losses','matches','points','roundsWon','roundsLost','size','division'].every(k=>Number.isSafeInteger(d[k])&&d[k]>=0)&&['history','players','previous','tournaments'].every(k=>Array.isArray(d[k]))}
 try{const d=JSON.parse(localStorage.getItem(prKey));if(prValid(d))premier=d}catch{}
@@ -4145,7 +4209,7 @@ function prView(){
 function prPaint(){const e=$('prPanel');if(!e)return;const open=$('prMore')?.open;e.innerHTML=prView();if(open&&$('prMore'))$('prMore').open=true}
 async function prSync(force=false){
  if(!USER||document.hidden||prBusy||(!force&&Date.now()-prLast<900000))return;
- prBusy=true;prLast=Date.now();prPaint();const had=!!premier;
+ prBusy=true;prLast=Date.now();prPaint();const previous=premier?.updated;
  try{
  let d;
  for(const url of ['https://raw.githubusercontent.com/MijeMije17/twixx-hq/premier-data/premier.json','https://api.github.com/repos/MijeMije17/twixx-hq/contents/premier.json?ref=premier-data']){
@@ -4159,7 +4223,7 @@ async function prSync(force=false){
  if(!d)throw Error();
  if(!premier||Date.parse(d.updated)>=Date.parse(premier.updated))premier=d;
  try{localStorage.setItem(prKey,JSON.stringify(premier))}catch{}prError=false
- }catch{prError=true}finally{prBusy=false;if(!had&&premier&&S.view==='dash'&&!document.querySelector('dialog[open]'))render(1);else prPaint()}
+ }catch{prError=true}finally{prBusy=false;if(premier&&USER&&(force||previous!==premier.updated)&&!document.querySelector('dialog[open]'))render(1);else prPaint()}
 }
 setInterval(()=>prSync(),900000);
 document.addEventListener('visibilitychange',()=>prSync());
@@ -4188,7 +4252,7 @@ const ixN=v=>v!=null&&v!==''&&!isNaN(+v),ixZ=(v,a,b)=>Math.max(0,Math.min(1,(v-a
 window.ixS=(k,v)=>{IX[k]=v;if(k!='pg')IX.pg=0;render(1)};
 window.ixSh=k=>{IX.sh[k]=IX.sh[k]?0:1;render(1)};
 window.ixSort=k=>{if(IX.sk==k)IX.sd*=-1;else{IX.sk=k;IX.sd=k=='date'?-1:-1}IX.pg=0;render(1)};
-window.ixGo=id=>{const m=S.matches.find(x=>x.id==id);if(!m)return;MO[id]=true;MF=m.map;MQ=m.opp||'';MT='';MR='';MN=999;go('matches')};
+window.ixGo=id=>{playerFilter='';apiOnly=false;const m=S.matches.find(x=>x.id==id);if(!m)return;MO[id]=true;MF=m.map;MQ=m.opp||'';MT='';MR='';MN=999;go('matches')};
 window.ixTip=i=>{const t=document.getElementById('ixtip');if(!t)return;if(i==null){t.style.display='none';return}const c=window.IXC[i];t.innerHTML=c.h;t.style.left=c.x+'%';t.style.display='block'};
 const ixDel=(c,p,d,u)=>c==null||p==null?'<em class="m">pas de période comparable</em>':(x=>`<em class="${Math.abs(x)<Math.pow(10,-d)/2?'m':x>0?'ok':'bad'}">${x>0?'▲ +':x<0?'▼ ':'● '}${x.toFixed(d)}${u||''} vs préc.</em>`)(c-p),
  ixSpark=v=>{v=v.filter(x=>x!=null);if(v.length<2)return'';const lo=Math.min(...v),hi=Math.max(...v),W=100,H=26;return`<svg viewBox="0 0 ${W} ${H}" class="ix-sp" aria-hidden="true"><polyline fill="none" stroke="var(--cy,#19e6ff)" stroke-width="1.6" points="${v.map((x,i)=>(i*W/(v.length-1)).toFixed(1)+','+(H-2-(hi==lo?.5:(x-lo)/(hi-lo))*(H-4)).toFixed(1)).join(' ')}"/></svg>`},

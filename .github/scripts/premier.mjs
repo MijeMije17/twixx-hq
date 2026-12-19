@@ -75,13 +75,24 @@ async function matchFeed(api,team,prior,history,data){
  // Trois membres sur sept suffisent pour croiser tout groupe de cinq. Un historique par passage.
  const candidates=team.member.filter(x=>uuid(x.puuid)).slice(0,Math.max(1,team.member.length-4));
  const cursor=(prior?.cursor||0)%Math.max(1,candidates.length);
+ data.pages={...(prior?.pages||{})};
  data.cursor=(cursor+1)%Math.max(1,candidates.length);
  if(candidates.length&&team.member.length>=5){
   try{
-   const recent=await api('v4/by-puuid/matches/eu/pc/'+candidates[cursor].puuid+'?mode=competitive&size=10');
-   for(const m of recent){
-    const g=project(m,team,'Compétition');
-    if(g&&!games.has(g.id))games.set(g.id,g);
+   const route='v4/by-puuid/matches/eu/pc/'+candidates[cursor].puuid+'?mode=competitive&size=10';
+   const scan=async offset=>{
+    const batch=await api(route+'&start='+offset);
+    for(const m of batch){
+     const g=project(m,team,'Compétition');
+     if(g&&!games.has(g.id))games.set(g.id,g);
+    }
+    return batch;
+   };
+   const recent=await scan(0);
+   const next=data.pages[cursor]??10;
+   if(next>0&&recent.length===10){
+    const older=await scan(next);
+    data.pages[cursor]=older.length===10&&next<90?next+10:0;
    }
   }catch(e){warn('Matchs compétitifs en équipe',e)}
  }
