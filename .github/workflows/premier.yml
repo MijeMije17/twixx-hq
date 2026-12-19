@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/premier.yml', '.github/scripts/premier.mjs', '.github/scripts/ranked.mjs']
   schedule:
-    - cron: '12,42 * * * *'
+    - cron: '4,19,34,49 * * * *'
 permissions:
   contents: write
 concurrency:

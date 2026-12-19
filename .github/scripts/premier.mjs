@@ -173,5 +173,6 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   process.exit(1);
  }
  console.log('::notice::Twixx EU vérifiée. '+data.matches+' matchs, '+data.points+' points.');
- fs.writeFileSync('premier.json',JSON.stringify({...data,updated:new Date().toISOString()})+'\n');
+ const lastScheduled=process.env.GITHUB_EVENT_NAME==='schedule'?new Date().toISOString():prior?.lastScheduled||null;
+ fs.writeFileSync('premier.json',JSON.stringify({...data,lastScheduled,updated:new Date().toISOString()})+'\n');
 }
