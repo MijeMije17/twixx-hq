@@ -7,9 +7,17 @@ const eq=x=>String(x||'').trim().replace(/^#/,'').toLowerCase()==='twixx';
 const uuid=x=>typeof x==='string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(x);
 const number=x=>{if(!Number.isSafeInteger(x)||x<0)throw Error('Champ numérique Premier invalide');return x};
 const text=x=>typeof x==='string'?x.slice(0,90):'';
-async function query(path){
+let pauses=0;
+async function query(path,retry=0){
  const r=await fetch('https://api.henrikdev.xyz/valorant/'+path,{
   headers:{Authorization:process.env.HENRIK_API_KEY,Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(25000)});
+ if(r.status===429&&retry<2&&pauses<3){
+  pauses++;
+  const delay=Math.min(100,Math.max(65,Number(r.headers.get('retry-after'))||0));
+  console.log('Quota HenrikDev · nouvel essai dans '+delay+' s');
+  await new Promise(resolve=>setTimeout(resolve,delay*1000));
+  return query(path,retry+1);
+ }
  if(!r.ok)throw Error('HenrikDev HTTP '+r.status);
  const payload=await r.json();
  if(!payload.data)throw Error('Réponse HenrikDev vide');
