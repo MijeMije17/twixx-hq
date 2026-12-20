@@ -2178,6 +2178,7 @@ html body:not(.mob) #nav #dockFoot .dockItem{font-size:13px;font-weight:550}
 .myLatest>span:last-child{margin-left:auto;color:var(--t)}
 #app .hqColumns .myLatest{margin:0;gap:10px}
 #app .hqColumns .myLatestScores{order:3;flex-basis:100%}
+</style><style>.squad{container-type:inline-size}.sqBar,.sqRow,.sqWho,.sqActions,.sqScore,.sqOptions,#sqNotice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sqBar,.sqScore,.sqFoot{justify-content:space-between}.squad h3{margin:0;font-size:17px}.sqBar{margin:0 0 15px}.squad small{font-size:12px;color:var(--m);display:block}.sqGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}.sqCard,.sqPane,#sqNotice{border-radius:17px;background:linear-gradient(145deg,#ffffff09,transparent),var(--p);border:1px solid var(--bd);overflow:hidden}.sqCard{transition:border-color .2s}.sqCard:is(:hover,.chosen){border-color:var(--r)}.squad .sqMain{width:100%;display:block;text-align:left;background:none;border:0;padding:0;box-shadow:none;border-radius:0;color:var(--t);white-space:normal;transform:none}.sqArt{height:clamp(124px,15cqw,208px);display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at 60% 75%,hsla(var(--hue),80%,63%,.55),transparent 80%),linear-gradient(120deg,#101428,#242939);isolation:isolate}.sqArt>span{font-size:54px;color:#ffffff55}.sqArt img{position:absolute;height:305%;top:-10%;left:50%;max-width:none;width:auto;transform:translateX(-50%);transition:scale .3s;transform-origin:0 0}.sqMain:hover img{scale:1.04}.sqArt small{position:absolute;bottom:0;left:0;right:0;padding:32px 12px 9px;background:linear-gradient(transparent,#07091ce0);color:white}.sqWho{padding:14px 12px 8px;flex-wrap:nowrap;overflow-wrap:anywhere;font-size:15px}.sqWho small{margin-top:4px;font-weight:500}.sqScore{margin:4px 12px 12px;font-size:11px;color:var(--m);font-weight:500}.sqScore b{font-size:14px;color:var(--t)}.sqActions{border-top:1px solid var(--bd);gap:0}.squad .sqActions button{background:none;box-shadow:none;border:0;flex:auto;padding:10px 3px;color:var(--m);font-size:12px}.squad .sqActions button:first-child{color:var(--r)}.squad .sqActions button:hover{background:#8882}.bench .sqArt{height:90px}.bench .sqArt img{height:410%;top:-19%;left:62%}.bench .sqCard{grid-column:span 1}.sqPane,#sqNotice{padding:18px;margin:0 0 24px;scroll-margin:80px;overflow-wrap:anywhere}.sqOptions{margin:14px 0}.sqOptions button{text-align:left;display:flex;gap:10px;align-items:center}.sqDetail{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}.sqForm{margin-top:18px}.sqForm input{min-width:0;max-width:100%}.sqForm .sqRow{margin-top:10px}.sqForm a{color:var(--r)}.sqFoot{margin:18px 0 60px}.sqFoot span{margin-right:auto}.sqGrid.bench{grid-template-columns:repeat(3,minmax(0,1fr))}@container(max-width:930px){.sqGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@container(max-width:590px){.sqGrid,.sqGrid.bench{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sqDetail{grid-template-columns:100%}.sqWho{font-size:13px;padding:10px 7px}.sqScore{margin:2px 7px 10px}.sqScore b{font-size:12px}.squad .sqRow>*{max-width:100%}.sqPane{padding:12px}.sqWho small{font-size:10px}}@media(prefers-reduced-motion:reduce){.sqArt img{transition:none}}.squad .sqMain{height:auto!important;max-height:none!important;display:block!important;line-height:1.4;overflow:visible}.squad .sqMain .sqScore{display:flex!important}.sqCard .sqArt img{pointer-events:none}@container(max-width:590px){.squad .sqMain{padding:0!important}.squad .sqBar .sqAdd{display:none}.squad .sqArt{height:108px}.squad .bench .sqArt{height:84px}}
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -2865,7 +2866,7 @@ plan(){const td=ymd(new Date()),adm=canEdit();let[Y,M]=(window.PLM||td.slice(0,7
  <div class="pl-w">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(x=>`<div>${x}</div>`).join('')}</div><div class="pl-g">${cells}</div>${isMob()?plDP(SEL,adm):''}
  <div class="row pl-lg" style="margin:10px 0 0">${[...PLT,['Matchs','#8d93a5']].map(([n,c])=>`<button type="button" class="pl-fl${(window.PLH||[]).includes(n)?' off':''}" style="--pc:${c}" onclick="A.plF('${n}')" title="Afficher / masquer"><i></i>${n}</button>`).join('')}<span class="m">┅ Matchs saisis (auto)</span><span class="m">↻ Événement répété</span>${adm?'<span class="m pcx">· clic sur un jour = ajouter · glisser un événement = le déplacer</span>':''}</div>
  <h3 style="margin-top:18px">Prochains événements</h3>${up.length?`<div class="g">${up.map(e=>`<div class="c" style="border-left-color:${PLC[e.type]||'#8d93a5'};cursor:pointer;margin-bottom:0" onclick="A.plOpen('${e.id}','${e._o}')"><b>${e.rec?'↻ ':''}${esc(e.title)}</b> <span class="tag">${esc(e.type)}</span><div class="m">${rel(e.date)} · ${esc(plLong(e.date))}${e.time?' · '+esc(e.time):''}${e.rec?' · '+esc(RECN[e.rec]||''):''}${esc(plMapTxt(e))}</div>${e.notes?`<div class="m" style="margin-top:4px">${esc(e.notes)}</div>`:''}</div>`).join('')}</div>`:'<div class="c m">Aucun événement à venir.'+(adm?' Clique sur un jour du calendrier pour en ajouter un.':'')+'</div>'}`},
-roster(){if(isGuest())return rosterG();const q=(window.RQ||'').toLowerCase(),nz=v=>v==null?-1:v,
+roster(){if(isGuest())return rosterG();if(RT!=='s')return Squad.view();const q=(window.RQ||'').toLowerCase(),nz=v=>v==null?-1:v,
  kdP=p=>{const st=S.matches.flatMap(m=>(m.stats||[]).filter(s=>norm(s.n)==norm(p.name)&&s.k!=null)),k=st.reduce((a,x)=>a+(+x.k||0),0),d=st.reduce((a,x)=>a+(+x.d||0),0);return d?k/d:null},
  fd=p=>{const f=formeOf(p.name);return f.n>=3&&f.d!=null?f.d:-9},
  L0=S.players.filter(p=>(p.name+Object.keys(levels(p))).toLowerCase().includes(q)&&(!RFR||p.main==RFR)&&(!window.RFN||fnOf(p).includes(window.RFN))&&(RT=='r'?!p.active:p.active)),
@@ -3087,10 +3088,10 @@ editC(id){const c=S.comps.find(x=>x.id==id)||{map:S.sel,cb:[]};let P=S.players.f
 delComp(id){if(confirm('Supprimer cette composition ?')){S.comps=S.comps.filter(x=>x.id!=id);save();render()}},
 editP(id){const p=S.players.find(x=>x.id==id)||{active:'Oui',main:'Flex',comm:3,reg:3,mast:{}},v={...p,mast:mastStr(p.mast),active:p.active===false?'Non':'Oui'};
  modal(id?'Modifier le joueur':'Nouveau joueur',[{k:'name',l:'Pseudo',req:1},{k:'photo',l:'Photo de profil',t:'photo'},{k:'ring',t:'hid'},{k:'main',l:'Rôle principal',t:'sel',o:['Duelist','Initiator','Controller','Sentinel','Flex']},{k:'subs',l:'Rôles secondaires (ex. Initiator, Controller)'},{k:'fn',l:'Fonctions en jeu (IGL, Entry, Lurker, Support, Anchor, Sniper, Clutch…)'},{k:'mast',l:'Maîtrise des agents : tape un niveau de 1 à 5 sous chaque agent (0 = interdit, vide = non renseigné)',t:'mast'},{k:'style',l:'Style (agressif, lurker, entry, IGL…)'},{k:'comm',l:'Communication (1-5)',t:'number'},{k:'reg',l:'Régularité (1-5) — utilisée seulement tant qu’il y a moins de 3 matchs avec stats, ensuite calculée automatiquement',t:'number'},{k:'dispo',l:'Disponibilité'},{k:'str',l:'Points forts (notes du coach — s’ajoutent aux points forts automatiques issus des stats)',t:'area'},{k:'weak',l:'Points faibles (notes du coach — s’ajoutent aux points faibles automatiques issus des stats)',t:'area'},{k:'notes',l:'Notes du coach',t:'area'},{k:'active',l:'Effectif actif ?',t:'sel',o:['Oui','Non']}],v,o=>{
- const q={...(p.id?p:{id:uid()}),...o,comm:Math.min(5,Math.max(1,+o.comm||3)),reg:Math.min(5,Math.max(1,+o.reg||3)),mast:parseMast(o.mast),active:o.active=='Oui'};
+ if(o.name.includes('#'))return toast('Utilise le pseudo Twixx seul, puis le bouton Riot ID.');if(S.players.some(x=>x.id!==p.id&&norm(x.name)===norm(o.name)))return toast('Ce pseudo existe déjà.');const q={...(p.id?p:{id:uid()}),...o,comm:Math.min(5,Math.max(1,+o.comm||3)),reg:Math.min(5,Math.max(1,+o.reg||3)),mast:parseMast(o.mast),active:o.active=='Oui'};
  if(q.active&&S.players.filter(x=>x.active&&x.id!=q.id).length>=5){q.active=false;toast('5 joueurs actifs max : passé en remplaçant')}
- if(p.id)S.players=S.players.map(x=>x.id==q.id?q:x);else{if(!q.demo){const pw=pwGen(),v=pwVault();q.pw=pwHash(pw);v[q.id]=pw;pwVSave(v);toast('Mot de passe de '+q.name+' : '+pw+' (visible dans Données)')}S.players.push(q)}save();render();toast('Joueur enregistré')})},
-delP(id){if(confirm('Supprimer ce joueur ?')){S.players=S.players.filter(x=>x.id!=id);save();render()}},
+ if(!p.id||!!p.active!==!!q.active)Squad.reset();if(p.id)S.players=S.players.map(x=>x.id==q.id?q:x);else{if(!q.demo){const pw=pwGen(),v=pwVault();q.pw=pwHash(pw);v[q.id]=pw;pwVSave(v);toast('Mot de passe de '+q.name+' : '+pw+' (visible dans Données)')}S.players.push(q)}save();render();toast('Joueur enregistré')})},
+delP(id){if(confirm('Supprimer ce joueur ?')){S.players=S.players.filter(x=>x.id!=id);Squad.reset();save();render()}},
 mv(id,d){const p=S.players.find(x=>x.id==id);if(!p)return;const i=S.players.indexOf(p);let j=i+d;while(j>=0&&j<S.players.length&&!!S.players[j].active!=!!p.active)j+=d;if(j<0||j>=S.players.length)return;[S.players[i],S.players[j]]=[S.players[j],S.players[i]];save();render()},
 addMap(){modal('Nouvelle map',[{k:'n',l:'Nom',req:1}],{},o=>{if(!S.maps.includes(o.n))S.maps.push(o.n);mapOpen=true;PSF=PSQ='';S.sel=o.n;save();render()})},
 editS(id){const s=S.strats.find(x=>x.id==id)||{side:'Attaque'};modal('Plan stratégique – '+S.sel,[{k:'name',l:'Nom',req:1},{k:'side',l:'Côté',t:'sel',o:['Attaque','Défense','Reprise de site']},{k:'cat',l:'Catégorie',t:'sel',o:STC},{k:'status',l:'Statut',t:'sel',o:STS},{k:'site',l:'Site (A, B, mid…)'},{k:'comp',l:'Composition utilisée'},{k:'obj',l:'Objectif'},{k:'roles',l:'Rôle de chaque joueur',t:'area'},{k:'steps',l:'Ordre des actions',t:'area'},{k:'timing',l:'Timing indicatif'},{k:'util',l:'Utilitaires'},{k:'calls',l:'Infos à communiquer',t:'area'},{k:'planB',l:'Plan B',t:'area'},{k:'abort',l:'Conditions d’abandon / rotation',t:'area'}],s,o=>{const q={...(s.id?s:{id:uid(),map:S.sel}),...o};if(s.id)S.strats=S.strats.map(x=>x.id==q.id?q:x);else S.strats.push(q);save();render();toast('Plan enregistré')})},
@@ -3149,7 +3150,7 @@ theme(){A.ptheme(PROF.theme=='light'?'dark':'light')},
 pav(){const e=$('pva');if(e&&USER)e.innerHTML=av({name:USER.name},+e.dataset.sz||64);const c=document.querySelector('.acct');if(c&&USER)c.outerHTML=acctChip();const mp=document.querySelector('#mtop .mpf');if(mp&&USER)mp.innerHTML=av({name:USER.name,main:(S.players.find(p=>norm(p.name)==norm(USER.name))||{}).main},36);const rm=$('pf-rm');if(rm)rm.style.display=PROF.photo?'':'none';const l=$('th-light'),k=$('th-dark');if(l&&k){l.className=PROF.theme=='light'?'p':'';k.className=PROF.theme=='light'?'':'p'}},
 pref(){A.pav();pflush()},
 logout(){const d=$('dlg');if(d&&d.open)d.close();USER=null;PROF={};NF.keys={};const nb=$('notifs');if(nb)nb.innerHTML='';try{localStorage.removeItem('teamops_user');localStorage.removeItem('teamops_asadm')}catch(e){}applyTheme();render();showLogin()},
-act(id){const q=S.players.find(x=>x.id==id);if(!q)return;q.active=!q.active;save();render(1);toast(q.name+' : '+(q.active?'actif':'remplaçant'))},
+act(id){const q=S.players.find(x=>x.id==id);if(q)Squad.start(S.players.indexOf(q))},
 selMap(i){if(S.maps[i]){mapOpen=true;S.sel=S.maps[i];save();render(1)}},
 dupS(id){const q=S.strats.find(x=>x.id==id);if(!q)return;S.strats.push({...q,id:uid(),name:q.name+' (copie)'});save();render(1);toast('Plan dupliqué')},
 hint(k,v){HINT[k]=v;try{localStorage.teamops_hints=JSON.stringify(HINT)}catch(e){}render(1)},
@@ -3297,7 +3298,7 @@ function render(keep){if(S.view!=='recap'||!USER||isGuest())Annual.stop();if(S.v
  if(USER)queueMicrotask(()=>prSync());
  const scope=['stats','matches'].includes(S.view);
  const hub=S.view==='dash'&&!isGuest();
- const body=hub?hqHome():S.view==='cards'&&!isGuest()?glassCards():(S.view==='dash'?'<div id="prPanel">'+prView()+'</div>'+glassDash(USER?.name||''):'')+(S.view==='roster'?rkSetup():'')+(scope?rkNav():'')+(scope&&rk.on?rkView():(scope?feedInfo():'')+V[S.view]().replace(/<h2>.*?<\/h2>/,''));
+ const body=hub?hqHome():S.view==='cards'&&!isGuest()?glassCards():(S.view==='dash'?'<div id="prPanel">'+prView()+'</div>'+glassDash(USER?.name||''):'')+(scope?rkNav():'')+(scope&&rk.on?rkView():(scope?feedInfo():'')+V[S.view]().replace(/<h2>.*?<\/h2>/,''));
  $('app').innerHTML=(hub?'':`<header class="ph ${S.view=="dash"?"summit":""}"><div><div class="bc">${esc(S.name)}${cg?' / '+cg:''}</div><h2><i>${cur[2]}</i>${cur[1]}</h2><div class="m">${cur[3]}</div></div>${S.view=='dash'?skyChoice():''}</header>`)+`<div class="pb${keep?'':' in'}">${body}</div>`;
  if(!canEdit())document.querySelectorAll('#app [onchange*="A.tg"],#app [onchange*="A.pn"],#nm,#pw,#pl,#pg').forEach(e=>e.disabled=true);
  if(keep)scrollTo(0,y);
@@ -4911,7 +4912,7 @@ function rkLink(name){
 function rkSetup(){
  if(!isAdmin())return '';
  const states=premier?.rankedStatus||{};
- const labels={off:'Désactivé',format:'Format invalide · Pseudo#TAG attendu',missing:'Riot ID à ajouter',roster:'Absent du relevé Premier',region:'Compte hors EU',unknown:'Compte introuvable',history:'Historique indisponible',limit:'Quota atteint · nouvel essai automatique',error:'Service indisponible · nouvel essai automatique',empty:'Aucun match classé disponible'};
+ const labels={mismatch:'Compte différent de Premier ou de l’historique',off:'Désactivé',format:'Format invalide · Pseudo#TAG attendu',missing:'Riot ID à ajouter',roster:'Absent du relevé Premier',region:'Compte hors EU',unknown:'Compte introuvable',history:'Historique indisponible',limit:'Quota atteint · nouvel essai automatique',error:'Service indisponible · nouvel essai automatique',empty:'Aucun match classé disponible'};
  const list=rkList(),count=list.filter(p=>!p.stale).length;
  return `<details id="rkSetup" class="rkBox"><summary>Profils compétitifs · ${count}/8 synchronisés</summary>
  <p class="m">Les comptes de l’effectif Premier sont reliés automatiquement. Dernier relevé · ${premier?prDate(premier.updated):'en attente'}</p>
@@ -5776,6 +5777,92 @@ return {view,stop,choose,move,play,card,month}
 })();
 
 
+const Squad=(()=>{
+const art={"Gekko": "e370fa57-4757-3604-3648-499e1f642d3f", "Fade": "dade69b4-4f5a-8528-247b-219e5a1facd6", "Breach": "5f8d3a7f-467b-97f3-062c-13acf203c006", "Deadlock": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235", "Tejo": "b444168c-4e35-8076-db47-ef9bf368f384", "Raze": "f94c3b30-42be-e959-889c-5aa313dba261", "Chamber": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7", "KAY/O": "601dbbe7-43ce-be57-2a40-4abd24953621", "Skye": "6f2a04ca-43e0-be17-7f36-b3908627744d", "Cypher": "117ed9e3-49f3-6512-3ccf-0cada7e3823b", "Sova": "320b2a48-4d9b-a075-30f1-1f93a9b638fa", "Miks": "7c8a4701-4de6-9355-b254-e09bc2a34b72", "Killjoy": "1e58de9c-4950-5125-93e9-a0aee9f98746", "Harbor": "95b78ed7-4637-86d9-7e41-71ba8c293152", "Vyse": "efba5359-4016-a1e5-7626-b1ae76895940", "Viper": "707eab51-4836-f488-046a-cda6bf494859", "Hush": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04", "Phoenix": "eb93336a-449b-9c1b-0a54-a891f7921d69", "Veto": "92eeef5d-43b5-1d4a-8d03-b3927a09034b", "Astra": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf", "Brimstone": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417", "Iso": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c", "Clove": "1dbf2edd-4729-0984-3115-daa5eed44993", "Neon": "bb2a4828-46eb-8cd1-e765-15848195d751", "Yoru": "7f94d92c-4234-0a36-9646-3a87eb8b5c89", "Waylay": "df1cb487-4902-002e-5c17-d28e83e78588", "Sage": "569fdd95-4d10-43ab-ca70-79becc718b46", "Reyna": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc", "Omen": "8e253930-4c05-31dd-1b6c-968525494517", "Jett": "add6443a-41bd-e414-f6ad-e58d267f4e95"}, repo='https://github.com/MijeMije17/twixx-hq/',players=()=>S.players,at=i=>players()[i],idx=p=>players().indexOf(p),by=id=>players().find(p=>p.id===id),alias=p=>rkNames.find(n=>norm(n)===norm(p.name)),key=p=>'twx.riot.'+p.id+'.'+norm(p.name);
+let selected,pick,undo,message='',ids=false;
+const draw=id=>{render(1);if(id)requestAnimationFrame(()=>$(id)?.scrollIntoView({block:id==='sqPanel'?'start':'nearest'}))};
+function reset(){S.gp=[];LAST={};undo=null;pick=null;message=''}
+function change(i,j){
+ if(!canEdit())return;
+ const a=at(i),b=at(j),n=players().filter(p=>p.active).length;
+ if(!a||j!=null&&(!b||!!a.active===!!b.active)||!b&&!a.active&&n>=5)return;
+ const before=players().map(p=>[p.id,!!p.active]),gp0=S.gp;
+ reset();a.active=!a.active;if(b)b.active=!b.active;
+ undo={before,gp0,stamp:signature()};
+ message=b?(a.active?a.name:b.name)+' remplace '+(a.active?b.name:a.name):a.name+(a.active?' rejoint le cinq':' passe sur le banc');
+ selected=null;save();draw('sqNotice')
+}
+function signature(){return JSON.stringify(players().map(p=>[p.id,!!p.active]))}
+function revert(){
+ if(!canEdit()||!undo||signature()!==undo.stamp)return;
+ undo.before.forEach(([id,state])=>by(id).active=state);S.gp=undo.gp0;LAST={};undo=null;pick=null;message='Effectif rétabli';save();draw('sqNotice')
+}
+const roles={Duelist:'Duelliste',Controller:'Contrôleur',Sentinel:'Sentinelle',Initiator:'Initiateur',Flex:'Flex'};
+const role=p=>esc(roles[p.main]||p.main||'Flex');
+function card(p){
+ const i=idx(p),[a,l]=sorted(p).find(x=>x[1]>0)||[],g=gp(p.name)?.games||[],rows=g.length?g.slice(0,20):teamRows(p.name),s=g.length?rkSummary(rows):summaryOf(rows);
+ const hero=art[a],tag=fnOf(p).includes('igl')?' · IGL':'';
+ return `<article class="sqCard ${selected===p.id&&!ids?'chosen':''}" style="--hue:${({Duelist:351,Controller:249,Initiator:165,Sentinel:41})[p.main]||205}">
+ <button class="sqMain" onclick="Squad.open(${i})" aria-expanded="${selected===p.id&&!ids}">
+ <span class="sqArt"><span>${esc((p.name||'?').slice(0,2).toUpperCase())}</span>${hero?`<img alt="" src="https://media.valorant-api.com/agents/${hero}/fullportrait.png" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">`:''}<small>${a?esc(a)+' · '+l+'/5':''}</small></span>
+ <span class="sqWho">${av(p,32)}<span><b>${esc(p.name)}</b><small>${role(p)}${tag}</small></span></span>
+ <span class="sqScore">${s?`<span><b>${s.kd}</b> K/D</span><span><b>${s.wr}</b> V</span>`:'Aucun match'}</span></button>
+ ${canEdit()?`<div class="sqActions"><button onclick="Squad.start(${i})">${p.active?'Remplacer':'Faire entrer'}</button><button onclick="Squad.open(${i},true)" aria-label="Riot ID de ${esc(p.name)}">Riot ID</button></div>`:''}</article>`
+}
+function chooser(p){
+ const i=idx(p),L=players().filter(x=>!!x.active!==!!p.active),space=players().filter(x=>x.active).length<5;
+ function grade(x){const [out,inc]=p.active?[p,x]:[x,p];return inc.main===out.main?3:String(inc.subs||'').includes(out.main)?2:inc.main==='Flex'?1:0}
+ return `<section class="sqPane" id="sqPanel"><div class="sqBar"><h3>${p.active?'Remplacer '+esc(p.name):'Faire entrer '+esc(p.name)+' à la place de…'}</h3><button onclick="Squad.close()">Annuler</button></div>
+ <div class="sqOptions">${L.sort((a,b)=>grade(b)-grade(a)).map(x=>`<button onclick="Squad.change(${i},${idx(x)})">${av(x,30)}<span><b>${esc(x.name)}</b><small>${role(x)}${['',' · Polyvalent',' · Rôle secondaire',' · Même rôle'][grade(x)]}</small></span></button>`).join('')}</div>
+ ${p.active||space?`<button onclick="Squad.change(${i})">${p.active?'Passer sur le banc sans remplacer':'Prendre la place libre'}</button>`:''}</section>`
+}
+function state(p){const a=alias(p),z=premier?.rankedStatus?.[a];return !a?'Profil local':({mismatch:'Compte différent de Premier ou de l’historique',ok:'Synchronisé',delayed:'Relevé retardé',unknown:'Compte introuvable',region:'Compte hors EU',format:'Format invalide',missing:'À relier',roster:'Absent de Premier',limit:'Quota atteint',off:'Désactivé',empty:'Aucun match',error:'Erreur d’import',history:'Historique indisponible'})[z]||'En attente'}
+function saved(p){try{return sessionStorage.getItem(key(p))||''}catch{return ''}}
+function riot(p){
+ const a=alias(p),name=a?'TWIXX_RANKED_'+a.toUpperCase():'';
+ return `<form onsubmit="Squad.record(event)" class="sqForm">
+ <label for="sqId">Riot ID de ${esc(p.name)} · EU</label>
+ <div class="sqRow"><input id="sqId" type="text" autocomplete="off" spellcheck="false" maxlength="36" placeholder="Pseudo#TAG" required><button type="submit">Préparer l’association</button>${saved(p)?'<button type="button" onclick="Squad.forget()">Oublier</button>':''}</div>
+ <p class="m" id="sqMsg" role="status">${saved(p)?'Identifiant masqué · conservé jusqu’à la fermeture de cet onglet.':'Le Riot ID reste dans cet onglet et ne figure pas dans les exports.'}</p>
+ ${a?`<div id="sqGuide" ${saved(p)?'':'hidden'}><p>Pour activer l’import automatique, vérifie le compte et l’accord du joueur. Ses matchs classés seront publics sous le pseudo ${esc(a)}.</p>
+ <div class="sqRow"><a href="${repo}settings/secrets/actions" target="_blank" rel="noopener noreferrer">Créer ou modifier le secret GitHub ↗</a><button type="button" onclick="Squad.copy(this,false)">Copier le nom</button><button type="button" onclick="Squad.copy(this,true)">Copier la valeur</button></div>
+ <p class="m">Enregistre <code>${name}</code> avec la valeur copiée. Le prochain import vérifiera le compte. Oublier ici ne supprime pas le secret GitHub. <a href="${repo}actions/workflows/premier.yml" target="_blank" rel="noopener noreferrer">Lancer maintenant ↗</a></p></div>`:'<p>Import public indisponible pour ce pseudo. Seuls les huit profils autorisés peuvent être synchronisés.</p>'}
+ </form>`
+}
+function record(e){
+ e.preventDefault();const p=by(selected);if(!p||!canEdit())return;
+ const v=$('sqId').value.trim().replace(/\s*#\s*/,'#');
+ if(!/^[\p{L}\p{M}\d ]{3,30}#[\p{L}\d]{3,5}$/u.test(v))return $('sqMsg').textContent='Utilise Pseudo#TAG avec un tag de 3 à 5 caractères.';
+ try{sessionStorage.setItem(key(p),v)}catch{return $('sqMsg').textContent='Stockage indisponible.'}
+ draw('sqPanel')
+}
+async function copy(btn,value){
+ const p=by(selected);if(!canEdit()||!p||!alias(p)||!saved(p))return;
+ try{await navigator.clipboard.writeText(value?saved(p):'TWIXX_RANKED_'+alias(p).toUpperCase());btn.textContent=value?'Valeur copiée':'Nom copié'}catch{$('sqMsg').textContent='Copie impossible. Saisis le Riot ID directement dans GitHub.'}
+}
+function panel(p){
+ const i=idx(p);
+ return `<section class="sqPane" id="sqPanel"><div class="sqBar"><h3>${esc(p.name)} · ${role(p)}</h3><button onclick="Squad.close()">Fermer</button></div>
+ <div class="sqRow"><span class="m">${state(p)}</span>${canEdit()?`<button onclick="Squad.open(${i},${!ids})">${ids?'Fiche joueur':'Riot ID'}</button>${ids?'':`<button onclick="A.editP(S.players[${i}].id)">Modifier</button>`}`:''}${ids&&canEdit()?'':`<button onclick="glassPlayer(${i},'team')">Stats équipe</button>${rkLink(p.name)}`}</div>
+ ${ids&&canEdit()?riot(p):`<div class="sqDetail"><div>${glassRoster(p)}<p>${[p.style,p.fn,p.dispo].filter(Boolean).map(esc).join(' · ')}</p>${[p.str,p.weak,p.notes].filter(Boolean).map(x=>'<p class="m">'+esc(x)+'</p>').join('')}</div><div>${agentRoster(p)}</div></div>${canEdit()?`<button onclick="A.mv(S.players[${i}].id,-1)">Avancer</button> <button onclick="A.mv(S.players[${i}].id,1)">Reculer</button> <button class="x" onclick="A.delP(S.players[${i}].id)">Supprimer</button>`:''}`}</section>`
+}
+function view(){
+ agiLoad();const first=players().filter(p=>p.active),bench=players().filter(p=>!p.active),p=by(selected),out=canEdit()&&by(pick);
+ const detail=out?chooser(out):p?panel(p):'';
+ return `<div class="squad"><div class="sqBar"><h3>Cinq de départ</h3><div class="sqRow"><select aria-label="Maîtrise des agents" onchange="glassManual(this.value==='manual')"><option value="auto">Maîtrise automatique</option><option value="manual" ${lens.manual?'selected':''}>Notes manuelles</option></select><button onclick="A.rt('s')">Staff · ${S.staff.length}</button>${canEdit()?'<button class="sqAdd" onclick="A.editP()">+ Joueur</button>':''}</div></div>
+ ${message&&canEdit()?`<div id="sqNotice" role="status">${esc(message)} · Enregistré sur cet appareil. ${undo&&signature()===undo.stamp?'<button onclick="Squad.revert()">Annuler</button>':''} <button onclick="A.pub()">Publier pour l’équipe</button></div>`:''}
+ <div class="sqGrid">${first.map(card).join('')}</div>
+ ${first.length<5?`<p>Il reste ${5-first.length} place(s) à pourvoir avant de générer une composition.</p>`:''}
+ ${(out||p)?.active?detail:''}
+ <div class="sqBar"><h3>Remplaçants</h3><small>Stats des 20 derniers classés disponibles, sinon matchs d’équipe</small></div>
+ <div class="sqGrid bench">${bench.map(card).join('')||'<span class="m">Aucun remplaçant</span>'}</div>
+ ${!(out||p)?.active?detail:''}
+ <div class="sqRow sqFoot"><span class="m">${premier?'Dernier relevé · '+prDate(premier.updated):'Relevé en attente'}</span><button onclick="prSync(true)" ${prBusy?'disabled':''}>Actualiser les stats</button>${prError?'Lecture impossible':esc(prRead||'')}<button onclick="GT='gen';go('gen')">Composer →</button></div></div>`
+}
+return {view,change,revert,reset,record,copy,forget(){if(canEdit()&&by(selected)){sessionStorage.removeItem(key(by(selected)));draw()}},open(i,mode=false){selected=at(i).id;ids=mode;pick=null;draw('sqPanel')},start(i){if(!canEdit())return;pick=at(i).id;selected=null;draw('sqPanel')},close(){pick=selected=null;draw()}}
+})();
+
+
 function prView(){
  const d=premier,refresh=`<button type="button" class="prRefresh" onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Actualiser'}</button>`;
  if(!d)return isAdmin()?`<aside class="prPending"><b>Twixx · Premier EU</b><span>${prBusy?'Lecture du relevé…':prError?'Aucun relevé disponible. Les chiffres ci-dessous proviennent des saisies locales.':'En attente du premier relevé.'}</span>${refresh}</aside>`:'';
@@ -5825,7 +5912,7 @@ async function prSync(force=false){
  }
 }
 function prRepaint(){
- if(!prPendingRender||!USER||document.querySelector('dialog[open]'))return false;
+ if(!prPendingRender||!USER||$('sqId')?.value||document.querySelector('dialog[open]'))return false;
  const open=$('rkSetup')?.open,detail=$('prMore')?.open,show=$('hqHistory')&&!$('hqHistory').hidden;
  prPendingRender=false;render(1);
  if(open&&$('rkSetup'))$('rkSetup').open=true;

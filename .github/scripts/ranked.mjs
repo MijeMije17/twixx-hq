@@ -39,19 +39,21 @@ export async function ranked(api,members,prior,env=process.env,status={},onMatch
   if(secret.toLowerCase()==='off'){status[alias]='off';continue}
   let member=members[alias];
   const old=prior?.ranked?.find(p=>p.alias===alias);
+  const fail=reason=>{status[alias]=reason;if(old)profiles.push({...old,stale:true})};
   let route;
-  if(member)route='v1/by-puuid/stored-matches/eu/'+member;
-  else if(alias==='Rainout'&&secret){
+  if(member&&!secret)route='v1/by-puuid/stored-matches/eu/'+member;
+  else if(secret){
    const id=/^(?:PUBLIC:)?([^#\r\n/]{3,30})\s*#\s*([\p{L}\d]{3,5})$/u.exec(secret);
-   if(!id||!id[1].trim()||/^\.+$/.test(id[1].trim())){status[alias]='format';continue}
+   if(!id||!id[1].trim()||/^\.+$/.test(id[1].trim())){fail('format');continue}
    route='v2/account/'+encodeURIComponent(id[1].trim())+'/'+encodeURIComponent(id[2]);
   }else if(alias==='Rainout'){status[alias]='missing';continue}
   try{
    if(!route)throw Error('roster');
-   if(!member){
+   if(secret){
     const account=await api(route);
-    if(account?.region?.toLowerCase()!=='eu'){status[alias]='region';continue}
+    if(account?.region?.toLowerCase()!=='eu'){fail('region');continue}
     if(!/^[a-f0-9-]{36}$/i.test(account.puuid))throw Error();
+    if(member&&member!==account.puuid){fail('mismatch');continue}
     member=account.puuid;
     route='v1/by-puuid/stored-matches/eu/'+member;
    }
@@ -61,9 +63,15 @@ export async function ranked(api,members,prior,env=process.env,status={},onMatch
    try{stored=await api(route+'?mode=competitive')}
    catch(e){error=e}
    if(!Array.isArray(live)&&!Array.isArray(stored))throw error||Error();
-   const games=mergeRanked(member,old?.games||[],stored||[],live||[],onMatch);
-   if(!games.length&&(stored?.length||live?.length))throw Error();
-   const stale=!Array.isArray(live);
+   const recent=[],batch=[],games=mergeRanked(member,old?.games||[],stored||[],live||[],g=>recent.push(g),batch);
+   if(secret&&!members[alias]&&old?.games?.length&&batch.length){
+    // Refuse to splice two unrelated histories when a manual identity changes.
+    const same=batch.some(g=>old.games.some(h=>Math.abs(h.time-g.time)<1000&&h.k===g.k&&h.d===g.d&&h.a===g.a&&h.w===g.w&&h.l===g.l));
+    if(!same){fail('mismatch');continue}
+   }
+   for(const game of recent)try{onMatch(game)}catch{}
+   if(!batch.length&&(stored?.length||live?.length))throw Error();
+   const stale=!Array.isArray(live)||(!batch.length&&!!old?.games?.length);
    profiles.push({alias,updated:stale&&old?old.updated:new Date().toISOString(),games,stale});
    status[alias]=stale?'delayed':games.length?'ok':'empty';
    console.log('::notice::'+alias+' · '+games.length+' parties classées · '+(live?.length??0)+' récentes vérifiées');
@@ -77,11 +85,12 @@ export async function ranked(api,members,prior,env=process.env,status={},onMatch
 }
 
 // V4 contains recent games even before the archive indexes them. Match IDs stay in memory.
-export function mergeRanked(member,prior,stored,live,onMatch=()=>{}){
+export function mergeRanked(member,prior,stored,live,onMatch=()=>{},batch=[]){
  const byId=new Map(),archive=rows(stored,member,byId);
  const key=g=>Math.floor(g.time/1000);
  const index=new Map(prior.map(g=>[key(g),g]));
  const merge=g=>{
+  batch.push(g);
   const prev=index.get(key(g));
   if(prev)for(const k of ['seconds','damage','score','head','shots','act'])if(!g[k]&&g[k]!==0&&prev[k]!=null)g[k]=prev[k];
   index.set(key(g),g)
