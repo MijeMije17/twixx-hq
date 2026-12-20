@@ -2169,6 +2169,15 @@ html body:not(.mob) #nav #dockFoot .dockItem{font-size:13px;font-weight:550}
 @media(min-height:840px){html body.menu-lg:not(.mob):not(.navcol) #nav #dockPages .dockItem{font-size:15px}}
 @media(max-height:700px){html[data-sky] body:not(.mob) #nav{--slot:31px;--gap:2px;top:8px;margin-block:8px;height:calc(100dvh - 16px)}#nav .dockBrand{min-height:46px}html body.navcol:not(.mob) #nav #dockFoot .dockItem{height:31px}}
 
+</style><style>
+#app .myLatest{display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%;margin:12px 0;padding:14px 18px;background:color-mix(in srgb,var(--r) 8%,var(--p));border:1px solid var(--rim);border-radius:16px;text-align:left;color:var(--t);font-size:13px;font-weight:550}
+#app .myLatest:hover{border-color:var(--r)}
+.myLatest small{display:block;color:var(--m);margin-top:3px}
+.myLatestScores{display:flex;flex-wrap:wrap;gap:6px 15px}
+.myLatestScores span{white-space:nowrap}.myLatestScores b{margin-left:3px}
+.myLatest>span:last-child{margin-left:auto;color:var(--t)}
+#app .hqColumns .myLatest{margin:0;gap:10px}
+#app .hqColumns .myLatestScores{order:3;flex-basis:100%}
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -5022,10 +5031,19 @@ function performanceRow(m){
  const s=playerFilter&&(m.stats||[]).find(x=>x.n===playerFilter);
  return (m.twixxSource?'<span class="feedMark" title="Données automatiques HenrikDev">Auto</span>':'')+(s?`<span class="feedLine">${esc(s.ag||'')} · ${[s.k,s.d,s.a].map(v=>esc(v??'—')).join(' / ')}</span>`:'')
 }
+function myLastRanked(){
+ const p=gp(USER?.name);if(!p?.games?.length||isGuest())return '';
+ const last=p.games[0],games=p.games.filter(g=>g.date===last.date).slice(0,6);
+ return `<button class="myLatest" onclick="openMyGames()"><span><strong>Mes classées · ${esc(p.alias)}</strong><small>${last.date.split('-').reverse().join('/')}${p.stale?' · import incomplet':Date.now()-Date.parse(p.updated)>2700000?' · import en retard':''}</small></span><span class="myLatestScores">${games.map(g=>`<span>${esc(g.map)} <b class="${g.w>g.l?'ok':g.w<g.l?'bad':''}">${g.w}–${g.l}</b></span>`).join('')}</span><span>Tout voir →</span></button>`
+}
+function openMyGames(){
+ const p=gp(USER?.name);if(!p)return;
+ Object.assign(rk,{name:p.alias,on:true,agent:'',period:'',map:'',limit:20});go('matches')
+}
 function feedInfo(){
  if(!premier?.games)return '';
  const games=S.matches.filter(m=>m.twixxSource);
- return `<div class="feedInfo"><span><strong>${plural(games.length,'match')} synchronisé${games.length>1?'s':''}</strong> · ${games.filter(isImp).length} Premier · ${games.filter(m=>!isImp(m)).length} en compétition à cinq</span><small>${prDate(premier.updated)}</small><button onclick="prSync(true)" ${prBusy?'disabled':''}>Actualiser</button></div>`
+ return (S.view==='matches'?myLastRanked():'')+`<div class="feedInfo"><span><strong>${plural(games.length,'match')} synchronisé${games.length>1?'s':''}</strong> · ${games.filter(isImp).length} Premier · ${games.filter(m=>!isImp(m)).length} en compétition à cinq</span><small>${prDate(premier.updated)}</small><button onclick="prSync(true)" ${prBusy?'disabled':''}>Relire le relevé</button></div>`
 }
 
 
@@ -5133,7 +5151,7 @@ function hqHome(){
  return `<div class="hqHome"><div id="prPanel">${hqHero()}</div><div class="hqTools">
  <div class="hqModes">${tabs.map(([k,t])=>`<button onclick="hqSelect('${k}')" aria-pressed="${k===(hqMode==='details'?hqMode:solo?'solo':'team')}">${t}</button>`).join('')}</div>
  ${solo?`<select aria-label="Profil classé" onchange="hqAlias=this.value;hqOpen=-1;render(1)">${profiles.map(q=>`<option ${p===q?'selected':''}>${esc(q.alias)}</option>`).join('')}</select>`:`<span class="hqToday">${hqDate(ymd(new Date()),{weekday:'long',day:'numeric',month:'long'})}</span>`}
- </div>${hqMode==='details'?hqPlot(games,false)+V.dash().replace(/<h2>.*?<\/h2>/,''):temp+`<div class="hqColumns">${hqFeed(games,solo)}<aside>${hqAgenda()}${personal||hqFocus()}</aside></div>`}</div>`
+ </div>${hqMode==='details'?hqPlot(games,false)+V.dash().replace(/<h2>.*?<\/h2>/,''):temp+`<div class="hqColumns">${hqFeed(games,solo)}<aside>${!solo?myLastRanked():''}${hqAgenda()}${personal||hqFocus()}</aside></div>`}</div>`
 }
 
 function hqInspect(b){
@@ -5816,6 +5834,7 @@ function prRepaint(){
 }
 document.addEventListener('close',()=>{if(prPendingRender)queueMicrotask(prRepaint)},true);
 setInterval(()=>prSync(),120000);
+window.addEventListener('focus',()=>prSync());
 document.addEventListener('visibilitychange',()=>prSync());
 
 
