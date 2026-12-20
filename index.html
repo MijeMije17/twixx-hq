@@ -2186,12 +2186,9 @@ html body:not(.mob) #nav #dockFoot .dockItem{font-size:13px;font-weight:550}
 --jade-detail:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1800'%20height%3D'2200'%20viewBox%3D'0%200%201800%202200'%3E%3Cpath%20fill%3D'%23162134'%20d%3D'M1108%20534l22%2010%2024-16-23%2021zM1164%20509l13%206%2014-9-14%2013zM1210%20539l14%207%2015-10-15%2014z'%2F%3E%3Cpath%20fill%3D'%230e1426'%20d%3D'M1582%201178l7-188%206%20188zM1589%20992l-16%2058%2010-5-21%2049%2014-7-21%2047%2020-7-23%2042%2039-12%2033%208-20-42%2014%205-18-43%2013%206-17-48%208%204z'%2F%3E%3C%2Fsvg%3E")}
 html[data-sky=jade] .scenery:before,html[data-sky=jade] body #app .summit,html[data-sky=jade] .hqCover:before{background-image:var(--jade-detail),var(--jade-light),var(--scene);background-size:cover;background-position:center 44%;background-blend-mode:normal,color,normal}
 html[data-sky=jade] .hqCover:before,html[data-sky=jade] body #app .summit{background-image:linear-gradient(90deg,#080a1aed,transparent 82%),var(--jade-detail),var(--jade-light),var(--scene);background-blend-mode:normal,normal,color,normal;background-position:center 31%}
-html[data-sky=jade]:not([data-theme=light]){--bg:#090b17;--p:#101528;--p2:#1a2039;--bd:#273051;--m:#abb4d0;--r:var(--jade);--rr:86,230,163;--r2:#286f67}
-html[data-sky=jade][data-theme=light]{--r:#107161;--rr:16,113,97;--r2:#0e6255}
 html[data-sky=jade] body #login{--r:var(--jade);--rr:86,230,163;background:radial-gradient(ellipse at 68% 0,#142b31,transparent 58%),#0a0c19}
 html[data-sky=jade] .scenery:after{background:linear-gradient(#06071b33,transparent 35%,transparent 66%,#06091bbd)}
 
-html[data-sky=jade] body:before{background:radial-gradient(ellipse at 65% 0,#2f987643,transparent 62%),linear-gradient(0deg,var(--bg),transparent 95%),#11152c;filter:none}
 html[data-sky=jade] #login input{background:#121628;border-color:#323855}
 html[data-sky=jade] #login input:focus{border-color:var(--jade);box-shadow:0 0 0 3px #56e6a31a}
 html[data-sky=jade] #login .primary{background:linear-gradient(112deg,#56e6a3,#98eed0);color:#0a0e25;box-shadow:0 5px 25px #7871ff17}
@@ -2206,6 +2203,31 @@ html[data-sky=jade] body button.p{background:linear-gradient(115deg,#147850,#175
 @media(max-width:850px){html[data-sky=jade] .scenery:after{background:linear-gradient(#090c1c90,transparent 40%,#0a0c19)}html[data-sky=jade] .scenery:before{background-position:center 31%}}
 @media(max-width:620px){#login .skybar .skychoice button{padding:7px;min-width:32px;min-height:32px;gap:4px}#login .skybar .skychoice button span{display:inline}#login .skybar .skychoice button[aria-pressed=true] span{display:inline}.hqRail .hqLeague{min-width:0;letter-spacing:0;overflow-wrap:anywhere}.hqRail .skychoice{flex-shrink:0}}
 @media(max-width:355px){#login .skybar .skychoice button:not([aria-pressed=true]) span{display:none}}
+html[data-sky=jade]:not([data-theme=light]){
+ --bg:#080f1c;--p:#10232b;--p2:#173437;--bd:#27504c;--m:#acc9c5;--t:#effbf7;--r:var(--jade);--rr:86,230,163;--r2:#137653;
+ --glass:rgba(13,28,39,.79);--rim:#86f8cd32;--shine:linear-gradient(130deg,#42dc991a,transparent 58%,#3563a00b);--edge:inset 0 1px 0 #adffdf0c,0 10px 28px #020e151c;
+ --cy:#68ebbe;--cy2:#81e7cd;--vio:#6fdfb5;--cyr:104,235,190
+}
+html[data-sky=jade]:not([data-theme=light]) body:before{opacity:1;filter:none;background:radial-gradient(ellipse at 42% -20%,#17735288,transparent 65%),radial-gradient(ellipse at 100% 44%,#0e644758,transparent 53%),linear-gradient(130deg,#0b2827 0%,#091925 43%,#090e1f 85%)}
+html[data-sky=jade]:not([data-theme=light]) body:not(.mob) #nav,html[data-sky=jade]:not([data-theme=light]) body.mob :is(#nav,#mtop,#mdr){background:linear-gradient(163deg,#103e33ee,#09252aef 44%,#0c1729f5)!important;border-color:#76edbd40!important}
+html[data-sky=jade]:not([data-theme=light]) body:not(.mob) #nav .dockItem[aria-current],html[data-sky=jade]:not([data-theme=light]) body.mob #nav a.on{background:linear-gradient(110deg,#1b805c,#12604f)!important;color:white!important;border-color:#7df2bc70!important;box-shadow:inset 0 1px #baffdb22}
+html[data-sky=jade]:not([data-theme=light]) #nav .dockItem[aria-current]>svg{stroke:#baffe3}
+html[data-sky=jade]:not([data-theme=light]) #nav .dockGroup{color:#86dcb9}
+html[data-sky=jade]:not([data-theme=light]) body #app :is(.sqCard,.stSetup,.stDrills>div,.stResult,.rvKpis,.rvHighlights,.rvMore[open],.rvEvent,.rvPersonal details,.rvMaps button,.rvEmpty,.rvGame,.rvNext,.sqPane,.rvDays button:not([aria-pressed=true]),.book .library){background:var(--shine),var(--glass);border-color:var(--rim)}
+html[data-sky=jade]:not([data-theme=light]) body #app :is(.gx-tabs,.hqModes,.rkSwitch,.gx-pills){border-color:var(--rim);background:#091e24cf}
+html[data-sky=jade]:not([data-theme=light]) body #app :is(.hqModes,.gx-tabs,.rkSwitch,.rvSwitch,.rvDays,.gx-pills,.stRow) button:is(.on,[aria-pressed=true],[aria-selected=true]){background:#1b684f!important;border-color:#58d39c88!important;color:#effff6!important;box-shadow:none!important}
+html[data-sky=jade]:not([data-theme=light]) body #app :is(select,input:not([type=color],[type=range],[type=checkbox],[type=radio]),textarea){background-color:#0a1a24;border-color:#335650;color:var(--t)}
+html[data-sky=jade]:not([data-theme=light]) body #app :is(.rvKpis strong,.hqHead button,.sqActions button:first-child,.rvMaps strong){color:#78edb5}
+html[data-sky=jade]:not([data-theme=light]) body #app :is(.stMap button,.rvHero button,button.p){background:linear-gradient(115deg,#55e4a0,#82e9c2)!important;color:#06251e!important;border-color:#79ebae!important;box-shadow:0 3px 14px #012c2426!important}
+html[data-sky=jade]:not([data-theme=light]) #app .sqCard:is(:hover,.chosen){border-color:var(--jade)}
+html[data-sky=jade][data-theme=light]{--bg:#edf8f3;--p:#f9fffc;--p2:#def5e9;--bd:#b8daca;--m:#45685f;--t:#112e29;--r:#107161;--rr:16,113,97;--r2:#0e6255;--rim:#166d4e36;--shine:linear-gradient(130deg,#77e9aa1a,transparent 64%)}
+html[data-sky=jade][data-theme=light] body:before{background:linear-gradient(135deg,#62ce99,#d5efef 62%,#dee3f8);opacity:.28;filter:none}
+html[data-sky=jade][data-theme=light] body:not(.mob) #nav{background:linear-gradient(150deg,#dbf8e9,#f4fbfc)!important}
+html[data-sky=jade][data-theme=light] body.mob #nav a.on,html[data-sky=jade][data-theme=light] body:not(.mob) #nav .dockItem[aria-current]{background:#12674e!important;color:#fff!important;box-shadow:none!important;border-color:#12674e!important}
+html[data-sky=jade][data-theme=light] #nav :is(a.on,.dockItem[aria-current]) :is(span,svg,em){color:white!important}
+html[data-sky=jade][data-theme=light] #nav :is(a.on,.dockItem[aria-current]) svg{stroke:currentColor!important}
+html[data-sky=jade] body #app .gx-tabs button[aria-selected=true]{border-radius:11px}
+
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
