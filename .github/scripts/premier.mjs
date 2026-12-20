@@ -158,7 +158,13 @@ export async function collect(api,prior){
  }catch{console.warn('Historique indisponible')}
  await matchFeed(api,team,prior,history,data);
  data.rankedStatus={};
- data.ranked=await ranked(api,members,prior,process.env,data.rankedStatus);
+ const combined=new Map(data.games.map(g=>[g.id,g]));
+ data.ranked=await ranked(api,members,prior,process.env,data.rankedStatus,m=>{
+  const g=project(m,team,'Compétition');
+  if(g)combined.set(g.id,g)
+ });
+ data.games=[...combined.values()].sort((a,b)=>a.time.localeCompare(b.time));
+ if(Object.values(data.rankedStatus).some(x=>x!=='ok'&&x!=='off'&&x!=='empty'))console.warn('::warning::Import classé incomplet');
  return data;
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

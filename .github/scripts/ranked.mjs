@@ -32,8 +32,8 @@ export function rosterIds(team,names){
  }
  return ids;
 }
-export async function ranked(api,members,prior,env=process.env,status={}){
- const profiles=[],requests=[];
+export async function ranked(api,members,prior,env=process.env,status={},onMatch=()=>{}){
+ const profiles=[];
  for(const alias of aliases){
   const secret=env['TWIXX_RANKED_'+alias.toUpperCase()]?.trim()||'';
   if(secret.toLowerCase()==='off'){status[alias]='off';continue}
@@ -55,38 +55,52 @@ export async function ranked(api,members,prior,env=process.env,status={}){
     member=account.puuid;
     route='v1/by-puuid/stored-matches/eu/'+member;
    }
-   const batch=await api(route+'?mode=competitive');
-   const byId=new Map(),games=rows(batch,member,byId);
-   const times=new Map((old?.games||[]).filter(g=>count(g.seconds)).map(g=>[g.time,g.seconds]));
-   for(const g of games)if(times.has(g.time))g.seconds=times.get(g.time);
-   if(games.length)requests.push({member,byId,games});
-   if(batch.length&&!games.length)throw Error();
-   profiles.push({alias,updated:new Date().toISOString(),games});
-   status[alias]=games.length?'ok':'empty';
-   console.log('::notice::'+alias+' · '+games.length+' parties classées');
+   let live,stored,error;
+   try{live=await api('v4/by-puuid/matches/eu/pc/'+member+'?mode=competitive&size=10&start=0')}
+   catch(e){error=e}
+   try{stored=await api(route+'?mode=competitive')}
+   catch(e){error=e}
+   if(!Array.isArray(live)&&!Array.isArray(stored))throw error||Error();
+   const games=mergeRanked(member,old?.games||[],stored||[],live||[],onMatch);
+   if(!games.length&&(stored?.length||live?.length))throw Error();
+   const stale=!Array.isArray(live);
+   profiles.push({alias,updated:stale&&old?old.updated:new Date().toISOString(),games,stale});
+   status[alias]=stale?'delayed':games.length?'ok':'empty';
+   console.log('::notice::'+alias+' · '+games.length+' parties classées · '+(live?.length??0)+' récentes vérifiées');
   }catch(e){
    status[alias]=!route?'roster':e.message.endsWith('HTTP 404')?(member?'history':'unknown'):e.message.endsWith('HTTP 429')?'limit':'error';
    console.warn('::warning::Classé '+alias+' · '+status[alias]);
    if(old)profiles.push({...old,stale:true});
   }
  }
- await enrich(api,requests);
  return profiles;
 }
-// Enrich only the opted-in player's existing results, after all primary imports.
-async function enrich(api,requests){
- for(const {member,byId,games} of requests){
-  const blocks=[0,10,20,30,40,50].filter(i=>games.slice(i,i+10).some(g=>!g.seconds));
-  if(!blocks.length)continue;
-  const offset=!games[0].seconds?0:blocks[Math.floor(Date.now()/900000)%blocks.length];
-  try{
-   const batch=await api('v4/by-puuid/matches/eu/pc/'+member+'?mode=competitive&size=10&start='+offset);
-   for(const {metadata:m,players} of batch){
-    const row=byId.get(m?.match_id);
-    if(!row||!m.is_completed||m.queue?.id!=='competitive'||!players?.some(p=>p.puuid===member))continue;
-    if(count(m.game_length_in_ms)&&m.game_length_in_ms<=14400000)row.seconds=Math.round(m.game_length_in_ms/1000)
-   }
-  }catch(e){if(e.message?.endsWith('429'))break}
- }
-}
 
+// V4 contains recent games even before the archive indexes them. Match IDs stay in memory.
+export function mergeRanked(member,prior,stored,live,onMatch=()=>{}){
+ const byId=new Map(),archive=rows(stored,member,byId);
+ const key=g=>Math.floor(g.time/1000);
+ const index=new Map(prior.map(g=>[key(g),g]));
+ const merge=g=>{
+  const prev=index.get(key(g));
+  if(prev)for(const k of ['seconds','damage','score','head','shots','act'])if(!g[k]&&g[k]!==0&&prev[k]!=null)g[k]=prev[k];
+  index.set(key(g),g)
+ };
+ archive.forEach(merge);
+ for(const game of live){
+  const m=game?.metadata;
+  if(!m?.match_id||!m.is_completed||m.queue?.id!=='competitive')continue;
+  const player=game.players?.find(p=>p.puuid===member),s=player?.stats;
+  const side=player&&game.teams?.find(t=>t.team_id===player.team_id)?.rounds;
+  const time=Date.parse(m.started_at);
+  if(!s||!side||!Number.isFinite(time)||[side.won,side.lost,s.kills,s.deaths,s.assists].some(x=>count(x)==null)||! (side.won+side.lost))continue;
+  const shots=[s.headshots,s.bodyshots,s.legshots].map(count),act=String(m.season?.short||'').toUpperCase();
+  const g=byId.get(m.match_id)||{time,date:day.format(time),act:/^[EVS]\d+A\d+$/.test(act)?act:'',
+   map:label(m.map?.name),agent:label(player.agent?.name),w:side.won,l:side.lost,k:s.kills,d:s.deaths,a:s.assists,
+   damage:count(s.damage?.dealt),score:count(s.score),head:shots[0],shots:shots.includes(null)?null:shots.reduce((a,b)=>a+b)};
+  if(count(m.game_length_in_ms)&&m.game_length_in_ms<=14400000)g.seconds=Math.round(m.game_length_in_ms/1000);
+  merge(g);
+  try{onMatch(game)}catch{}
+ }
+ return [...index.values()].sort((a,b)=>b.time-a.time)
+}
