@@ -39,6 +39,7 @@ jobs:
           TWIXX_RANKED_AXTON: ${{ secrets.TWIXX_RANKED_AXTON }}
           TWIXX_RANKED_NWADEKAJOU: ${{ secrets.TWIXX_RANKED_NWADEKAJOU }}
           TWIXX_RANKED_RAINOUT: ${{ secrets.TWIXX_RANKED_RAINOUT }}
+          TWIXX_RANKED_XARIA: ${{ secrets.TWIXX_RANKED_XARIA }}
           PREMIER_TEAM_ID: ${{ vars.PREMIER_TEAM_ID }}
         run: |
           if [ -z "$HENRIK_API_KEY" ]; then
