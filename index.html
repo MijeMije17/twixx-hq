@@ -1940,6 +1940,64 @@ body:has(.tc) #top{display:none!important}
 .tcLive #tcCode{font-family:monospace!important}
 
 .tcSpecs{display:grid;gap:4px;padding:9px 10px;background:#142b36;border-left:2px solid #65efdb;border-radius:4px 10px 10px 4px;font-size:13px}.tcSpecs strong{color:var(--ice)}.tcSpecs a{font-size:12px;color:#bfceff}.tcSide{align-self:start}.tcBoard{align-self:start}.tcSpecs small{line-height:1.35}.tcSpecs b{font-weight:600}
+</style><style>.yrHead,.yrFoot,.yrSteps,.yrLinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.yrHead{margin:0 0 12px}.yrHead button{margin-left:auto}.yrHead small,.yrNotes{color:var(--m)}.yrNotes{margin:15px 0;font-size:13px;line-height:1.55}.yrNotes summary{cursor:pointer}.yrNotes a{color:var(--r)}
+#yrRoot{scroll-margin:80px;color:#fafbff;isolation:isolate;background:#0a0c19;border-radius:22px;border:1px solid #ffffff20;overflow:hidden;color-scheme:dark;box-shadow:0 14px 44px #05061333}
+#app #yrRoot :is(button,select){border-radius:10px;background:#1a2032!important;border:1px solid #ffffff20!important;color:white!important;min-height:40px;padding:8px 13px;font-size:14px;box-shadow:none!important;margin:0}
+#app #yrRoot :is(button,select):hover{filter:brightness(1.3)}
+.yrFoot{padding:14px 22px;gap:9px}.yrFoot button:disabled{opacity:.35}
+#app #yrRoot .yrNext{margin-left:auto!important;color:#111927!important;background:#bcff62!important;font-weight:800}
+.yrSteps{flex-wrap:nowrap;gap:5px;padding:3px 22px}
+#app #yrRoot .yrSteps button{padding:14px 0;min-height:32px;min-width:0;flex:1;background:transparent!important;border:0!important}
+.yrSteps i{height:4px;display:block;background:#333950;border-radius:5px;overflow:hidden}.yrSteps .done i{background:#e2e8ff}.yrSteps .now i:before,.yrSteps button:hover i:before{content:'';display:block;background:#bcff62;height:100%}.yrSteps .ticking i:before{animation:yrGrow 9s linear both;transform-origin:left}
+.yrSlide{position:relative;isolation:isolate;min-height:clamp(448px,58vh,710px);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4%;padding:36px 5% 52px;background:radial-gradient(ellipse at 87% 35%,color-mix(in srgb,var(--accent) 25%,#101425),transparent 62%),linear-gradient(125deg,#13152e,#090d19);overflow:hidden;container-type:inline-size}
+.yrSlide:before,.yrSlide:after{content:'';position:absolute;z-index:-1;pointer-events:none}
+.yrSlide:before{width:53%;height:160%;right:-10%;border-radius:50%;border:1px solid var(--accent);box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff08,0 0 0 90px #ffffff06;opacity:.62;animation:yrSweep 1.1s cubic-bezier(.15,.7,.25,1) both;transform:rotate(32deg)}
+.yrSlide:after{inset:0;background:repeating-linear-gradient(110deg,transparent 0 41px,#ffffff05 42px,transparent 43px 85px);mask-image:linear-gradient(90deg,black,transparent 74%)}
+.yrKicker{font:700 12px/1.5 Segoe UI,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
+.yrLeft,.yrAside{min-width:0}.yrLeft>*{animation:yrUp .55s both}.yrLeft>:nth-child(2){animation-delay:.06s}.yrLeft>:nth-child(3){animation-delay:.14s}.yrLeft>:nth-child(4){animation-delay:.2s}
+#app #yrRoot h1{font:950 italic clamp(35px,5.9cqw,90px)/1.01 'Segoe UI',sans-serif;letter-spacing:-.055em;color:white!important;margin:18px 0;overflow-wrap:anywhere;padding-right:.09em}
+#yrRoot h1 i,#yrRoot .yrBig span{color:var(--accent)}
+#yrRoot p{color:#d8dced!important;font-size:clamp(15px,1.8cqw,20px);line-height:1.48;margin:18px 0;max-width:45ch}
+.yrBig{display:flex;flex-direction:column;margin:22px 0}.yrBig span,#app #yrRoot .yrS0 h1 i{font:950 italic clamp(70px,12cqw,180px)/.95 'Segoe UI',sans-serif;letter-spacing:-.075em}.yrBig em{margin-top:8px;font-style:normal;font-size:19px}
+.yrTiles{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:18px 0 0}.yrTiles>div{border-top:1px solid #ffffff30;padding:10px 0;min-width:0}
+.yrTiles strong{display:block;font-size:clamp(21px,3.2cqw,42px);line-height:1.15;letter-spacing:-.035em}
+#yrRoot small{display:block;color:#cad2ea!important;font-size:13px;line-height:1.4;margin-top:4px}
+.yrAside{animation:yrUp .6s .12s both}
+.yrS0 .yrAside{position:static;animation:none}.yrS0 .yrPoster{position:absolute;top:0;right:0;width:54%;height:100%;z-index:-1;overflow:hidden}
+.yrPoster span{font:950 italic 43cqw/1 Segoe UI,sans-serif;position:absolute;top:5%;right:8%;color:transparent;-webkit-text-stroke:2px var(--accent);opacity:.55;letter-spacing:-.16em}
+.yrPoster img{position:absolute;height:153%;left:50%;top:1%;transform:translateX(-50%);width:auto;max-width:none;filter:drop-shadow(0 10px 30px #04051180);mask-image:linear-gradient(#000 52%,transparent 66%)}
+.yrPoster b{position:absolute;right:8%;bottom:7%;background:var(--accent);color:#0f1322;padding:8px 14px;transform:skew(-8deg)}
+.yrBars,.yrGlass{background:#0b0e22dc;border:1px solid #ffffff25;border-radius:18px;padding:14px 20px;backdrop-filter:blur(16px);max-height:390px;overflow:auto}
+.yrBars>div,.yrRecord{display:flex;gap:14px;align-items:center;padding:11px 0}.yrBars>div>div,.yrRecord div{flex:1}
+.yrBars img,.yrRecord img{width:54px;height:50px;object-fit:cover;border-radius:9px;background:#313950}
+.yrBars i{height:5px;width:var(--w);background:var(--accent);display:block;border-radius:6px;transform-origin:left;animation:yrGrow .72s calc(.18s + var(--j)*55ms) both;margin-top:6px}
+.yrBars strong,.yrRecord strong{color:var(--accent);font-size:21px}
+.yrGlass h4{font-size:18px;color:white!important;margin:8px 0}.yrGlass .yrTiles{grid-template-columns:repeat(2,1fr)}.yrGlass strong{color:var(--accent)}
+#yrRoot .yrGlass p{font-size:14px;margin:12px 0}
+#yrRoot .yrExtra{position:absolute;left:5%;right:5%;bottom:16px}
+.yrMonths{height:196px;display:flex;align-items:stretch}
+#app #yrRoot .yrMonths button{border:0!important;background:transparent!important;flex:1;padding:0;display:flex;justify-content:end;align-items:center;flex-direction:column;gap:4px;font-size:12px;min-width:0}
+.yrMonths i{width:70%;height:var(--h);background:var(--accent);border-radius:6px;transform-origin:bottom;animation:yrRise .7s calc(.1s + var(--j)*45ms) both}
+.yrCompare>div{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:4px;padding:13px 0;border-bottom:1px solid #ffffff24}.yrCompare b{text-align:right;overflow-wrap:anywhere}.yrCompare b:last-child{color:var(--accent)}
+.yrLinks a{color:#fff!important;padding:10px 12px;border:1px solid #ffffff44;border-radius:9px;font-weight:700}.yrLinks a:first-child{background:var(--accent);color:#0a1020!important}
+@keyframes yrUp{from{transform:translateY(17px);opacity:0}to{transform:none;opacity:1}}
+@keyframes yrSweep{from{transform:translateX(26%) rotate(9deg);opacity:0}}
+@keyframes yrRise{from{transform:scaleY(0)}}
+@keyframes yrGrow{from{transform:scaleX(0)}}
+@media(max-width:1000px){.yrSlide{padding:28px 4% 58px;gap:3%}.yrBars,.yrGlass{padding:10px 12px}}
+@media(max-width:820px){.yrSlide{grid-template-columns:1fr;gap:15px;min-height:0;padding:24px 6%}.yrS0{min-height:440px}.yrS0 .yrPoster{height:65%;width:58%}.yrS0 .yrPoster b{display:none}.yrS0 .yrLeft p{margin-top:100px;text-shadow:0 1px 5px #000}.yrS0 .yrPoster img{height:140%;left:60%}.yrBars{max-height:280px}.yrBars>div{padding:7px 0}.yrHead small{order:5;width:100%}.yrFoot{padding:10px;gap:5px}.yrSteps{padding:2px 12px}#app #yrRoot .yrFoot :is(button,select){padding:6px 8px;font-size:13px;min-width:0}.yrFoot select{max-width:30%}#yrRoot .yrExtra{position:static}#yrRoot p{margin:10px 0}.yrBig{margin:14px 0}.yrTiles{margin-top:10px}.yrGlass .yrTiles{grid-template-columns:repeat(3,1fr)}.yrAside .yrPoster:not(.yrS0 *){display:none}.yrHead button{font-size:12px!important}.yrMonths{height:145px}.yrS0 .yrPoster{opacity:.8}.yrS0 .yrLeft{z-index:1}.yrS0 .yrLeft p{background:linear-gradient(90deg,#121528dd,transparent)}}
+@media(max-width:450px){.yrHead{gap:4px}.yrHead select,.yrHead button{padding:6px!important;max-width:40%}#app #yrRoot .yrFoot :is(button,select){padding:5px;font-size:12px}.yrFoot select{flex:1}.yrCompare{font-size:13px}.yrBars img{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#yrRoot *,#yrRoot *:before{animation:none!important}}
+@media(max-width:820px){#yrRoot .yrS0 .yrLeft p{margin-top:76px}#yrRoot .yrS0{min-height:409px}#yrRoot .yrS0 .yrPoster{height:61%}#yrRoot .yrCompare>div{padding:7px 0}#yrRoot .yrSlide:not(.yrS0){padding:15px 6%;gap:8px}#app #yrRoot h1{margin:11px 0}#yrRoot .yrBars{max-height:234px}#yrRoot .yrBig span{font-size:58px}.yrRecord{padding:7px 0}.yrS11 .yrLinks a{padding:8px 10px}.yrS11 .yrGlass p{font-size:12px!important}.yrS11 p{font-size:14px!important}}
+#yrRoot .yrBars>div>div{min-width:0;overflow-wrap:anywhere}
+.yrS9 .yrBars b{font-size:14px}.yrS9 .yrBars strong{font-size:18px}
+
+@media(max-width:820px){#yrRoot{scroll-margin:68px}#yrRoot .yrS11 p{margin:8px 0}#yrRoot .yrS11 .yrCompare{padding:7px 10px}.yrS11 .yrCompare>div{padding:6px 0}.yrS11 .yrExtra{font-size:12px!important}.yrS0 .yrLeft h1{max-width:77%}.yrS0 .yrPoster{pointer-events:none}}
+@media(prefers-reduced-motion:no-preference){.yrS11 .yrLeft h1{animation:yrReveal .75s both!important}}
+@keyframes yrReveal{0%{opacity:0;letter-spacing:.16em;filter:blur(8px)}100%{opacity:1;letter-spacing:-.055em;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.yrS11 .yrLeft h1{animation:none!important}}
+
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -2109,7 +2167,7 @@ function skyChoice(){
 }
 const mark='<svg class="mark" aria-hidden="true" viewBox="0 0 64 40" fill="currentColor"><path d="M1 3h14l10 13L36 3h14L32 23l10 14H28l-5-7-6 7H3l14-16zM53 3h10L48 21l12 16H46L35 23z"/></svg>';
 const vector=(key,size=20)=>'<svg class="lineicon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+({
- tactic:'M3 3h18v18H3zM6 17l5-5-3-3 8-3m-4-1 5 1-1 5M14 16h4m-2-2v4', find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+ year:'M3 5h18v14H3zM8 5v14M12 9l5 3-5 3z', tactic:'M3 3h18v18H3zM6 17l5-5-3-3 8-3m-4-1 5 1-1 5M14 16h4m-2-2v4', find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
  night:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12M17 3v6m-3-3h6',
  cards:'M6 3h14v16H6zM3 6v16h14M10 8h6m-6 4h4',
@@ -2510,9 +2568,9 @@ function advice(r,all){if(r.n<3)return null;const ok=[],ko=[],tips=[],ent=['Duel
 /* [clé, libellé, icône, description, visible dans la barre mobile, titre de groupe] */
 const svgI=p=>`<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${p}</svg>`;
 const IC_MAP=svgI('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'),IC_OPP=svgI('<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/>'),IC_STA=svgI('<path d="M5 20V11M12 20V4M19 20v-6"/>'),IC_HOUSE=svgI('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>');
-const NAV=[['dash','Accueil','⌂','Vue d’ensemble de l’équipe',1,'Équipe'],['roster','Effectif','♟','Joueurs, remplaçants et staff',1],['plan','Planning','◷','Calendrier des matchs, entraînements et réunions',1],['gen','Compositions','✦','Créer, générer et sauvegarder des compos',0,'Jeu'],['tactic','Tactique',vector('tactic',19),'Tableau tactique et stratégies',0],['maps','Maps',IC_MAP,'Résultats, compositions et plans',0],['matches','Matchs','⚑','Résultats, stats et débriefs',1],['stats','Statistiques',IC_STA,'Classements, meilleurs joueurs et conseils',0,'Analyse'],['cards','Cartes','▣','Note sur 99 et cartes joueur',0],['chk','Vérifications','✔','Cohérence de vos données',0,'Outils'],['data','Données','⛁','Sauvegarde, import et réglages',0],['patch','Versions','✎','Nouveautés et versions du site',0]];
+const NAV=[['dash','Accueil','⌂','Vue d’ensemble de l’équipe',1,'Équipe'],['roster','Effectif','♟','Joueurs, remplaçants et staff',1],['plan','Planning','◷','Calendrier des matchs, entraînements et réunions',1],['gen','Compositions','✦','Créer, générer et sauvegarder des compos',0,'Jeu'],['tactic','Tactique',vector('tactic',19),'Tableau tactique et stratégies',0],['maps','Maps',IC_MAP,'Résultats, compositions et plans',0],['matches','Matchs','⚑','Résultats, stats et débriefs',1],['stats','Statistiques',IC_STA,'Classements, meilleurs joueurs et conseils',0,'Analyse'],['recap','Récap',vector('year',19),'Ton année en classé',0],['cards','Cartes','▣','Note sur 99 et cartes joueur',0],['chk','Vérifications','✔','Cohérence de vos données',0,'Outils'],['data','Données','⛁','Sauvegarde, import et réglages',0],['patch','Versions','✎','Nouveautés et versions du site',0]];
 NAV.forEach(n=>{if(['dash','roster','plan','gen','matches','prep','chk','data','patch','cards'].includes(n[0]))n[2]=vector(n[0],19)});
-const GV=['dash','roster','matches','cards','patch'],navOK=k=>!isGuest()||GV.includes(k),ESSK=['tactic','dash','roster','plan','matches','cards'],NAVV=()=>NAV.filter(n=>n[0]!="patch"&&navOK(n[0])&&(!(USER&&PROF.ess=='1'&&!isGuest())||navExpanded||ESSK.includes(n[0])||n[0]==S.view));
+const GV=['dash','roster','matches','cards','patch'],navOK=k=>!isGuest()||GV.includes(k),ESSK=['recap','tactic','dash','roster','plan','matches','cards'],NAVV=()=>NAV.filter(n=>n[0]!="patch"&&navOK(n[0])&&(!(USER&&PROF.ess=='1'&&!isGuest())||navExpanded||ESSK.includes(n[0])||n[0]==S.view));
 const NPD=['dash','roster','plan','matches'],pinSlots=()=>{if(isGuest())return['','','',''];const seen={};let L=String(PROF.pin||'').split(',').slice(0,4).map(k=>{if(k&&NAV.some(n=>n[0]==k)&&navOK(k)&&!seen[k]){seen[k]=1;return k}return''});while(L.length<4)L.push('');return L.some(Boolean)?L:NPD.filter(navOK).concat(['','','','']).slice(0,4)},navPin=()=>isGuest()?NAVV().map(n=>n[0]):pinSlots().filter(Boolean);
 const BD=()=>({plan:plSoon()||'',chk:(issues().length+(isMob()?NQ.length:0))||'',prep:S.preps.length||'',roster:S.players.filter(p=>p.active).length+'/5',gen:S.comps.length||'',matches:S.matches.length||'',opps:S.opps.length||'',patch:hasNew()?'!':''});
 let HG=0;
@@ -2587,7 +2645,7 @@ function dashG(){
 function rosterG(){const act=S.players.filter(p=>p.active);return`<h2>Roster</h2><div class="g">${act.map(p=>`<div class="c" style="border-left-color:${RC[RM[p.main]]||'#8d93a5'}">${av(p,40)}<b class="pn">${esc(p.name)}</b>${roleBadges(p)}</div>`).join('')||'<div class="c m">Aucun joueur.</div>'}</div>`}
 function matchesG(){const picker=playerPick(),L=S.matches.filter(byPlayer).sort((a,b)=>String(b.date).localeCompare(String(a.date))),W=L.filter(m=>m.res=='V').length,D=L.filter(m=>m.res=='D').length;
  return`<h2>Matchs</h2><div class="qbar">${picker}</div>${L.length?`<div class="mx-sum"><b>${L.length} match${L.length>1?'s':''}</b><span class="ok">${W} V</span><span class="bad">${D} D</span><span class="m">${wr(L)}% de victoires</span></div>`:''}${L.slice(0,40).map(m=>{const col=m.res=='V'?'var(--ok)':m.res=='D'?'#ff6672':'#8d93a5';return`<div class="c mx" style="margin-bottom:10px;border-left-color:${col}"><div class="mx-sum" style="margin:0;gap:10px;flex-wrap:wrap"><span class="mx-d">${esc(m.date)}</span><span class="rb ${m.res}">${m.res=='V'?'VICTOIRE':m.res=='D'?'DÉFAITE':'NUL'} ${esc(m.score)}</span><b>${esc(m.map)}</b><span>vs ${esc(m.opp)}</span><span class="tag" style="color:${TC[mty(m)]||'#8d93a5'}">${esc(mty(m))}</span>${performanceRow(m)}</div></div>`}).join('')||'<div class="gx-empty"><b>Aucun match pour cette sélection</b></div>'}`}
-const V={tactic(){return Tac.view()},
+const V={recap(){return Annual.view()},tactic(){return Tac.view()},
 dash(){if(isGuest()||(!canEdit()&&!S.matches.length&&!S.rank.length&&!pts().t))return dashG();const A=S.players.filter(p=>p.active),n=S.matches.length,g=wr(S.matches),ms=mapStats(),rec=[];
  if(n<5)rec.push(`Statistiques insuffisantes : ${n}/5 matchs enregistrés pour des recommandations fiables.`);
  else{const w=ms.filter(x=>x.n>=2).sort((a,b)=>a.w-b.w)[0];if(w)rec.push(`Map la plus faible (≥2 matchs) : ${w.m}, ${w.w}% de victoires. À travailler en priorité.`)}
@@ -2988,7 +3046,7 @@ Object.assign(A,{chf(k,v){window[k]=v;render(1)},prAll(o){window.PRO=window.PRO|
 window.PRO=window.PRO||{};window.PSO=window.PSO||{};window.OPO=window.OPO||{};
 const FABS={matches:()=>A.editM(),roster:()=>RT=='s'?A.editSt():A.editP(),plan:()=>A.editPl(),gen:()=>A.editC(),maps:()=>mapOpen?A.editS():A.addMap()};
 function fabGo(){const f=FABS[S.view];if(f&&canEdit())f()}
-function render(keep){if(S.view!=="tactic"||!USER||isGuest())Tac.leave();mergeGames();skillsCache.clear();if(['prep','opps','cmp'].includes(S.view)){S.view='dash';try{history.replaceState(null,'','#dash')}catch{}}if(!V[S.view]||!navOK(S.view))S.view='dash';const y=scrollY,fe=document.activeElement,fid=fe&&fe.id,fs=fe&&fe.selectionStart,bd=BD();
+function render(keep){if(S.view!=='recap'||!USER||isGuest())Annual.stop();if(S.view!=="tactic"||!USER||isGuest())Tac.leave();mergeGames();skillsCache.clear();if(['prep','opps','cmp'].includes(S.view)){S.view='dash';try{history.replaceState(null,'','#dash')}catch{}}if(!V[S.view]||!navOK(S.view))S.view='dash';const y=scrollY,fe=document.activeElement,fid=fe&&fe.id,fs=fe&&fe.selectionStart,bd=BD();
  const cur=NAV.find(n=>n[0]==S.view)||NAV[0],cg=NAV.slice(0,NAV.indexOf(cur)+1).reduce((g,n)=>n[5]||g,'');
  document.body.classList.toggle('navcol',!!(USER&&PROF.col=='1'));document.body.classList.toggle('menu-lg',!!(USER&&PROF.menu=='lg'));document.body.classList.toggle('mob',isMob());document.body.classList.toggle('ro',!canEdit());document.body.classList.toggle('guest',isGuest());document.body.classList.toggle('nofab',!(canEdit()&&FABS[S.view]));
  $('nav').innerHTML=`<h1>${mark}<span class="nt">${/^twixx hq$/i.test(S.name)?'TWIXX HQ 2':esc(S.name)}</span></h1>${acctChip()}`+NAVV().map(([k,l,ic,ds,pr,gr],i)=>(gr?`<div class="gl">${gr}</div>`:'')+`<a tabindex="0" ${S.view===k?'aria-current="page"':''} class="${S.view==k?'on':''}${navPin().includes(k)||isGuest()?'':' sec'}" style="--po:${navPin().indexOf(k)}" title="${l}${i<10?' (touche '+(i==9?0:i+1)+')':''}" onclick="navTo('${k}')" onkeydown="if(event.key=='Enter')navTo('${k}')"><i>${ic}</i><span>${l}</span>${bd[k]?`<em>${bd[k]}</em>`:''}</a>`).join('')+`<a tabindex="0" class="more-m${isMob()&&!navPin().includes(S.view)?' on':''}" onclick="A.more()"><i>⋯</i><span>Plus</span>${isMob()&&(NQ.length||issues().length)?`<em>${NQ.length+issues().length}</em>`:''}</a>${!isMob()&&!isGuest()&&USER&&PROF.ess==='1'?`<button class="extras" onclick="navExpanded=!navExpanded;render(1)" aria-label="Afficher ou réduire les pages">${PROF.col==='1'?'···':navExpanded?'Menu essentiel':'Toutes les pages'}</button>`:''}<button class="tg" onclick="A.menu()" title="Réduire ou agrandir le menu">${USER&&PROF.col=='1'?'»':'‹  Réduire'}</button>`;
@@ -5281,6 +5339,191 @@ function broadcast(skip){
 }
 return {expand:v=>liveOpen=v,draft:v=>draft=v,server:v=>server=v,view,leave,do:act,edit,pick,read,fromMap(){selectMap=S.sel;go('tactic')}}
 })();
+
+const Annual=(()=>{
+const pros=[["lukxo","LOUD","/player/28716/lukxo",{"Chamber":78,"Yoru":17,"Viper":6},244.0,1.41,153.8,0.13,24.0,398.0],["erde","LOUD","/player/29242/erde",{"Omen":50,"Sage":50},224.0,1.28,149.7,0.4,32.0,398.0],["Cryocells","100T","/player/4147/cryocells",{"Chamber":56,"Cypher":44},221.0,1.39,142.3,0.15,24.0,376.0],["PatMen","GE","/player/13744/patmen",{"Omen":29,"Chamber":29,"Skye":14},234.0,1.17,153.8,0.32,36.0,149.0],["kamo","TL","/player/14681/kamo",{"Raze":75,"Phoenix":13,"Waylay":13},245.0,1.17,159.5,0.19,24.0,159.0],["keiko","NRG","/player/11494/keiko",{"Chamber":42,"Brimstone":25,"Omen":17},205.0,1.18,133.2,0.25,24.0,255.0],["trent","G2","/player/15500/trent",{"Skye":47,"Sova":41,"Fade":12},202.0,1.18,131.6,0.33,33.0,361.0],["N4RRATE","KC","/player/36245/n4rrate",{"Chamber":50,"Phoenix":38,"Yoru":13},227.0,1.17,147.0,0.2,29.0,160.0],["Sayonara","VIT","/player/33902/sayonara",{"Sova":48,"Fade":24,"Viper":14},203.0,1.15,133.8,0.26,33.0,466.0],["brawk","NRG","/player/2172/brawk",{"Sova":58,"Fade":25,"Vyse":17},207.0,1.09,134.8,0.29,19.0,255.0],["yetujey","FUT","/player/8369/yetujey",{"Cypher":83,"Viper":17},200.0,1.16,133.0,0.15,31.0,124.0],["Timotino","100T","/player/29893/timotino",{"Neon":67,"Jett":33},238.0,1.17,153.5,0.26,25.0,376.0],["xavi8k","GE","/player/7754/xavi8k",{"Omen":43,"Astra":29,"Sage":29},197.0,1.04,125.9,0.33,27.0,149.0],["KROSTALY","FUT","/player/15735/krostaly",{"Sova":50,"Fade":33,"Skye":17},200.0,1.15,123.4,0.22,18.0,124.0],["Asuna","100T","/player/601/asuna",{"Phoenix":50,"Omen":28,"Sage":22},203.0,1.08,128.7,0.35,22.0,376.0],["BABYBAY","G2","/player/2170/babybay",{"Chamber":53,"Waylay":24,"Vyse":24},207.0,1.08,139.4,0.2,27.0,361.0],["bang","100T","/player/3880/bang",{"Omen":44,"Harbor":28,"Viper":28},198.0,1.09,129.4,0.43,34.0,376.0],["something","PRX","/player/17086/something",{"Yoru":82,"Chamber":9,"Neon":9},217.0,1.15,140.9,0.15,32.0,241.0],["iZu","T1","/player/29833/izu",{"Fade":53,"Sova":47},194.0,1.1,126.7,0.22,32.0,320.0],["Jinggg","PRX","/player/7378/jinggg",{"Raze":55,"Sage":27,"Phoenix":18},221.0,1.05,147.2,0.22,23.0,241.0],["valyn","G2","/player/3885/valyn",{"Omen":71,"Harbor":29},196.0,1.02,125.1,0.37,29.0,361.0],["Kr1stal","GE","/player/5796/kr1stal",{"Fade":57,"Sova":29,"Tejo":14},190.0,0.97,126.4,0.33,23.0,149.0],["Kicks","TL","/player/11134/kicks",{"Omen":38,"Harbor":38,"Astra":25},186.0,0.99,120.5,0.41,29.0,159.0],["GSR","TL","/player/50813/gsr",{"Yoru":88,"Jett":13},210.0,1.05,137.4,0.2,31.0,159.0],["ZmjjKK","EDG","/player/3520/zmjjkk",{"Neon":50,"Chamber":25,"Waylay":25},222.0,1.02,140.6,0.11,29.0,76.0],["tkzin","LOUD","/player/41224/tkzin",{"Neon":94,"Waylay":6},229.0,1.09,152.9,0.18,36.0,398.0],["Xross","NS","/player/42772/xross",{"Fade":69,"Sova":31},183.0,0.96,126.6,0.23,27.0,266.0],["trexx","TL","/player/2168/trexx",{"Fade":75,"Sova":25},186.0,0.91,130.3,0.36,26.0,159.0],["SUYGETSU","KC","/player/2858/suygetsu",{"Viper":50,"Cypher":50},183.0,1.08,120.7,0.21,35.0,160.0],["Avez","KC","/player/5654/avez",{"Fade":50,"Sova":50},199.0,1.05,132.4,0.28,30.0,160.0],["Jamppi","VIT","/player/9780/jamppi",{"Fade":29,"Yoru":29,"Phoenix":24},205.0,1.05,130.8,0.25,29.0,466.0],["sociablEE","FUT","/player/5568/sociablee",{"Omen":83,"Harbor":17},176.0,0.96,118.2,0.4,23.0,124.0],["d4v41","PRX","/player/9803/d4v41",{"Chamber":36,"Viper":27,"Vyse":27},191.0,1.04,125.9,0.16,27.0,241.0],["DaviH","LOUD","/player/10885/davih",{"Fade":56,"Sova":44},161.0,0.94,109.5,0.34,23.0,398.0],["vora","100T","/player/20140/vora",{"Sova":39,"Fade":39,"Skye":22},175.0,0.96,119.4,0.33,26.0,376.0],["mada","NRG","/player/5132/mada",{"Neon":75,"Raze":17,"Phoenix":8},203.0,0.98,130.3,0.23,23.0,255.0],["PROFEK","VIT","/player/5554/profek",{"Omen":48,"Astra":29,"Harbor":24},175.0,0.97,116.9,0.32,35.0,466.0],["Ethan","NRG","/player/11225/ethan",{"KAY/O":42,"Phoenix":25,"Fade":17},174.0,0.87,117.8,0.45,24.0,255.0],["Francis","NS","/player/31828/francis",{"Yoru":62,"Chamber":38},214.0,1.01,135.8,0.18,25.0,266.0],["Ivy","NS","/player/31829/ivy",{"Sage":31,"Viper":23,"Cypher":23},184.0,0.96,122.8,0.22,30.0,266.0],["Derke","VIT","/player/5022/derke",{"Chamber":43,"Yoru":29,"Jett":14},214.0,1.03,139.6,0.16,24.0,466.0],["invy","PRX","/player/8504/invy",{"Fade":82,"Sova":18},186.0,0.92,125.1,0.35,29.0,241.0],["Meteor","T1","/player/13039/meteor",{"Chamber":80,"Yoru":13,"Killjoy":7},205.0,1.04,133.8,0.13,25.0,320.0],["xeus","FUT","/player/12793/xeus",{"Phoenix":50,"Raze":17,"Jett":17},198.0,1.0,130.7,0.19,42.0,124.0],["crownfisher","JDG","/player/64969/crownfisher",{"Omen":100},177.0,0.84,111.1,0.37,23.0,95.0],["Chronicle","VIT","/player/458/chronicle",{"Neon":57,"Harbor":14,"Viper":14},204.0,0.92,134.1,0.27,23.0,466.0],["jkuro","JDG","/player/3519/jkuro",{"Waylay":60,"Deadlock":20,"Raze":20},188.0,0.84,122.7,0.2,30.0,95.0],["jawgemo","G2","/player/3993/jawgemo",{"Neon":76,"Raze":24},211.0,0.94,139.5,0.22,24.0,361.0],["leaf","G2","/player/7873/leaf",{"Viper":41,"Astra":24,"Vyse":24},194.0,0.93,126.5,0.27,22.0,361.0],["f0rsakeN","PRX","/player/9801/f0rsaken",{"Omen":82,"Astra":18},181.0,0.91,118.7,0.35,28.0,241.0],["Munchkin","T1","/player/2489/munchkin",{"Sage":53,"Viper":27,"Omen":7},189.0,0.9,122.8,0.35,27.0,320.0],["skuba","NRG","/player/11118/skuba",{"Omen":42,"Cypher":33,"Viper":25},161.0,0.89,105.8,0.31,27.0,255.0],["slowly","TYL","/player/41739/slowly",{"Chamber":60,"Jett":20,"Waylay":20},212.0,0.93,139.1,0.07,36.0,91.0],["Rb","NS","/player/488/rb",{"Omen":69,"Harbor":31},165.0,0.91,102.7,0.34,30.0,266.0],["Darker","LOUD","/player/10557/darker",{"Omen":50,"Viper":39,"Vyse":6},175.0,0.88,115.9,0.37,28.0,398.0],["dos9","KC","/player/16215/dos9",{"Omen":100},146.0,0.83,93.6,0.44,26.0,160.0],["s0pp","FUT","/player/39357/s0pp",{"Neon":67,"Jett":33},224.0,1.01,138.8,0.19,27.0,124.0],["LewN","KC","/player/20144/lewn",{"Neon":88,"Waylay":13},204.0,1.01,131.2,0.16,30.0,160.0],["UdoTan","GE","/player/4428/udotan",{"Neon":71,"Waylay":14,"Raze":14},225.0,0.92,136.2,0.24,29.0,149.0],["BerLIN","JDG","/player/7857/berlin",{"Sova":40,"Fade":40,"Harbor":20},171.0,0.79,115.5,0.26,32.0,95.0],["happywei","XLG","/player/37927/happywei",{"Cypher":50,"Harbor":25,"Sage":25},171.0,0.87,118.1,0.19,28.0,83.0],["nAts","TL","/player/457/nats",{"Cypher":50,"Viper":25,"Killjoy":13},177.0,0.9,124.0,0.17,23.0,159.0],["Lysoar","XLG","/player/37489/lysoar",{"Omen":75,"Astra":25},186.0,0.84,116.5,0.27,31.0,83.0],["Smoggy","EDG","/player/4742/smoggy",{"Omen":100},168.0,0.82,112.0,0.25,28.0,76.0],["Rarga","XLG","/player/22047/rarga",{"Yoru":75,"Chamber":25},177.0,0.81,108.2,0.1,29.0,83.0],["WsLeo","XLG","/player/24308/wsleo",{"Fade":75,"Sova":25},168.0,0.82,105.5,0.35,29.0,83.0],["zhe","JDG","/player/49476/zhe",{"Yoru":60,"Chamber":20,"Neon":20},178.0,0.91,107.6,0.13,23.0,95.0],["Dambi","NS","/player/31827/dambi",{"Neon":85,"Waylay":15},196.0,0.8,125.4,0.29,26.0,266.0],["stax","T1","/player/485/stax",{"Omen":87,"Harbor":13},147.0,0.74,95.1,0.46,26.0,320.0],["BuZz","T1","/player/804/buzz",{"Neon":87,"Waylay":13},202.0,0.88,132.1,0.22,23.0,320.0],["Autumn","GE","/player/872/autumn",{"Yoru":57,"Chamber":29,"Veto":14},178.0,0.83,112.3,0.19,26.0,149.0],["nobody","EDG","/player/3017/nobody",{"Fade":50,"Tejo":25,"Sova":25},183.0,0.74,117.7,0.26,23.0,76.0],["Erv","TYL","/player/55085/erv",{"Omen":100},152.0,0.71,96.5,0.26,37.0,91.0],["SiuFatBB","TYL","/player/7849/siufatbb",{"Fade":80,"Skye":20},125.0,0.66,82.7,0.13,31.0,91.0],["splash","TYL","/player/36685/splash",{"Neon":60,"Raze":20,"Phoenix":20},197.0,0.73,128.1,0.16,35.0,91.0],["CHICHOO","EDG","/player/15559/chichoo",{"Cypher":50,"Viper":25,"Sage":25},143.0,0.61,97.3,0.26,29.0,76.0],["Yuicaw","JDG","/player/11218/yuicaw",{"Cypher":60,"Vyse":20,"Sova":20},138.0,0.65,99.8,0.16,41.0,95.0],["Scales","TYL","/player/39485/scales",{"Viper":60,"Sage":20,"Cypher":20},161.0,0.69,112.5,0.16,39.0,91.0],["stew","EDG","/player/16924/stew",{"Neon":25,"Breach":25,"Yoru":25},145.0,0.55,96.6,0.29,37.0,76.0],["NoMan","XLG","/player/11527/noman",{"Waylay":100},150.0,0.54,99.6,0.18,34.0,83.0]],art={"Gekko":"e370fa57-4757-3604-3648-499e1f642d3f","Fade":"dade69b4-4f5a-8528-247b-219e5a1facd6","Breach":"5f8d3a7f-467b-97f3-062c-13acf203c006","Deadlock":"cc8b64c8-4b25-4ff9-6e7f-37b4da43d235","Tejo":"b444168c-4e35-8076-db47-ef9bf368f384","Raze":"f94c3b30-42be-e959-889c-5aa313dba261","Chamber":"22697a3d-45bf-8dd7-4fec-84a9e28c69d7","KAY/O":"601dbbe7-43ce-be57-2a40-4abd24953621","Skye":"6f2a04ca-43e0-be17-7f36-b3908627744d","Cypher":"117ed9e3-49f3-6512-3ccf-0cada7e3823b","Sova":"320b2a48-4d9b-a075-30f1-1f93a9b638fa","Miks":"7c8a4701-4de6-9355-b254-e09bc2a34b72","Killjoy":"1e58de9c-4950-5125-93e9-a0aee9f98746","Harbor":"95b78ed7-4637-86d9-7e41-71ba8c293152","Vyse":"efba5359-4016-a1e5-7626-b1ae76895940","Viper":"707eab51-4836-f488-046a-cda6bf494859","Hush":"ddd5a15c-4fbe-42fa-3789-11a55ca5ee04","Phoenix":"eb93336a-449b-9c1b-0a54-a891f7921d69","Veto":"92eeef5d-43b5-1d4a-8d03-b3927a09034b","Astra":"41fb69c1-4189-7b37-f117-bcaf1e96f1bf","Brimstone":"9f0d8ba9-4140-b941-57d3-a7ad57c6b417","Iso":"0e38b510-41a8-5780-5e8f-568b2a4f2d6c","Clove":"1dbf2edd-4729-0984-3115-daa5eed44993","Neon":"bb2a4828-46eb-8cd1-e765-15848195d751","Yoru":"7f94d92c-4234-0a36-9646-3a87eb8b5c89","Waylay":"df1cb487-4902-002e-5c17-d28e83e78588","Sage":"569fdd95-4d10-43ab-ca70-79becc718b46","Reyna":"a3bfb853-43b2-7238-a4f1-ad90e9e46bcc","Omen":"8e253930-4c05-31dd-1b6c-968525494517","Jett":"add6443a-41bd-e414-f6ad-e58d267f4e95"},role=n=>({D:'Duelliste',C:'Contrôleur',I:'Initiateur',S:'Sentinelle'})[AG[n]?.[0]]||'Autre',
+titles=['L’année','Impact','Agents','Rôles','Maps','Calendrier','Rythme','Séries','Records','Duos','Progression','Profil pro'],
+colors=['#bcff62','#71e6ff','#ff997e','#d1acff','#ffda7c','#70f6c6','#a2c6ff','#ff9ab6','#ffd461','#eea2ff','#9de5fe','#bdff64'];
+let owner='',alias='',year='',page=0,auto=false,timer,frame,current;
+const num=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2}),pct=n=>num(Math.round(n*100))+' %',dt=d=>new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'}),sum=(g,k)=>g.reduce((a,x)=>a+(x[k]||0),0),win=x=>x.w>x.l;
+const picture=(n,small=false)=>Object.hasOwn(art,n)?'<img alt="" onerror="this.hidden=true" src="https://media.valorant-api.com/agents/'+art[n]+'/'+(small?'displayicon':'fullportrait')+'.png">':'';
+function metrics(g){
+ const s=rkSummary(g),rounds=sum(g,'w')+sum(g,'l');
+ return {...s,n:g.length,rounds,k:sum(g,'k'),d:sum(g,'d'),a:sum(g,'a'),rate:s.wins/g.length,apr:sum(g,'a')/rounds}
+}
+function groups(g,fn){
+ const b=new Map();for(const x of g){let k=fn(x);if(!b.has(k))b.set(k,[]);b.get(k).push(x)}
+ return [...b].map(([name,rows])=>({name,...metrics(rows)})).sort((a,b)=>b.n-a.n||b.rate-a.rate)
+}
+function ranking(rows,type='agents') {
+ const set=rows.filter(x=>x.n>=3).sort((a,b)=>b.rate-a.rate||b.n-a.n);
+ if(set.length<2)return 'Comparaison disponible dès que deux '+type+' ont chacun trois matchs.';
+ const a=set[0],b=set.at(-1);
+ return a.rate===b.rate?'Même taux de victoire partout · '+a.wr+'.':'En tête, '+esc(a.name)+' ('+a.wr+' sur '+a.n+' matchs). À travailler, '+esc(b.name)+' ('+b.wr+' sur '+b.n+' matchs).'
+}
+function proFor(m,aa,rr){
+ const own=[+m.acs,+m.kd,+m.adr,m.apr,parseFloat(m.hs)],scale=[65,.45,42,.22,18];
+ const best=pros.map(([name,team,path,weights,...stats])=>{
+ const agents=Object.keys(weights),total=Object.values(weights).reduce((a,b)=>a+b,0);
+ const overlap=(rows,fn)=>rows.reduce((s,x)=>s+Math.min(x.n/m.n,agents.filter(n=>fn(n)===x.name).reduce((v,n)=>v+weights[n],0)/total),0);
+ const exact=overlap(aa,n=>n),roles=overlap(rr,role),parts=own.map((v,j)=>Number.isFinite(v)?Math.max(0,1-Math.abs(v-stats[j])/scale[j]):null).filter(x=>x!=null);
+ const sim=parts.reduce((s,v)=>s+v,0)/parts.length;
+ return {name,team,path,stats,agents,score:.45*exact+.35*roles+.2*sim,exact,roles}
+ }).sort((a,b)=>b.score-a.score)[0];
+ best.alt=pros.filter(p=>p[3][aa[0].name]&&p[0]!==best.name).sort((a,b)=>b[3][aa[0].name]-a[3][aa[0].name])[0];
+ best.common=aa.find(x=>x.n/m.n>=.10&&best.agents.includes(x.name))?.name;
+ best.shared=rr.find(x=>best.agents.some(n=>role(n)===x.name))?.name;
+ return best
+}
+function analyze(g){
+ const m=metrics(g),aa=groups(g,x=>x.agent),rr=groups(g,x=>role(x.agent)),mm=groups(g,x=>x.map),pro=proFor(m,aa,rr);
+ const days=groups(g,x=>x.date),months=groups(g,x=>+x.date.slice(5,7)),hours=new Intl.DateTimeFormat('fr-FR',{hour:'numeric',timeZone:'Europe/Paris',hourCycle:'h23'});
+ const slot=groups(g,x=>['Nuit','Matin','Après-midi','Soir'][Math.floor(+hours.formatToParts(new Date(x.time)).find(v=>v.type==='hour').value/6)]);
+ let best=0,seq=0,end='',rd=0;
+ for(const x of g){seq=win(x)?seq+1:0;if(seq>best){best=seq;end=x.date}rd+=x.w-x.l}
+ return {g,m,aa,rr,mm,pro,days,months,slot,best,end,rd}
+}
+const tiles=arr=>'<div class="yrTiles">'+arr.map(([k,v])=>'<div><strong>'+esc(v)+'</strong><small>'+esc(k)+'</small></div>').join('')+'</div>';
+function bars(rows,kind){
+ return '<div class="yrBars">'+rows.map((x,j)=>`<div style="--j:${j}">${kind==='agent'?picture(x.name,true):kind==='map'?panorama(x.name):''}<div><b>${esc(x.name)}</b><small>${x.n} match${x.n>1?'s':''} · ${x.kd} K/D</small><i style="--w:${100*x.rate}%"></i></div><strong>${x.wr}</strong></div>`).join('')+'</div>'
+}
+function story(){
+ const {g,m,aa,rr,mm,pro:p,days,months,slot,best,end,rd}=current;
+ const main=aa[0],fav=rr[0],map=mm[0],a=esc(alias),n=m.n,most=months[0],month=v=>new Date(2024,v-1,15).toLocaleDateString('fr-FR',{month:'long'}),t=g.filter(x=>x.seconds>0),seconds=sum(t,'seconds'),time=Math.floor(seconds/3600)+' h '+Math.floor(seconds%3600/60)+' min';
+ const poster=(name,caption)=>`<div class="yrPoster"><span aria-hidden="true">${year.slice(2)}</span>${picture(name)}<b>${esc(caption)}</b></div>`;
+ const big=(v,label)=>`<div class="yrBig"><span data-goal="${v}">${num(v)}</span><em>${label}</em></div>`;
+ const record=fn=>g.reduce((x,y)=>fn(y)>fn(x)?y:x);
+ const row=(k,x,val)=>`<div class="yrRecord">${panorama(x.map)}<div><b>${k}</b><small>${dt(x.date)} · ${esc(x.map)} · ${esc(x.agent)} · ${x.w}–${x.l}</small></div><strong>${esc(val)}</strong></div>`;
+ let title,body,aside,copy,extra='';
+ switch(page){
+ case 0:
+ title=a+'<br><i>'+year+'</i>';
+ copy=n===1?'Un seul match à raconter pour le moment.':m.rate>.55?'Tu as remporté plus de la moitié de tes matchs. Voici où tu as fait la différence.':m.wins===m.loss?'Autant de victoires que de défaites. Les détails font la différence.':'Ton premier match de cette sélection se jouait sur '+esc(g[0].map)+' avec '+esc(g[0].agent)+'. Voyons où cette année t’a mené.';
+ body=tiles([['matchs',n],['victoires',m.wins],['jours joués',days.length]]);
+ aside=poster(main.name,main.name+' · '+main.n+(main.n===1?' match':' matchs'));break;
+ case 1:
+ title='Ton impact';body=big(m.k,'éliminations')+tiles([['morts',m.d],['assistances',m.a],['K/D',m.kd]]);
+ copy=m.k>m.d?'Tu termines avec '+num(m.k-m.d)+' éliminations de plus que de morts.':m.apr>.3?'Tu as participé à beaucoup de duels par tes assistances.':'Chaque round compte. Tu as disputé '+num(m.rounds)+' rounds sur '+n+' matchs.';
+ aside='<div class="yrGlass"><h4>Par round</h4>'+tiles([['ACS',m.acs],['ADR',m.adr],['tirs à la tête',m.hs],['éliminations',num(m.k/m.rounds)],['assistances',num(m.apr)],['K + A',num((m.k+m.a)/m.rounds)]])+'<p>ACS et ADR par round. Le taux de tirs à la tête porte sur les impacts enregistrés.</p></div>';break;
+ case 2:
+ title=esc(main.name);copy=(main.n===n?'Ton seul agent sur cette sélection.':aa[1]?.n===main.n?'À égalité avec '+esc(aa[1].name)+' en nombre de matchs.':main.n/n>=.5?'Au moins une partie sur deux avec ce choix.':'Tu as varié les picks. '+esc(main.name)+' revient le plus souvent.')+' '+aa.length+' agent'+(aa.length>1?'s joués.':' joué.');
+ body=tiles([['matchs',main.n],['éliminations',main.k],['K/D',main.kd]]);aside=bars(aa,'agent');extra=ranking(aa);break;
+ case 3:
+ title=esc(fav.name);body=big(Math.round(fav.n/n*100),'% des matchs');
+ copy=(rr.length===1?'Tu as gardé le même rôle sur ces matchs.':rr[1].n===fav.n?'Tu as joué autant de matchs dans le rôle '+esc(rr[1].name)+'.':'Ton rôle le plus joué sur '+rr.length+' rôles.')+' '+ranking(rr,'rôles');
+ aside=bars(rr);extra='Rôles déduits des agents joués.';break;
+ case 4:
+ title=esc(map.name);copy='Ta map la plus jouée. '+ranking(mm,'maps');body=tiles([['maps',mm.length],['matchs ici',map.n],['victoires ici',map.wr]]);
+ aside=bars(mm,'map');extra='Toutes les maps · fais défiler le classement.';break;
+ case 5:
+ title='En <i>'+month(most.name)+'</i>';body=big(most.n,most.n>1?'matchs':'match');
+ copy='Ton mois le plus actif, avec '+most.wins+' victoire'+(most.wins===1?'':'s')+'. Le '+dt(days[0].name)+', tu as joué '+days[0].n+' partie'+(days[0].n>1?'s':'')+'.';
+ aside='<div class="yrGlass"><h4>Matchs par mois</h4><div class="yrMonths">'+Array.from({length:12},(_,j)=>{const z=months.find(x=>x.name===j+1);return `<button onclick="Annual.month(${j+1})" aria-label="${month(j+1)}" style="--j:${j};--h:${z?z.n/most.n*78:0}%"><b>${z?.n||''}</b><i></i>${month(j+1)[0].toUpperCase()}</button>`}).join('')+'</div><p id="yrMonth">Sélectionne un mois pour voir son bilan.</p></div>';break;
+ case 6:
+ title=slot[0].name;copy='Ton créneau le plus fréquent, avec '+pct(slot[0].n/n)+' de tes parties. '+(t.length?'Durée cumulée connue sur '+t.length+' des '+n+' matchs.':'Les durées de match sont indisponibles.');
+ body=tiles([['temps mesuré',t.length?time:'—'],['jours joués',days.length],['matchs par jour joué',num(n/days.length)]]);aside=bars(slot);extra='Heure de Paris · tranches de 6 h à partir de minuit.';break;
+ case 7:{
+ const close=g.filter(x=>Math.abs(x.w-x.l)<=2),ot=g.filter(x=>x.w>=12&&x.l>=12);
+ title=best>1?'Ta série':'Le bilan';body=big(best,best>1?'victoires de suite':best?'victoire au mieux':'victoire');
+ copy=best>1?'Ta meilleure série se termine le '+dt(end)+'.':best?'Pas encore deux victoires consécutives sur ces matchs.':'Pas de victoire sur cette sélection.';
+ aside='<div class="yrGlass"><h4>Au bout du round</h4>'+tiles([['victoires',m.wins],['défaites',m.loss],['nuls',n-m.wins-m.loss],['écart de rounds',(rd>0?'+':'')+rd],['score passé par 12–12',ot.length],['matchs serrés',close.length]])+'<p>'+(close.length?close.filter(win).length+' victoires sur '+close.length+' matchs à deux rounds d’écart ou moins.':'Aucun score à deux rounds d’écart ou moins.')+'</p></div>';break}
+ case 8:{
+ const x=record(y=>y.k),y=record(y=>y.a),z=record(y=>y.w+y.l),q=record(y=>y.score==null?-1:y.score/(y.w+y.l));
+ title='Ton sommet';body=big(x.k,'éliminations');copy='Le '+dt(x.date)+' sur '+esc(x.map)+', avec '+esc(x.agent)+'. '+(win(x)?'Victoire '+x.w+'–'+x.l+'.':'Score final '+x.w+'–'+x.l+'.');
+ aside='<div class="yrGlass">'+row('Éliminations',x,x.k)+row('Assistances',y,y.a)+row('Rounds',z,z.w+z.l)+(q.score!=null?row('Meilleur ACS',q,Math.round(q.score/(q.w+q.l))):'')+'</div>';break}
+ case 9:{
+ const pairs=groups(g,x=>x.agent+' / '+x.map),enough=pairs.filter(x=>x.n>=3).sort((a,b)=>b.rate-a.rate||b.n-a.n),top=enough[0]||pairs[0];
+ title=enough.length?'Ton duo gagnant':'Ton duo le plus joué';
+ if(enough.length&&top.rate<=.5)title='Ton meilleur duo';
+ copy=esc(top.name)+' · '+(enough.length?'Ton meilleur taux de victoire parmi les combinaisons jouées au moins trois fois.':'Aucun duo n’a encore trois matchs. Retrouve ici les associations que tu as essayées.');
+ body=tiles([['matchs',top.n],['victoires',top.wr],['K/D',top.kd]]);
+ aside=bars(enough.length?enough.slice(0,5):pairs.slice(0,5));extra='Agent et map · '+pairs.length+' combinaison'+(pairs.length>1?'s':'')+' dans ton historique.';break}
+ case 10:{
+ const h=Math.min(20,Math.floor(n/2));
+ if(!h){title='Premier repère';body=tiles([['K/D',m.kd],['ACS',m.acs]]);copy='Il manque une deuxième partie pour voir ton évolution.';aside=poster(main.name,main.name);break}
+ const start=metrics(g.slice(0,h)),last=metrics(g.slice(-h)),delta=Math.round(100*(last.rate-start.rate));
+ title=delta>0?'En hausse':delta<0?'En recul':'À égalité';body=big(Math.abs(delta),'point'+(Math.abs(delta)>1?'s':'')+' d’écart');
+ copy=(h===1?'Ton premier match face au dernier. ':'Tes '+h+' premiers matchs face aux '+h+' derniers. ')+(h<5?'Échantillon très court.':delta<0?'Revois une défaite serrée et repère la première décision à changer.':delta>0?'Revois une victoire récente pour identifier ce que tu as changé.':'Regarde aussi comment tes dégâts évoluent.');
+ aside=compare('Début','Fin',[['Victoires',start.wr,last.wr],['K/D',start.kd,last.kd],['ACS',start.acs,last.acs],['ADR',start.adr,last.adr],['HS',start.hs,last.hs]]);break}
+ case 11:{
+ const [acs,kd,adr,apr,hs,rnd]=p.stats;
+ title=esc(p.name);const focus=p.common||p.agents.find(n=>role(n)===p.shared)||p.agents[0],job=p.common?role(p.common):p.shared||role(focus);
+ const tip={Duelliste:'regarde qui peut reprendre le duel après son entrée',Initiateur:'chronomètre le délai entre la prise d’info et l’entrée des coéquipiers',Sentinelle:'note quand le site est quitté et quel utilitaire garde le flanc',Contrôleur:'compare le timing des fumées avec l’entrée sur site'}[job]||'suis les déplacements après le premier contact';
+ const closest=[['ACS',+m.acs,acs,65],['K/D',+m.kd,kd,.45],['ADR',+m.adr,adr,42],['HS',parseFloat(m.hs),hs,18]].filter(v=>Number.isFinite(v[1])).sort((a,b)=>Math.abs(a[1]-a[2])/a[3]-Math.abs(b[1]-b[2])/b[3])[0];
+ const clue=closest?(closest[1]===closest[2]?'Même '+closest[0]+' sur ces matchs. ':'Votre '+closest[0]+' est le point statistique le plus proche. '):'';
+ copy=(p.common?'Vous jouez tous les deux '+esc(p.common)+'. ':p.shared?'Vous avez en commun le rôle '+esc(p.shared)+'. ':'Le rapprochement repose surtout sur vos statistiques. ')+clue+'Sur une VOD de '+esc(p.name)+', '+tip+'.';
+ body=`<div class="yrLinks"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent('Valorant Champions 2026 '+p.team+' '+p.name+' '+focus+' VOD')}" target="_blank" rel="noopener noreferrer">Chercher une VOD ↗</a><a href="https://www.vlr.gg${p.path}" target="_blank" rel="noopener noreferrer">Fiche pro ↗</a>${p.alt&&focus!==main.name?`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent('Valorant Champions 2026 '+p.alt[1]+' '+p.alt[0]+' '+main.name+' VOD')}" target="_blank" rel="noopener noreferrer">${esc(main.name)} avec ${esc(p.alt[0])} ↗</a>`:''}</div>`;
+ aside=compare(a,esc(p.name),[['ACS',m.acs,acs],['K/D',m.kd,kd],['ADR',m.adr,adr],['Assist. / round',num(m.apr),apr],['HS',m.hs,hs+' %']],esc(p.team)+' · '+rnd+' rounds · '+esc(p.agents.join(' / ')));
+ extra='Profil le plus proche parmi '+pros.length+' pros des Champions 2026. '+(n<10?'Très peu de parties. ':'')+'Une piste de jeu, sans équivalence de niveau.';break}
+ }
+ return `<section class="yrSlide yrS${page}" style="--accent:${colors[page]}" aria-live="polite">
+ <div class="yrLeft"><div class="yrKicker">${String(page+1).padStart(2,'0')} / ${titles.length}　${page===11?'Ton profil pro':titles[page]}</div>
+ <h1>${title}</h1>${page!==0&&page!==11?body:''}<p>${copy}</p>${page===0||page===11?body:''}</div>
+ <div class="yrAside">${aside}</div>
+ ${extra?'<small class="yrExtra">'+extra+'</small>':''}</section>`
+}
+function compare(a,b,rows,note=''){
+ return '<div class="yrGlass yrCompare"><div><span></span><b>'+a+'</b><b>'+b+'</b></div>'+rows.map(([k,x,y])=>'<div><span>'+k+'</span><b>'+esc(x)+'</b><b>'+esc(y)+'</b></div>').join('')+(note?'<p>'+note+'</p>':'')+'</div>'
+}
+function month(j){const z=current.months.find(x=>x.name===j);$('yrMonth').textContent=new Date(2024,j-1,15).toLocaleDateString('fr-FR',{month:'long'})+' · '+(z?z.n+(z.n===1?' match · ':' matchs · ')+z.wr+' de victoires · '+z.kd+' K/D':'aucun match importé')}
+function stop(){auto=false;clearTimeout(timer);cancelAnimationFrame(frame)}
+function init(){
+ clearTimeout(timer);cancelAnimationFrame(frame);
+ const el=$('yrRoot');if(!el||!current)return;
+ let start=null;
+ el.ontouchstart=e=>{start=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null};
+ el.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6)move(page+(dx<0?1:-1));start=null};
+ const counter=el.querySelector('[data-goal]');
+ if(counter&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const begin=performance.now();function tick(now){const f=Math.min(1,(now-begin)/840);counter.textContent=num(Math.round((+counter.dataset.goal)*(1-(1-f)**3)));if(f<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+ if(auto)timer=setTimeout(()=>{if(document.hidden){stop();paint()}else move(page+1)},9000)
+}
+function paint(){
+ const el=$('yrRoot');if(!el||!current)return;
+ if(page===titles.length-1)stop();
+ el.innerHTML=section();init()
+}
+function move(k){if(k<0||k>=titles.length)return;page=k;paint();if(isMob()||$('yrRoot').getBoundingClientRect().top<0)$('yrRoot').scrollIntoView({block:'start'})}
+function play(){if(auto)stop();else{if(page===titles.length-1)page=0;auto=true}paint()}
+function section(){
+ const last=page===titles.length-1;
+ return `<div class="yrSteps">${titles.map((v,i)=>`<button title="${v}" aria-label="${v}" ${i===page?'aria-current="step"':''} onclick="Annual.move(${i})" class="${i<page?'done':i===page?auto?'now ticking':'now':''}"><i></i></button>`).join('')}</div>
+ ${story()}
+ <div class="yrFoot"><button aria-label="Précédent" onclick="Annual.move(${page-1})" ${page?'':'disabled'}>←</button><button onclick="Annual.play()">${auto?'Ⅱ Pause':'▷ Lecture'}</button>
+ <select aria-label="Chapitre" onchange="Annual.move(+this.value)">${titles.map((v,j)=>`<option value="${j}" ${page===j?'selected':''}>${v}</option>`).join('')}</select>
+ <button class="yrNext" onclick="Annual.move(${last?0:page+1})">${last?'Revoir':page===10?'Mon pro':page===0?'Découvrir':'Suite'} →</button></div>`
+}
+function choose(k,v){stop();page=0;if(k==='p'){alias=v;if(!gp(alias)?.games.some(x=>x.date.startsWith(year)))year=''}else year=v;render(1)}
+function view(){
+ if(owner!==USER?.name){owner=USER?.name;alias=year='';page=0;stop()}
+ const profiles=rkList().filter(p=>p.games.length),p=profiles.find(x=>x.alias===alias)||profiles.find(x=>norm(x.alias)===norm(owner))||profiles[0];
+ if(!p){stop();current=null;return '<div class="c">'+(prError?'Historique indisponible.':prBusy||!prLast?'Chargement des matchs classés…':'Aucun match classé disponible.')+' <button onclick="prSync(true)">Actualiser</button></div>'}
+ alias=p.alias;const years=[...new Set(p.games.map(x=>x.date.slice(0,4)))].sort().reverse();
+ if(!years.includes(year))year=years[0];
+ const g=p.games.filter(x=>x.date.startsWith(year+'-')).sort((a,b)=>a.time-b.time);
+ current=analyze(g);requestAnimationFrame(init);
+ const pick=(k,label,options,chosen)=>`<select aria-label="${label}" onchange="Annual.choose('${k}',this.value)">${options.map(x=>`<option ${x===chosen?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ return `<div class="yrHead">${pick('p','Joueur',profiles.map(x=>x.alias),alias)}${pick('y','Année',years,year)}<small>Classé · ${g.length} match${g.length>1?'s importés':' importé'} · ${dt(g[0].date)} – ${dt(g.at(-1).date)}</small><button onclick="Annual.card()">Ma carte PNG ↓</button></div>
+ <div id="yrRoot">${section()}</div>
+ <details class="yrNotes"><summary>Historique et méthode de comparaison</summary><p>Matchs compétitifs disponibles via HenrikDev, en heure de Paris. L’historique peut être incomplet. Les matchs Premier sont exclus. Les classements par taux de victoire demandent au moins trois matchs par catégorie. Les données manquantes sont ignorées.</p>
+ <p>Pour chaque pro des <a href="https://www.vlr.gg/event/stats/2766" target="_blank" rel="noopener noreferrer">Champions 2026 sur VLR.gg</a> avec au moins 75 rounds, on compare les agents (45 %), les rôles (35 %) et les écarts d’ACS, K/D, ADR, assistances par round et HS (20 %). Chaque écart réduit le score de sa statistique jusqu’à zéro à partir de 65 ACS, 0,45 K/D, 42 ADR, 0,22 assistance par round ou 18 points de HS. Les agents du pro sont ses trois principaux picks, pondérés par leur fréquence. Le classement pro est une référence fixe, quelle que soit ton année. Ces chiffres ne mesurent ni les déplacements ni les décisions en match.</p></details>`
+}
+function card(){
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d'),{m,aa,rr,mm,pro,best}=current;
+ const bg=c.createLinearGradient(0,0,840,1350);bg.addColorStop(0,'#2f315d');bg.addColorStop(1,'#080c19');c.fillStyle=bg;c.fillRect(0,0,1080,1350);
+ const ink='#bcff62',line=(x,y,v,s,col='#fff',max=926)=>{c.fillStyle=col;c.font='900 '+s+'px Segoe UI, sans-serif';c.fillText(v,x,y,max)};
+ for(let i=0;i<9;i++){c.beginPath();c.strokeStyle='#ffffff18';c.lineWidth=3;c.ellipse(950,20,245+i*37,580+i*28,.8,0,Math.PI*2);c.stroke()}
+ line(70,102,'TWIXX HQ     /     CLASSÉ     /     '+year,36,ink);line(64,260,alias,132);
+ line(70,345,m.n+' matchs importés   ·   '+m.wins+' victoires   ·   '+m.wr,41);
+ [['K/D',m.kd],['ACS',m.acs],['ADR',m.adr],['ÉLIMINATIONS',num(m.k)],['ASSISTANCES',num(m.a)],['SÉRIE DE VICTOIRES',best]].forEach(([k,v],j)=>{const x=70+j%3*317,y=470+Math.floor(j/3)*180;line(x,y,k,25,'#d7dcff',290);line(x,y+82,v,74,ink,290)});
+ [['Agent',aa[0].name],['Rôle',rr[0].name],['Map',mm[0].name]].forEach(([k,v],j)=>{line(70,865+j*72,k+' le plus joué',34,'#c7cbea');line(598,865+j*72,v,45,'#fff',405)});
+ c.fillStyle=ink;c.fillRect(70,1080,940,3);line(70,1150,'PRO À OBSERVER   /   CHAMPIONS 2026',29,ink);line(70,1260,pro.name,86);
+ const a=document.createElement('a');a.href=cv.toDataURL();a.download='Twixx-'+alias+'-'+year+'.png';a.click()
+}
+document.addEventListener('keydown',e=>{if(S.view!=='recap'||!$('yrRoot')||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select')||document.querySelector('dialog[open]'))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(page+(e.key==='ArrowRight'?1:-1))}})
+return {view,stop,choose,move,play,card,month}
+})();
+
 
 function prView(){
  const d=premier,refresh=`<button type="button" class="prRefresh" onclick="prSync(true)" ${prBusy?'disabled':''}>${prBusy?'Lecture…':'Actualiser'}</button>`;
