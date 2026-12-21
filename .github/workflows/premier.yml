@@ -6,6 +6,7 @@ on:
     paths: ['.github/workflows/premier.yml', '.github/scripts/premier.mjs', '.github/scripts/ranked.mjs']
   schedule:
     - cron: '4,19,34,49 * * * *'
+    - cron: '12,42 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -27,7 +28,19 @@ jobs:
           elif [ "$?" != 2 ]; then
             exit 1
           fi
+      - name: Vérifier la fraîcheur avant un rattrapage
+        id: freshness
+        env:
+          BACKUP: ${{ github.event.schedule == '12,42 * * * *' }}
+        run: |
+          if [ "$BACKUP" = true ] && [ -f previous.json ]; then
+            node -e '
+              const age=Date.now()-Date.parse(require("./previous.json").updated);
+              if(age>=0 && age<1800000) console.log("skip=true");
+            ' >> "$GITHUB_OUTPUT"
+          fi
       - name: Synchroniser Twixx EU
+        if: steps.freshness.outputs.skip != 'true'
         env:
           HENRIK_API_KEY: ${{ secrets.HENRIK_API_KEY }}
           PREMIER_RIOT_ID: ${{ secrets.PREMIER_RIOT_ID }}
