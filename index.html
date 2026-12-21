@@ -2322,6 +2322,11 @@ html body #dlg .pp .skychoice button[aria-pressed=true]{border-color:var(--r)!im
 .proMatch{display:flex;gap:14px;margin:12px 0 20px;font-size:13px}.proMatch div{flex:1;background:linear-gradient(#ffffff25,#ffffff25) bottom/100% 3px no-repeat}.proMatch b{display:block;margin:4px 0 7px}.proMatch i{display:block;background:var(--accent);height:3px}.yrS11 .yrLeft p{font-size:clamp(15px,1.3vw,19px)}.yrS11 .yrCompare>div{padding-block:8px}
 </style><style>.roadHero{padding:clamp(24px,5vw,72px);border-radius:20px;background:linear-gradient(90deg,#090e1bf5,#0b1021a8 50%,#13204218),var(--scene) center 38%/cover;color:#fff;overflow:hidden}.roadHero span{font-size:13px;letter-spacing:.18em;font-weight:800}.roadHero h1{font-size:clamp(36px,6.6vw,104px);line-height:1;font-weight:1000;font-style:italic;letter-spacing:-.055em;margin:20px 0 14px;color:#fff}.roadHero p{max-width:435px;line-height:1.55;font-size:17px;margin-bottom:26px}.roadHero button.p{padding:15px 25px;font-weight:800}.roadCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:16px;margin:20px 0}.roadCols article.c{padding:24px;overflow-wrap:anywhere}.roadCols small{color:var(--m);font-size:14px}.roadCols h3{margin:12px 0;font-size:20px}.roadCols p{line-height:1.6}.roadLine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:14px 0;padding:16px;border:1px solid var(--bd);border-radius:14px;gap:12px}.roadLine b{display:block;margin-bottom:5px}
 html.roadOn,html.roadOn body{overflow:hidden!important}dialog#roadWindow{width:100%;height:100%;max-width:none;max-height:none;position:fixed;inset:0;border:none;border-radius:0;padding:0;margin:0;background:#0e0f14}#roadWindow iframe{width:100%;height:100%;display:block;border:none}
+</style><style>
+html.roadOn body> :not(#roadWindow){visibility:hidden!important}
+html.roadOn body> :not(#roadWindow) *{animation-play-state:paused!important}
+html.roadOn #roadWindow,html.roadOn #roadWindow::backdrop{animation:none!important;transition:none!important;backdrop-filter:none!important;filter:none!important;box-shadow:none!important;transform:none!important;background:#0b0f18!important}
+html[data-sky=jade] .roadHero{background-image:linear-gradient(90deg,#090e1bf5,#0b1021a8 50%,#13204218),var(--jade-detail),var(--jade-light),var(--scene);background-size:cover;background-blend-mode:normal,normal,color,normal}
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -3140,7 +3145,7 @@ const RoadHQ=(()=>{
    else if(+before.adr- +now.adr>=10){focus='Positionnement';why=`Tes dégâts par round passent de ${before.adr} à ${now.adr}. Compare tes positions de premier contact.`}
    else{why='Pas de baisse marquée sur les chiffres disponibles. Ta priorité personnelle guide la séance.'}
   }
-  return {id:key(),alias:USER.name,events,pool,role,focus,why,now,before,recent:metrics(recent),updated:p?prDate(p.updated):'',stale:!!p?.stale,history:recent.map(x=>({date:x.date,agent:x.agent,map:x.map,w:x.w,l:x.l,k:x.k,a:x.a,d:x.d}))}
+  return {id:key(),alias:USER.name,events,pool,role,focus,why,now,before,recent:metrics(recent),split:[5,10,20].map(n=>metrics(recent.slice(0,n))),updated:p?prDate(p.updated):'',stale:!!p?.stale,history:recent.map(x=>({date:x.date,agent:x.agent,map:x.map,w:x.w,l:x.l,k:x.k,a:x.a,d:x.d}))}
  }
  function summary(){
   const s=state();if(!s)return '';
@@ -3165,8 +3170,8 @@ const RoadHQ=(()=>{
   const id=key(),d=document.createElement('dialog'),f=document.createElement('iframe');
   d.id='roadWindow';d.setAttribute('aria-label','Road to Pro');f.title='MIJÉ · Road to Pro';
   function exit(dest){d.close();if(dest==='stats'){rk.on=true;rk.name=USER.name;rk.map=rk.agent='';rk.period='recent';go('stats')}else if(dest==='plan')go('plan');else render(1)}
-  f.road={page,context:()=>USER&&key()===id?context():null,exit,save:v=>{if(USER&&key()===id)localStorage.setItem(id,JSON.stringify(v))}};
-  f.src='road/index.html';d.append(f);document.body.append(d);
+  f.road={page,sky:document.documentElement.dataset.sky,context:()=>USER&&key()===id?context():null,exit,save:v=>{if(USER&&key()===id)localStorage.setItem(id,JSON.stringify(v))}};
+  f.src='road/index.html?v=2';d.append(f);document.body.append(d);
   d.onclose=()=>{d.remove();document.documentElement.classList.remove('roadOn')};
   d.oncancel=e=>{e.preventDefault();exit()};document.documentElement.classList.add('roadOn');d.showModal()
  }
