@@ -2327,6 +2327,44 @@ html.roadOn body> :not(#roadWindow){visibility:hidden!important}
 html.roadOn body> :not(#roadWindow) *{animation-play-state:paused!important}
 html.roadOn #roadWindow,html.roadOn #roadWindow::backdrop{animation:none!important;transition:none!important;backdrop-filter:none!important;filter:none!important;box-shadow:none!important;transform:none!important;background:#0b0f18!important}
 html[data-sky=jade] .roadHero{background-image:linear-gradient(90deg,#090e1bf5,#0b1021a8 50%,#13204218),var(--jade-detail),var(--jade-light),var(--scene);background-size:cover;background-blend-mode:normal,normal,color,normal}
+</style><style>/* Répartir uniquement la hauteur disponible entre les sections. */
+html body:not(.mob) #nav #dockPages{display:flex;flex-direction:column;gap:0;scrollbar-width:none;scroll-padding-block:3px;padding:0 0 3px}
+#dockPages::-webkit-scrollbar{display:none}
+html body:not(.mob):not(.navcol) #nav #dockPages .dockItem,html body:not(.mob).navcol #nav #dockPages .dockItem{height:auto;min-height:27px;max-height:46px;flex:1 1 43px}
+html body:not(.mob) #nav #dockPages .dockGroup{flex:0 0 clamp(19px,4.35cqh,32px);height:auto;padding-top:2px}
+html body.navcol:not(.mob) #nav #dockPages .dockGroup{flex-basis:clamp(5px,2.1cqh,14px);padding:0}
+html body.navcol:not(.mob) #nav #dockPages .dockGroup:first-child{flex-basis:2px}
+@media(max-height:780px){
+ html[data-sky] body:not(.mob) #nav{--slot:32px;--gap:3px}
+ html body:not(.mob) #nav .dockBrand{min-height:48px}
+ html body:not(.mob) #nav #dockFoot .acct{height:45px}
+ html body:not(.mob) #nav #dockPages .dockItem>svg{width:18px;height:18px}
+}
+@media(max-height:650px){
+ html body:not(.mob) #nav #dockPages .dockGroup{flex-basis:17px}
+ html body:not(.mob) #nav #dockPages .dockItem{font-size:13px;border-radius:8px;min-height:25px!important}
+ html[data-sky] body:not(.mob) #nav{--slot:27px;--gap:2px}
+ html body:not(.mob) #nav #dockFoot .acct{height:40px}
+ html body:not(.mob) #nav .dockBrand{min-height:40px}
+}
+@media(max-height:570px){
+ html body:not(.mob) #nav #dockPages .dockGroup{flex-basis:6px;padding:0;overflow:hidden;font-size:0}
+ html body:not(.mob) #nav #dockPages .dockGroup:not(:first-child):before{content:'';height:1px;width:100%;background:var(--edge)}
+}
+.squad .sqArt .kitFlag{position:absolute;top:8px;left:8px;line-height:1;height:auto;color:#fff;background:#081121e6;border:1px solid #ffffff3d;border-radius:8px;padding:5px 8px;font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.squad .jerseyCover{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--kit) 30%,#131931),#0a111f 86%);height:clamp(150px,17cqw,243px);--kit:var(--r)}
+html[data-theme=light] .squad .jerseyCover{--kit:#97d6ff}
+.squad .jerseyCover svg{width:95%;height:100%;max-width:245px;transition:transform .28s ease}
+.squad .sqMain:hover .jerseyCover svg{transform:translateY(-2px) scale(1.02)}
+.squad .jerseyToggle[aria-pressed=true]{color:var(--r);border-color:var(--r)}
+.squad .kitCaption{font-size:13px;color:var(--m);margin:3px 0 12px}
+@media(prefers-reduced-motion:no-preference){html:not([data-anim=off]) .jerseyCover svg{animation:kitUnveil .5s ease-out backwards}}
+@keyframes kitUnveil{from{transform:translateY(12px) scale(.93);opacity:0}}
+@media(max-width:520px){.squad .jerseyCover{height:clamp(128px,38vw,180px)}.squad .sqArt .kitFlag{font-size:13px;top:5px;left:5px;padding:4px 6px}}
+
+@container(min-width:931px){.squad .sqGrid.bench:has(.sqCard:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}}
+.squad .jerseyCover svg{min-height:0;min-width:0}
+
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -2460,7 +2498,7 @@ const pwVSave=v=>{try{localStorage[PVK]=JSON.stringify(v)}catch(e){}};
 const pwVis=p=>{const pw=pwVault()[p.id];return p.pw&&pw&&pwHash(pw,p.pw.s).h===p.pw.h?pw:null};
 const pwEff=q=>{const o=getProf(q.name).pw;return o&&o.b===(q.pw?q.pw.h:'')?o:(q.pw||null)};
 const pwOk=(q,pw)=>{const h=pwEff(q);return !h||sha256('teamops|pl|'+h.s+'|'+pw)===h.h};
-const pwPanel=()=>{const P=S.players.filter(p=>!p.demo);return`<h3 style="margin-top:22px">Mots de passe des joueurs</h3><div class="c"><div class="m" style="margin-bottom:10px;line-height:1.6">Chaque joueur se connecte avec son pseudo et son mot de passe. Les mots de passe en clair ne sont affichés que sur cet appareil : l’export JSON ne contient que des empreintes (hash). Après une génération ou une réinitialisation, <b>exporte le JSON et republie-le</b> sur ton lien partagé. Un joueur peut changer son mot de passe depuis son profil, mais ce changement reste sur son appareil.</div>${P.length?`<table><tr><th>Joueur</th><th>Mot de passe</th><th></th></tr>${P.map(p=>`<tr><td>${av(p,22)} ${esc(p.name)}</td><td style="font-family:monospace">${!p.pw?'<span class="m">aucun</span>':pwVis(p)?(PWV?esc(pwVis(p)):'••••••••••'):'<span class="m">défini (non visible sur cet appareil)</span>'}</td><td><button onclick="A.pwCp('${p.id}')">Copier</button> <button onclick="A.pwReset('${p.id}')">Réinitialiser</button></td></tr>`).join('')}</table>`:'<div class="m">Aucun joueur.</div>'}<div class="row" style="margin-top:10px"><button onclick="A.pwTog()">${PWV?'Masquer':'Afficher'} les mots de passe</button><button onclick="A.pwList()">Copier la liste</button><button onclick="A.pwAll()">Générer les manquants</button></div></div>`};
+const pwPanel=()=>{const P=S.players.filter(p=>!p.demo);return`<h3 style="margin-top:22px">Mots de passe des joueurs</h3><div class="c"><div class="m" style="margin-bottom:10px;line-height:1.6">Chaque joueur se connecte avec son pseudo et son mot de passe. Les mots de passe en clair ne sont affichés que sur cet appareil : l’export JSON ne contient que des empreintes (hash). Après une génération ou une réinitialisation, <b>exporte le JSON et republie-le</b> sur ton lien partagé. Un joueur peut changer son mot de passe depuis son profil, mais ce changement reste sur son appareil.</div>${P.length?`<table><tr><th>Joueur</th><th>Mot de passe</th><th></th></tr>${P.map(p=>`<tr><td>${av(p,22)} ${esc(p.name)}</td><td style="font-family:monospace">${!p.pw?'<span class="m">aucun</span>':pwVis(p)?(PWV?esc(pwVis(p)):'••••••••••'):'<span class="m">défini (non visible sur cet appareil)</span>'}</td><td>${p.pw?`<button onclick="A.pwCp('${p.id}')">Copier</button>`:''} <button onclick="A.pwReset('${p.id}')">${p.pw?'Réinitialiser':'Créer le mot de passe'}</button></td></tr>`).join('')}</table>`:'<div class="m">Aucun joueur.</div>'}<div class="row" style="margin-top:10px"><button onclick="A.pwTog()">${PWV?'Masquer':'Afficher'} les mots de passe</button><button onclick="A.pwList()">Copier la liste</button><button onclick="A.pwAll()">Générer les manquants</button></div></div>`};
 const isMob=()=>window.matchMedia('(max-width:760px)').matches;
 const applyTheme=()=>{const h=document.documentElement,P=USER?PROF:{},st=h.style,ac=/^#[0-9a-f]{6}$/i.test(P.accent||'')?P.accent:'',FF={sys:'"Segoe UI",Arial,sans-serif',mono:'ui-monospace,Consolas,monospace'};h.setAttribute('data-theme',P.theme=='light'?'light':'dark');
  if(ac){st.setProperty('--rr',[1,3,5].map(i=>parseInt(ac.slice(i,i+2),16)).join(','));st.setProperty('--r',ac);st.setProperty('--r2','#'+ac.slice(1).match(/../g).map(x=>Math.round(parseInt(x,16)*.78).toString(16).padStart(2,'0')).join(''))}else{st.removeProperty('--r');st.removeProperty('--rr');st.removeProperty('--r2')}
@@ -2558,6 +2596,10 @@ let BASEJ='',BASES='';const setBase=()=>{
  if(!S.xariaJoined&&S.players.filter(p=>['mijemije','nawak','ratatar','lipton','clem9','rainout','nwadekajou'].includes(norm(p.name))).length>=3){
   if(!S.players.some(p=>norm(p.name)==='xaria'))S.players.push({id:'twx_xaria',name:'Xaria',active:false,main:'Flex',subs:'',mast:{},comm:3,reg:3,fn:'',dispo:''});
   S.xariaJoined=true
+ }
+ if(!S.z3phJoined&&S.players.filter(p=>['mijemije','nawak','ratatar','lipton','clem9','rainout','nwadekajou','axton','xaria'].includes(norm(p.name))).length>=3){
+  if(!S.players.some(p=>norm(p.name)==='z3ph'||p.id==='twx_z3ph'))S.players.push({id:'twx_z3ph',name:'Z3ph',active:false,main:'Flex',subs:'',mast:{},comm:3,reg:3,fn:'',dispo:''});
+  S.z3phJoined=true
  }
  BASEJ=JSON.stringify(manualState(S));BASES=strip(S)};
 const save=()=>{try{
@@ -3122,6 +3164,52 @@ function dashG(){
 function rosterG(){const act=S.players.filter(p=>p.active);return`<h2>Roster</h2><div class="g">${act.map(p=>`<div class="c" style="border-left-color:${RC[RM[p.main]]||'#8d93a5'}">${av(p,40)}<b class="pn">${esc(p.name)}</b>${roleBadges(p)}</div>`).join('')||'<div class="c m">Aucun joueur.</div>'}</div>`}
 function matchesG(){const picker=playerPick(),L=S.matches.filter(byPlayer).sort((a,b)=>String(b.date).localeCompare(String(a.date))),W=L.filter(m=>m.res=='V').length,D=L.filter(m=>m.res=='D').length;
  return`<h2>Matchs</h2><div class="qbar">${picker}</div>${L.length?`<div class="mx-sum"><b>${L.length} match${L.length>1?'s':''}</b><span class="ok">${W} V</span><span class="bad">${D} D</span><span class="m">${wr(L)}% de victoires</span></div>`:''}${L.slice(0,40).map(m=>{const col=m.res=='V'?'var(--ok)':m.res=='D'?'#ff6672':'#8d93a5';return`<div class="c mx" style="margin-bottom:10px;border-left-color:${col}"><div class="mx-sum" style="margin:0;gap:10px;flex-wrap:wrap"><span class="mx-d">${esc(m.date)}</span><span class="rb ${m.res}">${m.res=='V'?'VICTOIRE':m.res=='D'?'DÉFAITE':'NUL'} ${esc(m.score)}</span><b>${esc(m.map)}</b><span>vs ${esc(m.opp)}</span><span class="tag" style="color:${TC[mty(m)]||'#8d93a5'}">${esc(mty(m))}</span>${performanceRow(m)}</div></div>`}).join('')||'<div class="gx-empty"><b>Aucun match pour cette sélection</b></div>'}`}
+const digitCuts=Object.freeze({"0":"M9 0H39L48 9V71L39 80H9L0 71V9ZM15 15V65H33V15Z","1":"M20 0H35V66H45V80H6V66H18V21L5 27V11Z","2":"M0 9L9 0H39L48 9V36L16 57V65H48V80H0V50L32 29V15H16V24H0Z","3":"M0 9L9 0H39L48 9V34L42 40L48 46V71L39 80H9L0 71V57H16V65H32V48H16V32H32V15H16V23H0Z","4":"M5 0H21L15 43H28V17H43V43H48V58H43V80H28V58H0V43Z","5":"M0 0H48V15H16V30H39L48 39V71L39 80H9L0 71V57H16V65H32V45H0Z","6":"M9 0H39L48 9V22H32V15H16V33L23 29H39L48 38V71L39 80H9L0 71V9ZM16 44V65H32V44Z","7":"M0 0H48V15L24 80H7L31 15H15V25H0Z","8":"M9 0H39L48 9V34L42 40L48 46V71L39 80H9L0 71V46L6 40L0 34V9ZM16 14V33H32V14ZM16 47V66H32V47Z","9":"M9 0H39L48 9V71L39 80H9L0 71V58H16V65H32V47L25 51H9L0 42V9ZM16 15V36H32V15Z"});
+function printKitNumber(value){
+ const chars=String(value).split('').filter(c=>Object.hasOwn(digitCuts,c));
+ return chars.map((n,i)=>'<path fill-rule="evenodd" transform="translate('+(i*55-(chars.length*55-7)/2)+' 0)" d="'+digitCuts[n]+'"/>').join('')
+}
+// Numéros de l'équipe et clins d'œil choisis pour les maillots.
+const teamKits=Object.freeze({
+ ratatar:['76','Logitech'],clem9:['06','McCain'],lipton:['69','Spotify · Durex'],
+ mijemije:['17','Ciao'],z3ph:['7','Capcom'],axton:['12','McDo'],
+ xaria:['09','Huda Beauty'],rainout:['77','BY FAR'],nwadekajou:['16','Tokapi'],nawak:['15','SodaStream']
+});
+function jerseyFor(name){
+ const key=norm(name),row=teamKits[key==='clem'?'clem9':key];
+ return Array.isArray(row)?{number:row[0],sponsor:row[1]}:null
+}
+function kitFlag(name){
+ const k=jerseyFor(name);
+ return k?`<b class="kitFlag" aria-label="Maillot numéro ${k.number}">${k.number}</b>`:''
+}
+function squadShirt(p,i){
+ const k=jerseyFor(p.name);
+ if(!k)return '';
+ const id='matchShirt'+i;
+ const nick=p.name.toUpperCase();
+ return `<span class="jerseyCover" role="img" aria-label="${esc(p.name)}, maillot ${k.number}, sponsor fictif ${esc(k.sponsor)}">
+ <svg viewBox="0 0 220 204" aria-hidden="true">
+ <defs>
+ <linearGradient id="${id}"><stop stop-color="#32425b"/><stop offset=".26" stop-color="#1b2b43"/><stop offset=".6" stop-color="#0e162a"/><stop offset=".86" stop-color="#162138"/><stop offset="1" stop-color="#30405b"/></linearGradient>
+ <linearGradient id="${id}N" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".68" stop-color="var(--kit)"/><stop offset="1" stop-color="var(--kit)"/></linearGradient>
+ </defs>
+ <path d="M22 37L82 11Q110 23 138 11L198 37 215 85 176 98 169 79 174 189Q110 202 46 189L51 79 44 98 5 85Z" fill="url(#${id})" stroke="var(--kit)" stroke-width="1.3"/>
+ <path id="${id}S" d="M48 91L54 57 59 127 73 164 62 150 69 192 48 188Z" fill="#080d1a"/>
+ <use href="#${id}S" transform="translate(220 0) scale(-1 1)"/>
+ <path id="${id}R" fill="var(--kit)" d="M20 47L23 36 83 11 89 17 51 35 40 35ZM7 81L46 94 44 98 5 85ZM13 69L18 54 46 43 29 62 38 59 20 73 25 64ZM49 157L62 188 52 172 49 187Z"/>
+ <use href="#${id}R" transform="translate(220 0) scale(-1 1)"/>
+ <path d="M82 11Q110 19 138 11L133 21Q110 30 87 21Z" fill="#060b17" stroke="var(--kit)"/>
+ <path fill="var(--kit)" d="M100 31h5l11 12h-5ZM115 31h5l-7 8-2-3ZM107 37l2 3-3 3h-5Z"/>
+ <text x="110" y="66" text-anchor="middle" fill="#fff" font-size="${Math.min(15,130/nick.length)}" font-weight="800" letter-spacing=".45">${esc(nick)}</text>
+ <g transform="translate(110 76) scale(.83)" fill="url(#${id}N)">${printKitNumber(k.number)}</g>
+ <path d="M83 153H137" stroke="var(--kit)" opacity=".55"/>
+ <text x="110" y="174" text-anchor="middle" fill="#fff" font-weight="800" font-size="${k.sponsor.length>11?11:14}" letter-spacing=".15">${esc(k.sponsor)}</text>
+ </svg></span>`
+}
+
+
+
 const RoadHQ=(()=>{
  const key=()=> 'twixx.road.v1.'+norm(USER.name);
  function state(){
@@ -3145,7 +3233,7 @@ const RoadHQ=(()=>{
    else if(+before.adr- +now.adr>=10){focus='Positionnement';why=`Tes dégâts par round passent de ${before.adr} à ${now.adr}. Compare tes positions de premier contact.`}
    else{why='Pas de baisse marquée sur les chiffres disponibles. Ta priorité personnelle guide la séance.'}
   }
-  return {id:key(),alias:USER.name,events,pool,role,focus,why,now,before,recent:metrics(recent),split:[5,10,20].map(n=>metrics(recent.slice(0,n))),updated:p?prDate(p.updated):'',stale:!!p?.stale,history:recent.map(x=>({date:x.date,agent:x.agent,map:x.map,w:x.w,l:x.l,k:x.k,a:x.a,d:x.d}))}
+  return {id:key(),alias:USER.name,kit:jerseyFor(USER.name),events,pool,role,focus,why,now,before,recent:metrics(recent),split:[5,10,20].map(n=>metrics(recent.slice(0,n))),updated:p?prDate(p.updated):'',stale:!!p?.stale,history:recent.map(x=>({date:x.date,agent:x.agent,map:x.map,w:x.w,l:x.l,k:x.k,a:x.a,d:x.d}))}
  }
  function summary(){
   const s=state();if(!s)return '';
@@ -3171,7 +3259,7 @@ const RoadHQ=(()=>{
   d.id='roadWindow';d.setAttribute('aria-label','Road to Pro');f.title='MIJÉ · Road to Pro';
   function exit(dest){d.close();if(dest==='stats'){rk.on=true;rk.name=USER.name;rk.map=rk.agent='';rk.period='recent';go('stats')}else if(dest==='plan')go('plan');else render(1)}
   f.road={page,sky:document.documentElement.dataset.sky,context:()=>USER&&key()===id?context():null,exit,save:v=>{if(USER&&key()===id)localStorage.setItem(id,JSON.stringify(v))}};
-  f.src='road/index.html?v=3';d.append(f);document.body.append(d);
+  f.src='road/index.html?v=4';d.append(f);document.body.append(d);
   d.onclose=()=>{d.remove();document.documentElement.classList.remove('roadOn')};
   d.oncancel=e=>{e.preventDefault();exit()};document.documentElement.classList.add('roadOn');d.showModal()
  }
@@ -3396,8 +3484,8 @@ po(o){PATCHES.forEach(p=>PO[p.v]=!!o);render(1)},
 pm(k){window.PM=k;window.PX='';render(1)},
 pt(k){PT=k;render(1)},
 pwAll(auto){if(!canEdit())return deny();const v=pwVault(),L=[];S.players.filter(p=>!p.demo&&!p.pw).forEach(p=>{const pw=pwGen();p.pw=pwHash(pw);v[p.id]=pw;L.push([p.name,pw])});if(!L.length){if(!auto)toast('Tous les joueurs ont déjà un mot de passe');return}pwVSave(v);save();render(1);A.pwDlg(L,'Mots de passe générés ('+L.length+')')},
-pwReset(id){if(!canEdit())return deny();const p=S.players.find(x=>x.id==id);if(!p||!confirm('Générer un nouveau mot de passe pour '+p.name+' ? L’ancien ne fonctionnera plus une fois le JSON republié.'))return;const pw=pwGen(),v=pwVault();p.pw=pwHash(pw);v[p.id]=pw;pwVSave(v);save();render(1);A.pwDlg([[p.name,pw]],'Nouveau mot de passe')},
-pwDlg(L,t){const d=$('dlg');d.style.width='';window.PWTX=L.map(([n,p])=>n+' : '+p).join('\n');d.dataset.bd='';d.innerHTML=DX+'<h3>'+esc(t)+'</h3><div class="m" style="margin:0 0 8px;line-height:1.6">Transmets-les aux joueurs. Ils restent visibles dans Données (sur cet appareil). Pense à <b>exporter le JSON et à le republier</b> sur ton lien partagé pour que les joueurs reçoivent leurs mots de passe.</div><div class="c" style="font-family:monospace;line-height:1.9">'+L.map(([n,p])=>'<b>'+esc(n)+'</b> : '+esc(p)).join('<br>')+'</div><div class="row" style="margin-top:12px"><button class="p" id="mno">Fermer</button><button onclick="copy(PWTX)">Copier</button><button onclick="A.exp()">Exporter le JSON</button></div>';if(!d.open)d.showModal();$('mno').onclick=()=>d.close()},
+pwReset(id){if(!canEdit())return deny();const p=S.players.find(x=>x.id==id);if(!p||p.demo)return;if(p.pw&&!confirm('Générer un nouveau mot de passe pour '+p.name+' ? L’ancien ne fonctionnera plus une fois le JSON republié.'))return;const pw=pwGen(),v=pwVault();p.pw=pwHash(pw);v[p.id]=pw;pwVSave(v);save();render(1);A.pwDlg([[p.name,pw]],'Nouveau mot de passe')},
+pwDlg(L,t){const d=$('dlg');d.style.width='';window.PWTX=L.map(([n,p])=>n+' : '+p).join('\n');d.dataset.bd='';d.innerHTML=DX+'<h3>'+esc(t)+'</h3><div class="m" style="margin:0 0 8px;line-height:1.6">Envoie à chaque joueur son mot de passe en privé. Retrouve-le dans Données sur cet appareil. Pour activer la connexion des joueurs, <b>exporte le JSON et mets à jour la sauvegarde partagée</b>.</div><div class="c" style="font-family:monospace;line-height:1.9">'+L.map(([n,p])=>'<b>'+esc(n)+'</b> : '+esc(p)).join('<br>')+'</div><div class="row" style="margin-top:12px"><button class="p" id="mno">Fermer</button><button onclick="copy(PWTX)">Copier</button><button onclick="A.exp()">Exporter le JSON</button></div>';if(!d.open)d.showModal();$('mno').onclick=()=>d.close()},
 pwTog(){if(!canEdit())return deny();PWV=!PWV;render(1)},
 pwCp(id){if(!canEdit())return deny();const p=S.players.find(x=>x.id==id),pw=p&&pwVis(p);if(pw)copy(pw);else toast('Mot de passe non visible sur cet appareil')},
 pwList(){if(!canEdit())return deny();const tx=S.players.filter(p=>pwVis(p)).map(p=>p.name+' : '+pwVis(p)).join('\n');if(tx)copy(tx);else toast('Aucun mot de passe visible sur cet appareil')},
@@ -5225,7 +5313,7 @@ function glassRoster(p){
 }
 
 
-const rkNames=['MijeMije','Nawak','Ratatar','Lipton','Clem9','Axton','Nwadekajou','Rainout','Xaria'];
+const rkNames=['MijeMije','Nawak','Ratatar','Lipton','Clem9','Axton','Nwadekajou','Rainout','Xaria','Z3ph'];
 let rk={on:false,name:'',period:'',map:'',agent:'',limit:20};
 function rkList(){return (premier?.ranked||[]).filter(p=>rkNames.includes(p.alias)&&Array.isArray(p.games))}
 function rkSet(k,v){
@@ -6114,7 +6202,7 @@ return {view,stop,choose,move,play,card,month}
 
 const Squad=(()=>{
 const art={"Gekko": "e370fa57-4757-3604-3648-499e1f642d3f", "Fade": "dade69b4-4f5a-8528-247b-219e5a1facd6", "Breach": "5f8d3a7f-467b-97f3-062c-13acf203c006", "Deadlock": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235", "Tejo": "b444168c-4e35-8076-db47-ef9bf368f384", "Raze": "f94c3b30-42be-e959-889c-5aa313dba261", "Chamber": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7", "KAY/O": "601dbbe7-43ce-be57-2a40-4abd24953621", "Skye": "6f2a04ca-43e0-be17-7f36-b3908627744d", "Cypher": "117ed9e3-49f3-6512-3ccf-0cada7e3823b", "Sova": "320b2a48-4d9b-a075-30f1-1f93a9b638fa", "Miks": "7c8a4701-4de6-9355-b254-e09bc2a34b72", "Killjoy": "1e58de9c-4950-5125-93e9-a0aee9f98746", "Harbor": "95b78ed7-4637-86d9-7e41-71ba8c293152", "Vyse": "efba5359-4016-a1e5-7626-b1ae76895940", "Viper": "707eab51-4836-f488-046a-cda6bf494859", "Hush": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04", "Phoenix": "eb93336a-449b-9c1b-0a54-a891f7921d69", "Veto": "92eeef5d-43b5-1d4a-8d03-b3927a09034b", "Astra": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf", "Brimstone": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417", "Iso": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c", "Clove": "1dbf2edd-4729-0984-3115-daa5eed44993", "Neon": "bb2a4828-46eb-8cd1-e765-15848195d751", "Yoru": "7f94d92c-4234-0a36-9646-3a87eb8b5c89", "Waylay": "df1cb487-4902-002e-5c17-d28e83e78588", "Sage": "569fdd95-4d10-43ab-ca70-79becc718b46", "Reyna": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc", "Omen": "8e253930-4c05-31dd-1b6c-968525494517", "Jett": "add6443a-41bd-e414-f6ad-e58d267f4e95"}, repo='https://github.com/MijeMije17/twixx-hq/',players=()=>S.players,at=i=>players()[i],idx=p=>players().indexOf(p),by=id=>players().find(p=>p.id===id),alias=p=>rkNames.find(n=>norm(n)===norm(p.name)),key=p=>'twx.riot.'+p.id+'.'+norm(p.name);
-let selected,pick,undo,message='',ids=false;
+let selected,pick,undo,message='',ids=false,shirts=false;
 const draw=id=>{render(1);if(id)requestAnimationFrame(()=>$(id)?.scrollIntoView({block:id==='sqPanel'?'start':'nearest'}))};
 function reset(){trial=[];LAST={};undo=null;pick=null;message=''}
 function change(i,j){
@@ -6139,7 +6227,7 @@ function card(p){
  const hero=art[a],tag=fnOf(p).includes('igl')?' · IGL':'';
  return `<article class="sqCard ${selected===p.id&&!ids?'chosen':''}" style="--hue:${({Duelist:351,Controller:249,Initiator:165,Sentinel:41})[p.main]||205}">
  <button class="sqMain" onclick="Squad.open(${i})" aria-expanded="${selected===p.id&&!ids}">
- <span class="sqArt"><span>${esc((p.name||'?').slice(0,2).toUpperCase())}</span>${hero?`<img alt="" src="https://media.valorant-api.com/agents/${hero}/fullportrait.png" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">`:''}<small>${a?esc(a)+' · '+l+'/5':''}</small></span>
+ ${shirts&&jerseyFor(p.name)?squadShirt(p,i):`<span class="sqArt"><span>${esc((p.name||'?').slice(0,2).toUpperCase())}</span>${hero?`<img alt="" src="https://media.valorant-api.com/agents/${hero}/fullportrait.png" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">`:''}<small>${a?esc(a)+' · '+l+'/5':''}</small>${kitFlag(p.name)}</span>`}
  <span class="sqWho">${av(p,32)}<span><b>${esc(p.name)}</b><small>${role(p)}${tag}</small></span></span>
  <span class="sqScore">${s?`<span><b>${s.kd}</b> K/D</span><span><b>${s.wr}</b> V</span>`:'Aucun match'}</span></button>
  ${canEdit()?`<div class="sqActions"><button onclick="Squad.start(${i})">${p.active?'Remplacer':'Faire entrer'}</button><button onclick="Squad.open(${i},true)" aria-label="Riot ID de ${esc(p.name)}">Riot ID</button></div>`:''}</article>`
@@ -6177,15 +6265,17 @@ async function copy(btn,value){
 }
 function panel(p){
  const i=idx(p);
- return `<section class="sqPane" id="sqPanel"><div class="sqBar"><h3>${esc(p.name)} · ${role(p)}</h3><button onclick="Squad.close()">Fermer</button></div>
- <div class="sqRow"><span class="m">${state(p)}</span>${canEdit()?`<button onclick="Squad.open(${i},${!ids})">${ids?'Fiche joueur':'Riot ID'}</button>${ids?'':`<button onclick="A.editP(S.players[${i}].id)">Modifier</button>`}`:''}${ids&&canEdit()?'':`<button onclick="glassPlayer(${i},'team')">Stats équipe</button>${rkLink(p.name)}`}</div>
+ return `<section class="sqPane" id="sqPanel"><div class="sqBar"><h3>${esc(p.name)}${jerseyFor(p.name)?" · N° "+jerseyFor(p.name).number:""} · ${role(p)}</h3><button onclick="Squad.close()">Fermer</button></div>
+ ${jerseyFor(p.name)&&!ids?`<p class="kitCaption">Sponsor fictif · ${esc(jerseyFor(p.name).sponsor)}</p>`:''}
+ <div class="sqRow"><span class="m">${state(p)}</span>${canEdit()?`<button onclick="Squad.open(${i},${!ids})">${ids?'Fiche joueur':'Riot ID'}</button>${ids?'':`<button onclick="A.editP(S.players[${i}].id)">Modifier</button>${!p.pw&&!p.demo?`<button onclick="A.pwReset(S.players[${i}].id)">Créer le mot de passe</button>`:''}`}`:''}${ids&&canEdit()?'':`<button onclick="glassPlayer(${i},'team')">Stats équipe</button>${rkLink(p.name)}`}</div>
  ${ids&&canEdit()?riot(p):`<div class="sqDetail"><div>${glassRoster(p)}<p>${[p.style,p.fn,p.dispo].filter(Boolean).map(esc).join(' · ')}</p>${[p.str,p.weak,p.notes].filter(Boolean).map(x=>'<p class="m">'+esc(x)+'</p>').join('')}</div><div>${agentRoster(p)}</div></div>${canEdit()?`<button onclick="A.mv(S.players[${i}].id,-1)">Avancer</button> <button onclick="A.mv(S.players[${i}].id,1)">Reculer</button> <button class="x" onclick="A.delP(S.players[${i}].id)">Supprimer</button>`:''}`}</section>`
 }
 function view(){
  agiLoad();const first=players().filter(p=>p.active),bench=players().filter(p=>!p.active),p=by(selected),out=canEdit()&&by(pick);
  const detail=out?chooser(out):p?panel(p):'';
- return `<div class="squad"><div class="sqBar"><h3>Cinq de départ</h3><div class="sqRow"><select aria-label="Maîtrise des agents" onchange="glassManual(this.value==='manual')"><option value="auto">Maîtrise automatique</option><option value="manual" ${lens.manual?'selected':''}>Notes manuelles</option></select>${canEdit()?'<button class="sqAdd" onclick="A.editP()">+ Joueur</button>':''}</div></div>
+ return `<div class="squad"><div class="sqBar"><h3>Cinq de départ</h3><div class="sqRow"><button class="jerseyToggle" type="button" aria-pressed="${shirts}" onclick="Squad.jerseys()">${shirts?"Voir les agents":"Maillots"}</button><select aria-label="Maîtrise des agents" onchange="glassManual(this.value==='manual')"><option value="auto">Maîtrise automatique</option><option value="manual" ${lens.manual?'selected':''}>Notes manuelles</option></select>${canEdit()?'<button class="sqAdd" onclick="A.editP()">+ Joueur</button>':''}</div></div>
  ${message&&canEdit()?`<div id="sqNotice" role="status">${esc(message)} · Enregistré sur cet appareil. ${undo&&signature()===undo.stamp?'<button onclick="Squad.revert()">Annuler</button>':''} <button onclick="A.pub()">Publier pour l’équipe</button></div>`:''}
+ ${shirts?'<p class="kitCaption">Collection Twixx · Sponsors fictifs choisis pour les maillots.</p>':''}
  <div class="sqGrid">${first.map(card).join('')}</div>
  ${first.length<5?`<p>Il reste ${5-first.length} place(s) à pourvoir avant de générer une composition.</p>`:''}
  ${(out||p)?.active?detail:''}
@@ -6194,7 +6284,7 @@ function view(){
  ${!(out||p)?.active?detail:''}
  <div class="sqRow sqFoot"><span class="m">${premier?'Dernier relevé · '+prDate(premier.updated):'Relevé en attente'}</span><button onclick="prSync(true)" ${prBusy?'disabled':''}>Actualiser les stats</button>${prError?'Lecture impossible':esc(prRead||'')}<button onclick="GT='gen';go('gen')">Composer →</button></div></div>`
 }
-return {art,view,change,revert,reset,record,copy,forget(){if(canEdit()&&by(selected)){sessionStorage.removeItem(key(by(selected)));draw()}},open(i,mode=false){selected=at(i).id;ids=mode;pick=null;draw('sqPanel')},start(i){if(!canEdit())return;pick=at(i).id;selected=null;draw('sqPanel')},close(){pick=selected=null;draw()}}
+return {art,view,change,revert,reset,record,copy,jerseys(){shirts=!shirts;render(1);document.querySelector('.jerseyToggle')?.focus({preventScroll:true})},forget(){if(canEdit()&&by(selected)){sessionStorage.removeItem(key(by(selected)));draw()}},open(i,mode=false){selected=at(i).id;ids=mode;pick=null;draw('sqPanel')},start(i){if(!canEdit())return;pick=at(i).id;selected=null;draw('sqPanel')},close(){pick=selected=null;draw()}}
 })();
 
 
