@@ -1,5 +1,5 @@
 // Public projection only. Never log the request URL or spread private API objects.
-const aliases=['MijeMije','Nawak','Ratatar','Lipton','Clem9','Axton','Nwadekajou','Rainout','Xaria'];
+const aliases=['MijeMije','Nawak','Ratatar','Lipton','Clem9','Axton','Nwadekajou','Rainout','Xaria','Z3ph'];
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'});
 const count=x=>Number.isSafeInteger(x)&&x>=0?x:null;
 const label=x=>typeof x==='string'&&/^[\p{L}\d /.'-]{1,28}$/u.test(x)?x:'—';
@@ -21,7 +21,7 @@ export function rows(batch,owner,byId){
  }
  return out.sort((a,b)=>b.time-a.time);
 }
-// Consent confirmed for these nine aliases only. Never enrol new members implicitly.
+// Consent confirmed for these ten aliases only. Never enrol new members implicitly.
 const riotNames={Lipton:'lipton828'};
 export function rosterIds(team,names){
  const ids={};
@@ -41,7 +41,7 @@ export async function ranked(api,members,prior,env=process.env,status={},onMatch
   const old=prior?.ranked?.find(p=>p.alias===alias);
   const fail=reason=>{status[alias]=reason;if(old)profiles.push({...old,stale:true})};
   let route;
-  if(alias==='Xaria'&&!secret){status[alias]='missing';continue}
+  if(['Xaria','Z3ph'].includes(alias)&&!secret){status[alias]='missing';continue}
   if(member&&!secret)route='v1/by-puuid/stored-matches/eu/'+member;
   else if(secret){
    const id=/^(?:PUBLIC:)?([^#\r\n/]{3,30})\s*#\s*([\p{L}\d]{3,5})$/u.exec(secret);
