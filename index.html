@@ -3171,7 +3171,7 @@ const RoadHQ=(()=>{
   d.id='roadWindow';d.setAttribute('aria-label','Road to Pro');f.title='MIJÉ · Road to Pro';
   function exit(dest){d.close();if(dest==='stats'){rk.on=true;rk.name=USER.name;rk.map=rk.agent='';rk.period='recent';go('stats')}else if(dest==='plan')go('plan');else render(1)}
   f.road={page,sky:document.documentElement.dataset.sky,context:()=>USER&&key()===id?context():null,exit,save:v=>{if(USER&&key()===id)localStorage.setItem(id,JSON.stringify(v))}};
-  f.src='road/index.html?v=2';d.append(f);document.body.append(d);
+  f.src='road/index.html?v=3';d.append(f);document.body.append(d);
   d.onclose=()=>{d.remove();document.documentElement.classList.remove('roadOn')};
   d.oncancel=e=>{e.preventDefault();exit()};document.documentElement.classList.add('roadOn');d.showModal()
  }
