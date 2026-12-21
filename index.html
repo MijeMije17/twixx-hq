@@ -2320,6 +2320,8 @@ html body #dlg .pp .skychoice button[aria-pressed=true]{border-color:var(--r)!im
 </style><style>.rkFresh{border-block:1px solid color-mix(in srgb,currentColor 14%,transparent);padding:14px 0}.rkFresh div{display:grid;gap:4px}.rkFresh small,.readGrid small{display:block;color:var(--m);font-size:12px}.rkFresh>small,.rkFresh>.bad{width:100%}.rkFresh strong.bad{color:#e89b56}
 .readGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px;align-items:start}.readGrid article.c{padding:20px;min-width:0}.readGrid header{display:flex;align-items:center;gap:10px}.readGrid article h3{margin:18px 0 2px;font-size:21px;border-left:3px solid var(--ink);padding-left:10px}.readGrid p,.readSolo p{font-size:13px;line-height:1.55}.readRows{font-size:13px;font-variant-numeric:tabular-nums;margin:12px 0}.readRows>div{display:grid;grid-template-columns:1fr repeat(3,18%);text-align:right;padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent)}.readRows>div>:first-child{text-align:left}.readRows span{color:var(--m)}.readSolo .readRows>div{grid-template-columns:2fr 1fr 1fr}.readGrid summary,.readSolo summary{cursor:pointer;font-size:13px;font-weight:650;padding:6px 0}
 .proMatch{display:flex;gap:14px;margin:12px 0 20px;font-size:13px}.proMatch div{flex:1;background:linear-gradient(#ffffff25,#ffffff25) bottom/100% 3px no-repeat}.proMatch b{display:block;margin:4px 0 7px}.proMatch i{display:block;background:var(--accent);height:3px}.yrS11 .yrLeft p{font-size:clamp(15px,1.3vw,19px)}.yrS11 .yrCompare>div{padding-block:8px}
+</style><style>.roadHero{padding:clamp(24px,5vw,72px);border-radius:20px;background:linear-gradient(90deg,#090e1bf5,#0b1021a8 50%,#13204218),var(--scene) center 38%/cover;color:#fff;overflow:hidden}.roadHero span{font-size:13px;letter-spacing:.18em;font-weight:800}.roadHero h1{font-size:clamp(36px,6.6vw,104px);line-height:1;font-weight:1000;font-style:italic;letter-spacing:-.055em;margin:20px 0 14px;color:#fff}.roadHero p{max-width:435px;line-height:1.55;font-size:17px;margin-bottom:26px}.roadHero button.p{padding:15px 25px;font-weight:800}.roadCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:16px;margin:20px 0}.roadCols article.c{padding:24px;overflow-wrap:anywhere}.roadCols small{color:var(--m);font-size:14px}.roadCols h3{margin:12px 0;font-size:20px}.roadCols p{line-height:1.6}.roadLine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:14px 0;padding:16px;border:1px solid var(--bd);border-radius:14px;gap:12px}.roadLine b{display:block;margin-bottom:5px}
+html.roadOn,html.roadOn body{overflow:hidden!important}dialog#roadWindow{width:100%;height:100%;max-width:none;max-height:none;position:fixed;inset:0;border:none;border-radius:0;padding:0;margin:0;background:#0e0f14}#roadWindow iframe{width:100%;height:100%;display:block;border:none}
 </style></head><body>
 <nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
 <script>
@@ -3038,15 +3040,15 @@ function advice(r,all){if(r.n<3)return null;const ok=[],ko=[],tips=[],ent=['Duel
 /* [clé, libellé, icône, description, visible dans la barre mobile, titre de groupe] */
 const svgI=p=>`<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${p}</svg>`;
 const IC_MAP=svgI('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'),IC_OPP=svgI('<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/>'),IC_STA=svgI('<path d="M5 20V11M12 20V4M19 20v-6"/>'),IC_HOUSE=svgI('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>');
-const NAV=[['dash','Accueil','⌂','Vue d’ensemble de l’équipe',1,'Équipe'],['roster','Effectif','♟','Joueurs, remplaçants et staff',1],['plan','Planning','◷','Calendrier des matchs, entraînements et réunions',1],['gen','Compositions','✦','Créer, générer et sauvegarder des compos',0,'Jeu'],['tactic','Tactique',vector('tactic',19),'Tableau tactique et stratégies',0],['maps','Maps',IC_MAP,'Résultats, compositions et plans',0],['matches','Matchs','⚑','Résultats, stats et débriefs',1],['stats','Statistiques',IC_STA,'Classements, meilleurs joueurs et conseils',0,'Analyse'],['recap','Récap',vector('year',19),'Ton année en classé',0],['cards','Cartes','▣','Note sur 99 et cartes joueur',0],['chk','Vérifications','✔','Cohérence de vos données',0,'Outils'],['data','Données','⛁','Sauvegarde, import et réglages',0],['patch','Versions','✎','Nouveautés et versions du site',0]];
+const NAV=[['dash','Accueil','⌂','Vue d’ensemble de l’équipe',1,'Équipe'],['roster','Effectif','♟','Joueurs, remplaçants et staff',1],['plan','Planning','◷','Calendrier des matchs, entraînements et réunions',1],['gen','Compositions','✦','Créer, générer et sauvegarder des compos',0,'Jeu'],['tactic','Tactique',vector('tactic',19),'Tableau tactique et stratégies',0],['maps','Maps',IC_MAP,'Résultats, compositions et plans',0],['matches','Matchs','⚑','Résultats, stats et débriefs',1],['stats','Statistiques',IC_STA,'Classements, meilleurs joueurs et conseils',0,'Analyse'],['road','Road to Pro','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V4l5-1 6 2 5-1v11l-5 1-6-2-5 1"/></svg>','Entraînement personnel',0],['recap','Récap',vector('year',19),'Ton année en classé',0],['cards','Cartes','▣','Note sur 99 et cartes joueur',0],['chk','Vérifications','✔','Cohérence de vos données',0,'Outils'],['data','Données','⛁','Sauvegarde, import et réglages',0],['patch','Versions','✎','Nouveautés et versions du site',0]];
 NAV.forEach(n=>{if(['dash','roster','plan','gen','matches','prep','chk','data','patch','cards'].includes(n[0]))n[2]=vector(n[0],19)});
-const GV=['dash','roster','matches','cards','patch'],navOK=k=>!isGuest()||GV.includes(k),ESSK=['recap','tactic','dash','roster','plan','matches','cards'],NAVV=()=>NAV.filter(n=>n[0]!="patch"&&navOK(n[0])&&(!(USER&&PROF.ess=='1'&&!isGuest())||navExpanded||ESSK.includes(n[0])||n[0]==S.view));
+const GV=['dash','roster','matches','cards','patch'],navOK=k=>!isGuest()||GV.includes(k),ESSK=['road','recap','tactic','dash','roster','plan','matches','cards'],NAVV=()=>NAV.filter(n=>n[0]!="patch"&&navOK(n[0])&&(!(USER&&PROF.ess=='1'&&!isGuest())||navExpanded||ESSK.includes(n[0])||n[0]==S.view));
 const NPD=['dash','roster','plan','matches'],pinSlots=()=>{if(isGuest())return['','','',''];const seen={};let L=String(PROF.pin||'').split(',').slice(0,4).map(k=>{if(k&&NAV.some(n=>n[0]==k)&&navOK(k)&&!seen[k]){seen[k]=1;return k}return''});while(L.length<4)L.push('');return L.some(Boolean)?L:NPD.filter(navOK).concat(['','','','']).slice(0,4)},navPin=()=>isGuest()?NAVV().map(n=>n[0]):pinSlots().filter(Boolean);
 const BD=()=>({plan:plSoon()||'',chk:(issues().length+(isMob()?NQ.length:0))||'',prep:S.preps.length||'',roster:S.players.filter(p=>p.active).length+'/5',gen:S.comps.length||'',matches:S.matches.length||'',opps:S.opps.length||'',patch:hasNew()?'!':''});
 let HG=0;
 let PREV='';
 const SCR={};let BK=0;function goBack(){BK=1;go(PREV)}
-function go(v){SCR[S.view]=scrollY;if(['prep','opps','cmp'].includes(v))v='dash';if(!V[v]||!navOK(v))v='dash';if(v!=S.view)PREV=S.view;S.view=v;save();if(location.hash.slice(1)!=v){HG=1;try{location.hash=v}catch(e){HG=0}}render();scrollTo(0,BK?(SCR[v]||0):0);BK=0}
+function go(v){if($('roadWindow')?.open)$('roadWindow').close();SCR[S.view]=scrollY;if(['prep','opps','cmp'].includes(v))v='dash';if(!V[v]||!navOK(v))v='dash';if(v!=S.view)PREV=S.view;S.view=v;save();if(location.hash.slice(1)!=v){HG=1;try{location.hash=v}catch(e){HG=0}}render();scrollTo(0,BK?(SCR[v]||0):0);BK=0}
 const navTo=k=>{window.RQ='';go(k)};
 addEventListener('hashchange',()=>{if(HG){HG=0;return}const h=location.hash.slice(1);if(V[h]&&navOK(h)&&h!=S.view){PREV=S.view;S.view=h;save();render();scrollTo(0,0)}});
 const MC=()=>{const mps=[...new Set(S.comps.map(c=>c.map))],CF=mps.includes(window.CMF)?window.CMF:'',CL=S.comps.filter(c=>!CF||c.map==CF);return`${mps.length>1?`<div class="gx-pills"><button class="${CF?'':'on'}" onclick="A.chf('CMF','')">Toutes<em>${S.comps.length}</em></button>${mps.map(x=>`<button class="${CF==x?'on':''}" onclick="A.chf('CMF','${esc(x)}')">${esc(x)}<em>${S.comps.filter(c=>c.map==x).length}</em></button>`).join('')}</div>`:''}<div class="g">${CL.map(c=>{const r=c.cb.map(x=>AG[x.a]?AG[x.a][0]:''),ck=c.cb.map(x=>x.a).sort().join(),cms=S.matches.filter(q=>q.map==c.map&&(q.agents||[]).slice().sort().join()==ck);return`<div class="c"><b>${esc(c.name||'Compo')}</b> <span class="tag">${esc(c.map)}</span>${c.tot!=null?`<span class="tag" title="Cohérence interne, pas une probabilité de victoire">${c.tot}/100</span>`:'<span class="tag">manuelle</span>'}<table>${c.cb.map(x=>{const p=S.players.find(q=>q.name==x.p),l=p?levels(p)[x.a]:null;return`<tr><td>${av(x.p,24)}${esc(x.p)}</td><td><b>${esc(x.a)}</b></td><td class="m">${AG[x.a]?RN[AG[x.a][0]]:''} · ${l!=null?'niveau '+l+'/5':'niveau non renseigné'}</td></tr>`}).join('')}</table>${c.subs&&c.subs.length?`<div class="m" style="margin-top:6px"><b>Remplaçants</b><br>${c.subs.map(z=>esc(z.p)+(z.for&&z.for!='—'?' pour '+esc(z.for):'')+' → <b>'+esc(z.a)+'</b>').join('<br>')}</div>`:''}<div class="m">Rôles : ${['D','I','C','S'].map(k=>r.filter(z=>z==k).length+k).join(' / ')}${c.notes?'<br>'+esc(c.notes):''}</div>${typeof cpX=='function'?cpX(c):''}<div class="m" style="margin-top:4px">${cms.length?'En match : '+cms.filter(q=>q.res=='V').length+'V / '+cms.length+' ('+Math.round(100*cms.filter(q=>q.res=='V').length/cms.length)+'%)'+(cms.length<5?' · échantillon faible':''):'Jamais jouée en match'}</div><div class="row"><button onclick="A.editC('${c.id}')">Modifier</button><button onclick="A.copyComp('${c.id}')">Copier</button><button class="x" onclick="A.delComp('${c.id}')">Suppr.</button></div></div>`}).join('')||'<div class="c m">Aucune composition pour ce filtre.</div>'}</div>`};
@@ -3115,7 +3117,63 @@ function dashG(){
 function rosterG(){const act=S.players.filter(p=>p.active);return`<h2>Roster</h2><div class="g">${act.map(p=>`<div class="c" style="border-left-color:${RC[RM[p.main]]||'#8d93a5'}">${av(p,40)}<b class="pn">${esc(p.name)}</b>${roleBadges(p)}</div>`).join('')||'<div class="c m">Aucun joueur.</div>'}</div>`}
 function matchesG(){const picker=playerPick(),L=S.matches.filter(byPlayer).sort((a,b)=>String(b.date).localeCompare(String(a.date))),W=L.filter(m=>m.res=='V').length,D=L.filter(m=>m.res=='D').length;
  return`<h2>Matchs</h2><div class="qbar">${picker}</div>${L.length?`<div class="mx-sum"><b>${L.length} match${L.length>1?'s':''}</b><span class="ok">${W} V</span><span class="bad">${D} D</span><span class="m">${wr(L)}% de victoires</span></div>`:''}${L.slice(0,40).map(m=>{const col=m.res=='V'?'var(--ok)':m.res=='D'?'#ff6672':'#8d93a5';return`<div class="c mx" style="margin-bottom:10px;border-left-color:${col}"><div class="mx-sum" style="margin:0;gap:10px;flex-wrap:wrap"><span class="mx-d">${esc(m.date)}</span><span class="rb ${m.res}">${m.res=='V'?'VICTOIRE':m.res=='D'?'DÉFAITE':'NUL'} ${esc(m.score)}</span><b>${esc(m.map)}</b><span>vs ${esc(m.opp)}</span><span class="tag" style="color:${TC[mty(m)]||'#8d93a5'}">${esc(mty(m))}</span>${performanceRow(m)}</div></div>`}).join('')||'<div class="gx-empty"><b>Aucun match pour cette sélection</b></div>'}`}
-const V={recap(){return Annual.view()},tactic(){return Tac.view()},
+const RoadHQ=(()=>{
+ const key=()=> 'twixx.road.v1.'+norm(USER.name);
+ function state(){
+  if(!USER||isGuest()||(USER.as&&!USER.self))return null;
+  try{return JSON.parse(localStorage.getItem(key())||'null')}catch{return null}
+ }
+ const metrics=g=>g.length?{...rkSummary(g),count:g.length}:null;
+ function context(){
+  const p=rkList().find(x=>norm(x.alias)===norm(USER.name)),g=p?.games||[],recent=g.slice(0,20);
+  const td=ymd(new Date()),end=new Date();end.setDate(end.getDate()+90);
+  const events=plX(td,ymd(end)).filter(e=>e.mc?.st!=='Terminé').map(e=>({day:e.date,time:e.time||'',title:e.title||e.type||'Équipe'}));
+  const picks=new Map();for(const x of recent)if(x.agent)picks.set(x.agent,1+(picks.get(x.agent)||0));
+  const pool=[...picks].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const role=STR[AG[pool[0]]?.[0]]||S.players.find(x=>norm(x.name)==norm(USER.name))?.main||'';
+  const n=Math.min(10,Math.floor(g.length/2)),now=n>=5?metrics(g.slice(0,n)):null,before=n>=5?metrics(g.slice(n,n*2)):null;
+  let focus='',why='Il faut dix classées pour comparer deux périodes de même taille.';
+  if(now&&before){
+   const diff=parseInt(before.hs)-parseInt(now.hs);
+   if(diff>=4){focus='Placement du viseur';why=`Tirs à la tête en baisse de ${diff} points. Vérifie la hauteur de ton viseur avant chaque angle.`}
+   else if(+before.kd- +now.kd>=.15){focus='Peeking';why=`Ton K/D passe de ${before.kd} à ${now.kd}. Revois trois duels pour vérifier si tu t’exposes à plusieurs angles.`}
+   else if(+before.adr- +now.adr>=10){focus='Positionnement';why=`Tes dégâts par round passent de ${before.adr} à ${now.adr}. Compare tes positions de premier contact.`}
+   else{why='Pas de baisse marquée sur les chiffres disponibles. Ta priorité personnelle guide la séance.'}
+  }
+  return {id:key(),alias:USER.name,events,pool,role,focus,why,now,before,recent:metrics(recent),updated:p?prDate(p.updated):'',stale:!!p?.stale,history:recent.map(x=>({date:x.date,agent:x.agent,map:x.map,w:x.w,l:x.l,k:x.k,a:x.a,d:x.d}))}
+ }
+ function summary(){
+  const s=state();if(!s)return '';
+  const same=s.week===plMon(ymd(new Date()));
+  return `<div class="roadLine"><div><b>Road to Pro</b><div class="m">${same?Number(s.done)||0:0} min cette semaine · ${same?Number(s.count)||0:0} séance(s) terminée(s)${s.day===ymd(new Date())?' · '+esc(s.focus)+' · '+Number(s.minutes)+' min':''}</div></div><button onclick="RoadHQ.open(1)">Planning personnel</button></div>`
+ }
+ function view(){
+  if(USER.as&&!USER.self)return '<p>Reviens sur ton compte pour accéder à ton entraînement personnel.</p>';
+  const c=context(),s=state(),r=c.recent,next=c.events.find(e=>e.day>ymd(new Date())||!e.time||e.time>=new Date().toTimeString().slice(0,5));
+  return `<section class="roadHero"><span>MIJÉ　 /　 TWIXX HQ</span><h1>ROAD TO PRO</h1>
+  <p>${esc(c.alias)}, prépare ta prochaine séance à partir de tes classées et du calendrier de l’équipe.</p>
+  <button class="p" onclick="RoadHQ.open(0)">${s?'Continuer Road to pro':'Je rejoins Road to pro'}</button>
+  </section>${summary()}<div class="roadCols">
+  <article class="c"><small>${r?r.count+' dernières classées':'Classé individuel'}</small><h3>${r?esc(r.kd)+' K/D　'+esc(r.wr)+' de victoires':'En attente de matchs'}</h3>
+  <p>${esc(c.pool.join(' · '))}</p><p class="m">${c.updated?'Relevé du '+esc(c.updated)+(c.stale?' · partiel':''):'Tu peux déjà planifier tes séances.'}</p></article>
+  <article class="c"><small>Axe de travail</small><h3>${esc(c.focus||'Priorité personnelle')}</h3><p class="m">${esc(c.why)}</p></article>
+  <article class="c"><small>Prochain rendez-vous Twixx</small><h3>${next?esc(next.title):'Créneau libre'}</h3><p class="m">${next?esc(plLong(next.day))+' · '+esc(next.time||'Horaire à définir'):'Aucun événement prévu dans les 90 jours.'}</p><button onclick="go('plan')">Planning équipe</button></article></div>
+  <p class="m">Suivi enregistré pour ton pseudo sur ce navigateur. Sur un appareil partagé, utilise ton propre profil de navigateur. Pour transférer ton parcours MIJÉ, utilise les paramètres de Road to Pro.</p>`
+ }
+ function open(page){
+  if(!USER||isGuest()||USER.as&&!USER.self||$('roadWindow'))return;
+  const id=key(),d=document.createElement('dialog'),f=document.createElement('iframe');
+  d.id='roadWindow';d.setAttribute('aria-label','Road to Pro');f.title='MIJÉ · Road to Pro';
+  function exit(dest){d.close();if(dest==='stats'){rk.on=true;rk.name=USER.name;rk.map=rk.agent='';rk.period='recent';go('stats')}else if(dest==='plan')go('plan');else render(1)}
+  f.road={page,context:()=>USER&&key()===id?context():null,exit,save:v=>{if(USER&&key()===id)localStorage.setItem(id,JSON.stringify(v))}};
+  f.src='road/index.html';d.append(f);document.body.append(d);
+  d.onclose=()=>{d.remove();document.documentElement.classList.remove('roadOn')};
+  d.oncancel=e=>{e.preventDefault();exit()};document.documentElement.classList.add('roadOn');d.showModal()
+ }
+ return {open,view,summary}
+})();
+
+const V={road(){return RoadHQ.view()},recap(){return Annual.view()},tactic(){return Tac.view()},
 dash(){if(isGuest()||(!canEdit()&&!S.matches.length&&!S.rank.length&&!pts().t))return dashG();const A=S.players.filter(p=>p.active),n=S.matches.length,g=wr(S.matches),ms=mapStats(),rec=[];
  if(n<5)rec.push(`Statistiques insuffisantes : ${n}/5 matchs enregistrés pour des recommandations fiables.`);
  else{const w=ms.filter(x=>x.n>=2).sort((a,b)=>a.w-b.w)[0];if(w)rec.push(`Map la plus faible (≥2 matchs) : ${w.m}, ${w.w}% de victoires. À travailler en priorité.`)}
@@ -3501,6 +3559,7 @@ const dockIcon=(key)=>'<svg width="20" height="20" aria-hidden="true" viewBox="0
  maps:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15',
  matches:'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3v2q0 5 4 5m10-7h4v2q0 5-4 5m-5 3v5m-4 1h8',
  stats:'M4 20v-7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7m2 0V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v15m2 0V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v11M3 20h18',
+ road:'M4 21V4l5-1 6 2 5-1v11l-5 1-6-2-5 1',
  recap:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM10 9l5 3-5 3Z',
  cards:'M8 4h11q1 0 1 1v13q0 1-1 1H8q-1 0-1-1V5q0-1 1-1ZM3 8v12q0 2 2 2h10M13.5 8l3 3.5-3 3.5-3-3.5Z',
  chk:'M20 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l4 4 9-11',
@@ -6310,6 +6369,7 @@ async function prSync(force=false){
  }
 }
 function prRepaint(){
+ if(prPendingRender&&$('roadWindow')?.open){const frame=$('roadWindow').querySelector('iframe');try{frame.contentWindow.dispatchEvent(new frame.contentWindow.Event('twixx-sync'))}catch{}return false}
  if(!prPendingRender||!USER||$('sqId')?.value||document.querySelector('dialog[open]'))return false;
  const open=$('rkSetup')?.open,detail=$('prMore')?.open,show=$('hqHistory')&&!$('hqHistory').hidden;
  prPendingRender=false;render(1);
@@ -6450,7 +6510,7 @@ window.mcBilS=id=>{const e=S.planning.find(x=>x.id==id),m=e.mc=e.mc||{},v=i=>$('
 function mcMap(){const m=S.sel,l=S.matches.filter(x=>x.map==m),w=l.filter(x=>x.res=='V').length,rd=l.reduce((a,x)=>{const c=String(x.score||'').match(/(\d+)\s*[-–:]\s*(\d+)/);return c?[a[0]+ +c[1],a[1]+ +c[2]]:a},[0,0]),cs=S.comps.filter(c=>c.map==m),ss=S.strats.filter(s=>s.map==m),nt=(S.mnotes||{})[m]||{},ro=!canEdit();
  return`<details class="c mcc" open><summary><h3 style="display:inline">Base tactique · ${esc(m)}</h3></summary><div class="m">${l.length} match(s) · ${w}V ${l.filter(x=>x.res=='D').length}D${l.length?' · '+Math.round(100*w/l.length)+'%':''}${rd[0]+rd[1]?' · rounds '+rd[0]+'–'+rd[1]:' · rounds : N/D'} · ${cs.length} compo(s)${cs.length?' : '+cs.map(c=>esc(c.name||c.map)+(c.main?' ★':'')).join(', '):''} · ${ss.length} stratégie(s)${ss.length?' ('+STC.map(k=>[k,ss.filter(s=>s.cat==k).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ')+')':''}</div><div class="g" style="margin-top:8px">${MNF.map(([k,lb])=>`<label class="m">${lb}<textarea rows="2" style="width:100%" ${ro?'disabled':''} onchange="mcMn('${k}',this.value)">${esc(nt[k]||'')}</textarea></label>`).join('')}</div></details>`}
 function mcPrep(){const up=mcUp();return`<div class="c mcc"><h3>Briefing de match</h3>${up.map(e=>`<div class="dr"><span>${esc(e.date)} · ${esc(e.title)} · ${esc((e.mc||{}).opp||'adversaire ?')} · ${esc((e.mc||{}).map||'map ?')} ${mcTag((e.mc||{}).st||'À organiser')}</span><button class="p" onclick="mcOpen('${e.id}')">Briefing</button></div>`).join('')||'<span class="m">Aucun match à préparer : crée un événement Match, Tournoi ou Playoff dans le Planning.</span>'}</div>`}
-{const wr=(k,f)=>{const o=V[k];V[k]=function(){return f(o.call(V))}};wr('plan',h=>Review.plan(h));}
+{const wr=(k,f)=>{const o=V[k];V[k]=function(){return f(o.call(V))}};wr('plan',h=>RoadHQ.summary()+Review.plan(h));}
 
 </script><script>
 /* ===== 2.0.6 : fiches liées, favoris, carte thermique, courbes, accents ===== */
