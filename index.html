@@ -3172,7 +3172,7 @@ function printKitNumber(value){
 // Numéros de l'équipe et clins d'œil choisis pour les maillots.
 const teamKits=Object.freeze({
  ratatar:['76','Logitech'],clem9:['06','McCain'],lipton:['69','Spotify · Durex'],
- mijemije:['17','Ciao'],z3ph:['7','Capcom'],axton:['12','McDo'],
+ mijemije:['17','Ciao'],z3ph:['07','Capcom'],axton:['12','McDo'],
  xaria:['09','Huda Beauty'],rainout:['77','BY FAR'],nwadekajou:['16','Tokapi'],nawak:['15','SodaStream']
 });
 function jerseyFor(name){
@@ -3183,6 +3183,26 @@ function kitFlag(name){
  const k=jerseyFor(name);
  return k?`<b class="kitFlag" aria-label="Maillot numéro ${k.number}">${k.number}</b>`:''
 }
+// Écussons vectoriels pour la collection fictive. Aucune police ni image distante.
+function shirtPrint(number) {
+ const label=(title,x,y,w,font,fill='#fff',extras='')=>`<text x="${x}" y="${y}" fill="${fill}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-size="${font}" font-weight="800" ${extras}>${title}</text>`;
+ const outline='paint-order="stroke" stroke-linejoin="round"';
+ switch(number){
+ case '07':return label("CAPCOM",80,29,129,30,"#ffdd21",outline+' stroke="#edf9ff" stroke-width="8"')+label("CAPCOM",80,29,129,30,"#ffdd21",outline+' stroke="#1650b6" stroke-width="5"');
+ case '76':return `<path fill="#f3faff" d="M37 1a17 17 0 1 0 4 25V14H25V21H34V24A10 10 0 1 1 33 8Z"/>`+label('logitech',96,25,101,28,'#fff','letter-spacing="-1.4"');
+ case '06':return `<path fill="#ffce34" d="M33 8Q79 -4 127 8L120 31Q80 39 40 31Z"/><path fill="#19161c" d="M34 12Q79 -1 126 12L119 31Q80 24 41 31Z"/>`+label('McCain',84,25,71,21,'#fff','transform="skewX(-10)" font-style="italic"');
+ case '69':return `<circle cx="13" cy="18" r="13" fill="#33e674"/><path d="M4 13Q13 10 22 15M5 18Q13 15 20 19M6 22Q12 20 19 23" stroke="#031828" stroke-width="2.5" stroke-linecap="round" fill="none"/>`+label('Spotify',56,24,55,18,'#fff','letter-spacing="-.8"')+`<rect x="91" y="5" width="68" height="26" rx="13" fill="#196dd3" stroke="#f4fbff" stroke-width="2"/>`+label('durex',125,24,52,19);
+ case '17':return `<path d="M39 10Q79 -2 125 6L115 28Q73 37 31 30Z" fill="#f53b4f" stroke="#fff" stroke-width="2"/><path d="M46 28Q73 23 105 27" stroke="#ffdb7c" fill="none" stroke-width="2"/>`+label('Ciao',82,24,60,25,'#fff','font-style="italic" transform="skewX(-10)"');
+ case '12':return `<path fill="#ffcc0e" d="M59 34C59 -1 73 -10 80 15C87 -10 101 -1 101 34H94C94 0 85 -1 84 32H76C75 -1 66 0 66 34Z"/>`;
+ case '09':return label("HUDA",46,27,73,25,"#fff",'letter-spacing="1.5"')+label("BEAUTY",119,27,70,25,"#ff82b4",'style="font-weight:400"');
+ case '77':return label("BY FAR",80,29,127,30,"#fff",'letter-spacing="3.5"');
+ case '16':return `<g fill="none" stroke="#ae96ff" stroke-width="5" stroke-linejoin="round"><path d="M29 4L43 11V25L29 32 15 25V11Z"/><path d="M16 11L29 18 42 11M29 18V32"/></g>`+label('tokapi',97,26,92,29,'#fff','letter-spacing="-.8"');
+ case '15':return `<g fill="#63daff"><circle cx="15" cy="23" r="9"/><circle cx="26" cy="10" r="6"/><circle cx="11" cy="5" r="3"/></g>`+label("sodastream",95,26,117,23,'#fff','letter-spacing="-.7"');
+ default:return '';
+ }
+}
+
+
 function squadShirt(p,i){
  const k=jerseyFor(p.name);
  if(!k)return '';
@@ -3204,7 +3224,7 @@ function squadShirt(p,i){
  <text x="110" y="66" text-anchor="middle" fill="#fff" font-size="${Math.min(15,130/nick.length)}" font-weight="800" letter-spacing=".45">${esc(nick)}</text>
  <g transform="translate(110 76) scale(.83)" fill="url(#${id}N)">${printKitNumber(k.number)}</g>
  <path d="M83 153H137" stroke="var(--kit)" opacity=".55"/>
- <text x="110" y="174" text-anchor="middle" fill="#fff" font-weight="800" font-size="${k.sponsor.length>11?11:14}" letter-spacing=".15">${esc(k.sponsor)}</text>
+ <g class="shirtPrint" transform="translate(58 156) scale(.65 .73)">${shirtPrint(k.number)}</g>
  </svg></span>`
 }
 
@@ -3223,17 +3243,25 @@ const RoadHQ=(()=>{
   const events=plX(td,ymd(end)).filter(e=>e.mc?.st!=='Terminé').map(e=>({day:e.date,time:e.time||'',title:e.title||e.type||'Équipe'}));
   const picks=new Map();for(const x of recent)if(x.agent)picks.set(x.agent,1+(picks.get(x.agent)||0));
   const pool=[...picks].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
-  const role=STR[AG[pool[0]]?.[0]]||S.players.find(x=>norm(x.name)==norm(USER.name))?.main||'';
+  const roleOf=x=>STR[AG[x.agent]?.[0]]||'';
+  const frequency=new Map();
+  for(const x of recent){const r=roleOf(x);if(r)frequency.set(r,(frequency.get(r)||0)+1)}
+  const role=[...frequency].sort((a,b)=>b[1]-a[1])[0]?.[0]||S.players.find(x=>norm(x.name)==norm(USER.name))?.main||'';
+  const game=x=>({date:x.date,agent:x.agent,map:x.map,role:roleOf(x),w:x.w,l:x.l,k:x.k,a:x.a,d:x.d,damage:x.damage,score:x.score,head:x.head,shots:x.shots,seconds:x.seconds});
   const n=Math.min(10,Math.floor(g.length/2)),now=n>=5?metrics(g.slice(0,n)):null,before=n>=5?metrics(g.slice(n,n*2)):null;
   let focus='',why='Il faut dix classées pour comparer deux périodes de même taille.';
   if(now&&before){
    const diff=parseInt(before.hs)-parseInt(now.hs);
+   const ap10=part=>{const rounds=part.reduce((t,m)=>t+m.w+m.l,0);return rounds&&part.every(m=>Number.isFinite(m.a))?10*part.reduce((t,m)=>t+m.a,0)/rounds:NaN};
+   const assists=ap10(g.slice(0,n)),prior=ap10(g.slice(n,2*n));
    if(diff>=4){focus='Placement du viseur';why=`Tirs à la tête en baisse de ${diff} points. Vérifie la hauteur de ton viseur avant chaque angle.`}
-   else if(+before.kd- +now.kd>=.15){focus='Peeking';why=`Ton K/D passe de ${before.kd} à ${now.kd}. Revois trois duels pour vérifier si tu t’exposes à plusieurs angles.`}
+   else if(+before.kd- +now.kd>=.15){focus='Peeking';why=`Ton K/D passe de ${before.kd.replace('.',',')} à ${now.kd.replace('.',',')}. Revois trois duels pour vérifier si tu t’exposes à plusieurs angles.`}
    else if(+before.adr- +now.adr>=10){focus='Positionnement';why=`Tes dégâts par round passent de ${before.adr} à ${now.adr}. Compare tes positions de premier contact.`}
-   else{why='Pas de baisse marquée sur les chiffres disponibles. Ta priorité personnelle guide la séance.'}
+   else if(prior-assists>=1){focus='Coordination';why=`Tu passes de ${prior.toFixed(1).replace('.',',')} à ${assists.toFixed(1).replace('.',',')} aides pour 10 rounds. Essaie de synchroniser un utilitaire avec l’entrée d’un allié.`}
+   else if(+before.acs- +now.acs>=25){focus='Timing';why=`Ton score de combat par round passe de ${before.acs} à ${now.acs}. Revois le moment de tes premières prises de contact.`}
+   else{why='Tes deux séries sont proches ou en hausse. Ta priorité et tes exercices récents guident la séance.'}
   }
-  return {id:key(),alias:USER.name,kit:jerseyFor(USER.name),events,pool,role,focus,why,now,before,recent:metrics(recent),split:[5,10,20].map(n=>metrics(recent.slice(0,n))),updated:p?prDate(p.updated):'',stale:!!p?.stale,history:recent.map(x=>({date:x.date,agent:x.agent,map:x.map,w:x.w,l:x.l,k:x.k,a:x.a,d:x.d}))}
+  return {id:key(),alias:USER.name,kit:jerseyFor(USER.name),events,pool,role,focus,why,now,before,recent:metrics(recent),split:[5,10,20].map(n=>metrics(recent.slice(0,n))),updated:p?prDate(p.updated):'',stale:!!p?.stale,history:recent.map(game),sample:g.map(game)}
  }
  function summary(){
   const s=state();if(!s)return '';
@@ -3258,8 +3286,10 @@ const RoadHQ=(()=>{
   const id=key(),d=document.createElement('dialog'),f=document.createElement('iframe');
   d.id='roadWindow';d.setAttribute('aria-label','Road to Pro');f.title='MIJÉ · Road to Pro';
   function exit(dest){d.close();if(dest==='stats'){rk.on=true;rk.name=USER.name;rk.map=rk.agent='';rk.period='recent';go('stats')}else if(dest==='plan')go('plan');else render(1)}
-  f.road={page,sky:document.documentElement.dataset.sky,context:()=>USER&&key()===id?context():null,exit,save:v=>{if(USER&&key()===id)localStorage.setItem(id,JSON.stringify(v))}};
-  f.src='road/index.html?v=4';d.append(f);document.body.append(d);
+  f.road={page,print:shirtPrint,get sky(){return document.documentElement.dataset.sky},
+    setSky:mode=>{if(USER&&key()===id&&['sun','night','jade'].includes(mode))skyMode(mode)},
+    context:()=>USER&&key()===id?context():null,exit,save:v=>{if(USER&&key()===id)localStorage.setItem(id,JSON.stringify(v))}};
+  f.src='road/index.html?v=5';d.append(f);document.body.append(d);
   d.onclose=()=>{d.remove();document.documentElement.classList.remove('roadOn')};
   d.oncancel=e=>{e.preventDefault();exit()};document.documentElement.classList.add('roadOn');d.showModal()
  }
