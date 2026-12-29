@@ -2365,8 +2365,433 @@ html[data-theme=light] .squad .jerseyCover{--kit:#97d6ff}
 @container(min-width:931px){.squad .sqGrid.bench:has(.sqCard:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}}
 .squad .jerseyCover svg{min-height:0;min-width:0}
 
+</style><style id="phone-layout">/* Navigation mobile Twixx */
+html body.mob{
+ --safeBottom:env(safe-area-inset-bottom,0px);
+ --palDeck:color-mix(in srgb,var(--bg) 76%,var(--p));
+ --palBorder:color-mix(in srgb,var(--m) 21%,transparent);
+ --palText:var(--t,#f6f7ff);
+ --palDim:color-mix(in srgb,var(--m) 78%,var(--palText));
+ --palInk:var(--r);
+ --palTop:calc(60px + env(safe-area-inset-top,0px));
+ --palEase:cubic-bezier(.2,.82,.22,1);
+}
+html[data-sky="jade"]:not([data-theme=light]) body.mob{--palInk:#66f3bc;--palDeck:#0a1a24}
+html[data-sky="sun"]:not([data-theme=light]) body.mob{--palInk:#ff8974;--palDeck:#18151e}
+html[data-sky="night"]:not([data-theme=light]) body.mob{--palInk:#bbafff;--palDeck:#111329}
+html[data-theme=light] body.mob{--palInk:var(--r2);--palDeck:#f4f7fc;--palText:#10172b;--palDim:#445366}
+html[data-sky] body.mob #app .gx-tabs{top:var(--palTop)}
+html[data-sky] body.mob #app{padding-bottom:calc(122px + var(--safeBottom));min-width:0}
+html body.mob:has(#asb:not(:empty)) #app{padding-bottom:calc(190px + var(--safeBottom))}
+html body.mob #asb{bottom:calc(108px + var(--safeBottom));white-space:normal;line-height:1.3}
+html body.mob #asb button{flex-shrink:0;max-width:51%}
+html body.mob #toast{bottom:calc(110px + var(--safeBottom))}
+html body.mob #app :is(input,textarea,[id]){scroll-margin-block:calc(var(--palTop) + 10px) calc(108px + var(--safeBottom))}
+html[data-sky] body.mob #mtop{
+ position:sticky;top:0;z-index:65;box-sizing:border-box;isolation:isolate;
+ display:flex;align-items:center;gap:10px;border:0!important;
+ padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));
+ background:linear-gradient(115deg,color-mix(in srgb,var(--palInk) 5%,transparent),transparent 68%),color-mix(in srgb,var(--palDeck) 90%,transparent)!important;
+ border-radius:0;box-shadow:0 1px var(--palBorder),0 6px 20px #0001;
+ -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)
+}
+html body.mob #mtop button,html body.mob #nav .railTab,html body.mob #mdr .sheetFace :where(button:not([data-sky])){
+ font-family:inherit;text-transform:none;letter-spacing:normal;line-height:1.2;box-sizing:border-box;
+ border:0;background:transparent;clip-path:none;box-shadow:none;
+ padding:0;margin:0;color:inherit;max-width:none;min-width:0;text-shadow:none;
+ -webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation
+}
+html body.mob #mtop button,html body.mob #mdr .sheetFace .drawerDismiss{
+ position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;
+ border:1px solid var(--palBorder);border-radius:15px;
+ background:linear-gradient(150deg,#ffffff10,transparent);color:var(--palText)
+}
+html body.mob #mtop #phoneMenu{background:color-mix(in srgb,var(--palInk) 9%,transparent);color:var(--palInk);border-color:color-mix(in srgb,var(--palInk) 25%,transparent)}
+#phoneMenu .phoneNotice{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--palInk);box-shadow:0 0 0 2px var(--palDeck)}
+html body.mob #mtop .mpf{border-radius:50%;background:transparent}
+html body.mob #mtop #phoneMenu.fromDrawer{border-color:var(--palInk)}
+html body.mob #mtop .newQuick{border-color:transparent;background:transparent;color:var(--palInk);margin-right:-4px}
+#mtop .mobileTitle{display:flex;flex:1;align-items:center;min-width:0;gap:9px;color:var(--palText);font-size:clamp(16px,4.6vw,19px);font-weight:800;letter-spacing:-.045em}
+#mtop .mobileTitle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mtop .mobileTitle .mark,#mdr .drawerBar .mark{display:block;width:29px;height:24px;color:var(--palInk);margin:0;flex:none}
+html body.mob #mtop button:active,html body.mob #mdr .sheetFace button:active{transform:scale(.955)}
+/* Le fond, la découpe et l’icône se déplacent ensemble. */
+html[data-sky] body.mob #nav{
+ position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:auto;
+ bottom:calc(10px + var(--safeBottom));height:64px;width:auto;max-width:560px;margin:0 auto;
+ padding:0;overflow:visible;background:none!important;
+ border:none!important;border-radius:26px;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ z-index:62;isolation:isolate;display:block;flex:none;
+}
+html[data-sky] body.mob.kb #nav,html[data-sky] body.mob.pres #nav{display:none!important}
+.phoneRow{--pos:.5;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));height:100%;margin:0;
+ border-radius:26px;container-type:inline-size}
+html body.mob #nav:before{
+ content:"";pointer-events:none;position:absolute;inset:-43px -10px calc(-12px - var(--safeBottom));z-index:-3;
+ background:linear-gradient(transparent,color-mix(in srgb,var(--palDeck) 38%,transparent) 40%,color-mix(in srgb,var(--palDeck) 82%,transparent))
+}
+.phoneRow:before{content:"";position:absolute;inset:20px 4px 0;box-shadow:0 7px 21px #01061557;border-radius:32px;pointer-events:none;z-index:-2}
+.railWindow{position:absolute;inset:0;overflow:hidden;border-radius:25px;z-index:-1;pointer-events:none}
+.railWindow:after{content:"";inset:0;position:absolute;border:1px solid color-mix(in srgb,var(--palDim) 29%,transparent);border-top-color:transparent;box-shadow:inset 0 -4px 8px #ffffff05;border-radius:inherit}
+.railMoving,.railOrb{
+ position:absolute;left:calc(var(--pos) * 100%);top:0;
+ transform:translateX(-50%);pointer-events:none;transition:left .405s var(--palEase),opacity .18s
+}
+.railMoving{height:64px;width:1200px;color:color-mix(in srgb,var(--palInk) 52%,transparent)}
+.railMoving>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.railGlass,.railUnder{position:absolute;inset:0;
+ background:linear-gradient(178deg,#ffffff0b,transparent 55%),radial-gradient(ellipse 96px 70px at 50% 12px,color-mix(in srgb,var(--palInk) 16%,transparent),transparent),color-mix(in srgb,var(--palDeck) 92%,transparent);
+ -webkit-backdrop-filter:blur(14px) saturate(1.45);backdrop-filter:blur(14px) saturate(1.45)
+}
+.railGlass{clip-path:path("M0 0H563C582 0 577 26 600 26S618 0 637 0H1200V64H0Z")}
+.railUnder{display:none}
+.noSelection .railUnder{display:block;border-top:1px solid var(--palBorder);border-radius:inherit}
+.noSelection .railMoving,.noSelection .railOrb{opacity:0}
+.phoneRow .railOrb{
+ top:-19px;width:40px;height:40px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;
+ color:var(--palInk);border:1px solid color-mix(in srgb,var(--palInk) 70%,white 8%);
+ background:linear-gradient(150deg,color-mix(in srgb,var(--palInk) 32%,transparent),transparent 80%),var(--palDeck);
+ box-shadow:inset 0 1px 5px #ffffff36,inset 0 -5px 14px #0001,0 3px 13px #0003,0 0 14px color-mix(in srgb,var(--palInk) 20%,transparent);
+}
+.phoneRow .railOrb svg{width:21px;height:21px;stroke-width:2}
+html body.mob #nav .phoneRow button.railTab{
+ width:100%;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;
+ position:relative;font-size:clamp(10px,2.77vw,12px);font-weight:600;letter-spacing:-.025em;
+ height:64px;min-height:44px;min-width:0;border-radius:18px;color:var(--palDim);
+ transition:color .21s,transform .15s
+}
+.railTab i{display:grid;place-items:center;width:22px;height:22px;transition:opacity .15s,transform .32s var(--palEase)}
+.railTab span{white-space:nowrap;display:block;line-height:1.28;max-width:100%}
+.railTab[aria-current]:before{content:"";position:absolute;inset:-20px 0 0}
+.railTab[aria-current] i{opacity:0;transform:translateY(-13px) scale(.5)}
+html body.mob #nav .railTab[aria-current] span{font-weight:750;color:var(--palInk)}
+html body.mob #nav .railTab:active i{transform:translateY(-3px) scale(.85)}
+html body.mob :is(#mtop,#mdr,#nav) button:focus-visible{outline:2px solid var(--palInk);outline-offset:-3px}
+@supports (width:1cqw){
+ .railMoving,.phoneRow .railOrb{left:0;transform:translateX(calc(var(--pos) * 100cqw - 50%));transition:transform .395s var(--palEase),opacity .16s}
+}
+/* Tiroir latéral accessible au clavier et au toucher. */
+html:has(body.sheetOpen),body.mob.sheetOpen{overflow:hidden!important;overscroll-behavior:none}
+html body.mob #mdr:not([open]){display:none!important}
+html[data-sky] body.mob #mdr[open]{
+ --pull:0px;display:block!important;position:fixed;inset:0 auto 0 0;box-sizing:border-box;
+ width:92%!important;max-width:calc(100% - 25px);min-width:0;height:100vh;height:calc(100dvh / var(--palZoom,1));
+ max-height:calc(100dvh / var(--palZoom,1));margin:0;padding:0;border:0;border-right:1px solid var(--palBorder);
+ border-radius:0 30px 30px 0;clip-path:none;overflow:hidden;
+ color:var(--palText);background:var(--palDeck)!important;
+ box-shadow:12px 0 44px #01061455;backdrop-filter:none;isolation:isolate;
+ transform:translate3d(-102%,0,0);transition:transform .23s cubic-bezier(.45,.02,.67,.34);animation:none!important;
+}
+html[data-sky] body.mob #mdr[open].on{transform:translate3d(var(--pull),0,0);transition:transform .365s var(--palEase)}
+html[data-sky] body.mob #mdr[open].dragging{transition:none}
+html[data-sky] body.mob #mdr[open]::backdrop{background:#01071991;backdrop-filter:blur(4px);transition:opacity .23s}
+#mdr.leaving::backdrop{opacity:0}
+#mdr .sheetFace{height:100%;min-height:0;display:flex;flex-direction:column;
+ padding-left:env(safe-area-inset-left,0px);background:radial-gradient(ellipse 100% 32% at 20% 5%,color-mix(in srgb,var(--palInk) 9%,transparent),transparent);touch-action:pan-y}
+#mdr .drawerCover{position:relative;isolation:isolate;flex-shrink:0;overflow:hidden;
+ color:white;padding:calc(12px + env(safe-area-inset-top,0px)) 17px 17px;
+ background:linear-gradient(170deg,#05091c88,#07082412 44%,#05091ee6),var(--scene) center 45%/cover}
+html[data-sky=jade] #mdr .drawerCover{
+ background-image:linear-gradient(125deg,#061522af,#0a172222 52%,#0d112911),linear-gradient(transparent 28%,#071228cf),var(--jade-detail),var(--jade-light),var(--scene);
+ background-blend-mode:normal,normal,normal,color,normal;background-size:cover;background-position:center 37%
+}
+html[data-theme=light] #mdr .drawerCover .mark{color:#fff}
+#mdr .drawerCover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#0709195c,transparent 75%)}
+#mdr .drawerBar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#mdr .drawerBar h2{display:flex;align-items:center;gap:9px;min-width:0;margin:0;padding:0;background:none;color:white;letter-spacing:-.045em;font:800 18px/1.3 var(--f);text-transform:none;border:none}
+#mdr .drawerBar h2:before,#mdr .drawerBar h2:after,#mdr .drawerGroup h3:before{display:none}
+#mdr .drawerBar h2 span,#mdr .drawerSelf b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html body.mob #mdr .sheetFace .drawerDismiss{color:white;background:#060b2080;border:1px solid #ffffff44;border-radius:50%}
+html body.mob #mdr .sheetFace .drawerSelf{display:flex;align-items:center;width:100%;gap:12px;text-align:left;margin-top:27px;border-radius:14px}
+#mdr .drawerSelf .av{margin:0;flex:none;width:42px!important;height:42px!important;font-size:14px!important}
+#mdr .drawerSelf span:not(.av){min-width:0;flex:1}
+#mdr .drawerSelf b{display:block;font-size:18px;letter-spacing:-.035em;font-weight:800}
+#mdr .drawerSelf small{display:block;margin-top:3px;font-size:12px;color:#e0e7f6;font-weight:500}
+#mdr .drawerSelf>svg{margin-right:9px}
+#mdr .drawerBody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:12px 14px calc(24px + var(--safeBottom));-webkit-overflow-scrolling:touch}
+#mdr .drawerBody::-webkit-scrollbar{display:none}
+#mdr .drawerStart{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#mdr .drawerGroup{background:none;border:0;box-shadow:none;border-radius:0;margin:16px 0 0;padding:0;overflow:visible}
+#mdr .drawerGroup h3{display:flex;align-items:center;gap:11px;color:var(--palDim);margin:0 6px 7px;font:700 10.5px/1.4 var(--f);letter-spacing:.13em;text-transform:uppercase}
+#mdr .drawerGroup h3:after{content:"";height:1px;background:var(--palBorder);flex:1}
+#mdr .drawerGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
+html body.mob #mdr .sheetFace button[data-route],html body.mob #mdr .sheetFace .drawerAdjust,html body.mob #mdr .sheetFace .drawerActions button{
+ display:flex;align-items:center;justify-content:flex-start;gap:9px;
+ text-align:left;font-size:clamp(12.5px,3.55vw,15px);font-weight:630;letter-spacing:-.03em;
+ border-radius:13px;border:1px solid transparent;min-height:46px;padding:8px;
+ line-height:1.35;white-space:normal;position:relative;
+ transition:transform .18s,background .18s,color .18s
+}
+#mdr button[data-route] svg{width:19px;height:19px;flex-shrink:0;color:var(--palDim)}
+html body.mob #mdr .sheetFace button[data-route][aria-current]{
+ color:var(--palInk);border-color:color-mix(in srgb,var(--palInk) 25%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--palInk) 15%,transparent),color-mix(in srgb,var(--palInk) 6%,transparent))
+}
+#mdr button[data-route][aria-current] svg{color:inherit}
+#mdr .drawerNumber{flex:none;color:var(--palDim);font-size:10px;font-weight:700;line-height:18px;margin-left:auto;border-radius:6px;padding:0 5px;background:color-mix(in srgb,var(--palDim) 10%,transparent)}
+#mdr .drawerStart button[data-route]{flex:1}
+html body.mob #mdr .sheetFace .drawerAdjust{padding-inline:13px;color:var(--palDim);font-size:13px;letter-spacing:-.015em}
+#mdr .drawerSky{padding:14px 0;margin-top:12px;border-top:1px solid var(--palBorder)}
+#mdr .drawerSky .skychoice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:3px;background:var(--bg);border:1px solid var(--palBorder);border-radius:15px;padding:4px}
+#mdr .drawerSky button[data-sky]{justify-content:center;min-height:40px;min-width:0;gap:6px;font-size:12px;box-shadow:none;padding:4px 0}
+#mdr .drawerActions{display:flex;flex-wrap:wrap;gap:4px 10px}
+html body.mob #mdr .sheetFace .drawerActions button{font-size:12.5px;color:var(--palDim);min-height:44px;gap:6px}
+#mdr .drawerActions svg{width:16px;height:16px}
+#mdr [data-route="gen"] .drawerNumber{display:none}
+#mdr [data-route="chk"] .drawerNumber{color:var(--palInk)}
+@media(max-width:375px){
+ #mtop .mobileTitle{font-size:16px}
+ html body.mob #mdr .sheetFace button[data-route]{padding:7px 5px;gap:6px;font-size:12.5px}
+ #mdr .drawerBody{padding-inline:10px}
+ #mdr .drawerNumber{font-size:10px;padding-inline:3px}
+ #mdr .drawerGroup{margin-top:11px}
+ html body.mob #nav .phoneRow button.railTab{font-size:9.6px}
+}
+@media(max-width:340px){
+ html body.mob #mdr .sheetFace button[data-route]{font-size:12px;letter-spacing:-.045em}
+ #mdr [data-route=chk] .drawerNumber{display:none}
+ #mdr .drawerCover{padding-inline:12px}
+ html body.mob #mdr .sheetFace .drawerSelf{margin-top:15px}
+}
+@media(max-height:520px){
+ #mdr .drawerCover{display:flex;gap:8px;align-items:center;padding-bottom:10px}
+ #mdr .drawerBar{flex-direction:row-reverse;flex:none}
+ #mdr .drawerBar h2{display:none}
+ html body.mob #mdr .sheetFace .drawerSelf{margin-top:0}
+ #mdr .drawerBody{padding-top:6px}
+ html[data-sky] body.mob #mtop{padding-block:calc(3px + env(safe-area-inset-top,0px)) 3px}
+ html[data-sky] body.mob #nav{bottom:calc(5px + var(--safeBottom));transform:scale(.88);transform-origin:center bottom}
+ html body.mob{--palTop:calc(50px + env(safe-area-inset-top,0px))}
+
+}
+@media(hover:hover){
+ html body.mob #mdr .sheetFace button[data-route]:hover{background:color-mix(in srgb,var(--palInk) 12%,transparent);color:var(--palInk)}
+}
+@keyframes orbWake{from{transform:scale(.5) translateY(3px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drawerDrift{from{opacity:0;transform:translateX(-19px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-anim=off]) .railOrb svg{animation:orbWake .36s var(--palEase) both}
+ html:not([data-anim=off]) #mdr.on .drawerGroup{animation:drawerDrift .29s var(--palEase) calc(40ms + var(--j)*38ms) backwards}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.mob :is(#nav,#mtop,#mdr,#mdr[open].on),html body.mob :is(#nav,#mtop,#mdr) *{transition:none!important;animation:none!important}
+}
+html[data-anim=off] body.mob :is(#nav,#mtop,#mdr,#mdr[open].on),html[data-anim=off] body.mob :is(#nav,#mtop,#mdr) *{transition:none!important;animation:none!important}
+#dlg .pp #pinbox .pin-bar{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#dlg .pp #pinbox .pin-bar .pin-s{padding:12px 1px 8px!important;display:flex;flex-direction:column;align-items:center;gap:4px}
+#dlg .pp #pinbox .pin-s i{display:grid;place-items:center;width:24px;height:24px}
+#dlg .pp #pinbox .pin-s span{font-size:11.5px}
+#dlg .pp #pinbox .pin-b{display:flex;flex-wrap:wrap;gap:6px}
+#dlg .pp #pinbox .pin-b button{min-height:40px}
+
+
+html body.mob #mdr .sheetFace button[data-route="chk"]{gap:6px;padding-inline:5px}
+html body.mob #mdr .sheetFace button[data-route="chk"] .drawerNumber{padding:0 3px}
+html[data-theme=light] body.mob #mdr .drawerSky .skychoice button[data-sky]{background:transparent!important;color:var(--palDim)!important;border-color:transparent!important}
+html[data-theme=light] body.mob #mdr .drawerSky .skychoice button[data-sky][aria-pressed=true]{background:color-mix(in srgb,var(--palInk) 13%,white)!important;color:var(--palInk)!important;border-color:color-mix(in srgb,var(--palInk) 28%,transparent)!important}
+@media(min-width:660px) and (max-height:520px){
+ #mdr .drawerBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-content:start}
+ #mdr .drawerStart,#mdr .drawerActions,#mdr .drawerSky{grid-column:span 2}
+ #mdr .drawerGroup{margin-top:10px}
+ #mdr .drawerGroup:nth-of-type(2){grid-column:1;grid-row:3}
+ #mdr .drawerGroup:last-of-type{grid-column:2;grid-row:2}
+ #mdr .drawerSky{display:flex;justify-content:center;padding-block:10px}
+ #mdr .drawerSky .skychoice{max-width:410px}
+ html body.mob #mdr .sheetFace button[data-route]{min-height:44px;font-size:13px;gap:6px;padding:5px}
+}
+</style><style id="phone-interactions">/* Lecture et gestes sur téléphone */
+html body.mob #app .srPalm{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
+html body.mob :is(#dlg,#app) :is(input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]),textarea){font-size:16px!important;max-width:100%}
+html body.mob :is(#dlg,#app) :is(summary,button,a,select){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html body.mob :is(#dlg,#app) :is(summary,button,select,a):focus-visible{outline:2px solid var(--palInk);outline-offset:2px}
+html body.mob :is(#app,#dlg) :is(button,summary,select){scroll-margin-block:calc(var(--palTop) + 10px) calc(110px + var(--safeBottom))}
+html body.mob #app :is(.rvMore,.yrNotes,.tcLive)>summary{min-height:44px;padding:12px 0;line-height:1.4;color:var(--palDim)}
+html body.mob #app :is(.rvDays,.rvPlan>.rvBar,.pl-g,.pl-w,.pl-bar,.land.wide,.touchStep,.signatureDetail,.sqDetail,.hqModes,.hqCover,.rkSwitch,.threeTabs){touch-action:pan-y pinch-zoom}
+html body.mob #app :is(.rvDays,.pl-dp,.sqDetail,.land.wide,.touchStep,.signatureDetail){scroll-margin-top:calc(var(--palTop) + 12px)}
+html body.mob #app :is(.rkLine,.qbar,.statPicker,.sqRow,.yrHead,.gx-tabs,.rvActions,.rvSwitch,.pl-bar,.gx-pills,.sqBar) :is(button,select,input:not([type=checkbox],[type=radio])){min-height:44px}
+html body.mob #app .gx-pills,html body.mob #app .rvRecent>div:last-child{scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+html body.mob #app :is(.rvRecent,.gx-pills) button{scroll-snap-align:start}
+html body.mob #app .rvRecent>div:last-child{padding-bottom:6px}
+html body.mob #app .nativeTabs,html body.mob #app .finder [hidden]{display:none!important}
+html body.mob #app .touchStep{display:grid;grid-template-columns:44px 1fr 44px;align-items:stretch;gap:4px;padding:4px;border-radius:17px;border:1px solid var(--palBorder);background:var(--palDeck);margin:0 0 14px;max-width:100%}
+html body.mob #app .sectionStep{position:sticky;z-index:16;top:calc(var(--palTop) + 5px);box-shadow:0 6px 12px #02051212}
+html body.mob #app .touchStep button.turnPage{padding:0!important;min-height:44px;display:grid;place-items:center;box-shadow:none;background:transparent;color:var(--palText);border:0;border-radius:13px}
+html body.mob #app .touchStep :is(button.turnPage:active,label){background:color-mix(in srgb,var(--palInk) 13%,transparent)!important;color:var(--palInk)}
+html body.mob #app .touchStep label{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;gap:8px;line-height:1.15;padding:6px 8px;cursor:pointer;margin:0;font:inherit;font-weight:700;font-size:15px;border-radius:12px;text-align:center}
+html body.mob #app .touchStep label:focus-within{box-shadow:inset 0 0 0 1px var(--palInk)}
+html body.mob #app .touchStep label span{overflow-wrap:anywhere}
+html body.mob #app .touchStep label select{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer;min-width:0;font-size:16px!important;z-index:1}
+/* L'en-tête porte l'action de création sur toutes les pages où elle est disponible. */
+html body.mob #app :is(.rvBar>button.p[onclick^="A.editPl"],.pl-bar>button[onclick="A.editPl()"],.finder>button[onclick="A.editM()"],.qbar>button[onclick="A.addMap()"],.qbar>button[onclick="A.editS()"],.threeTabs>button[onclick="A.editC()"],.threeTabs>.gx-sp){display:none!important}
+html body.mob #app .studio .threeTabs{display:grid!important;grid-template-columns:1.09fr .8fr 1.15fr;gap:3px;padding:4px;margin:0 0 12px;width:100%}
+html body.mob #app .studio .threeTabs>button[role=tab]{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 0;white-space:normal;min-width:0;width:100%;font-size:clamp(11px,3.55vw,14px);border-radius:11px;line-height:1.2}
+html body.mob #app .studio .threeTabs>button[role=tab] em{display:none}
+html body.mob #app .rvSwitch{display:grid;grid-template-columns:1fr 1fr;background:color-mix(in srgb,var(--palDeck) 82%,transparent);gap:4px;padding:4px;border:1px solid var(--palBorder);width:100%;border-radius:16px}
+html body.mob #app .rvSwitch button{border-radius:12px;font-size:14px;box-shadow:none}
+html body.mob #app .rvSwitch button[aria-pressed=false]{background:none;border-color:transparent;color:var(--palDim)}
+html body.mob #app[data-page=plan] .pb>.rvBar:first-child{margin-top:0}
+html body.mob #app .rvPlan>.rvBar>.rvActions{display:grid;grid-template-columns:48px 1fr 48px;gap:6px;width:100%}
+html body.mob #app .rvPlan>.rvBar>.rvActions button[aria-label],html body.mob #app .pl-bar button[aria-label]{min-width:44px;padding:0 7px;font-size:22px}
+html body.mob #app .rvDays button{padding-inline:0;min-width:0}
+html body.mob #app .pl-d{min-height:44px}
+html body.mob #app .pl-d.sel{box-shadow:inset 0 0 0 2px var(--palInk)}
+html body.mob #app .rvHero{gap:12px;padding:16px}
+html body.mob #app .rvHero h3{margin:4px 0}
+html body.mob #app .mobileGuide{margin:0 0 6px}
+html body.mob #app .mobileGuide>summary{font-size:13px}
+html body.mob #app .mobileGuide[open]{margin-bottom:14px}
+html body.mob #app .mobileGuide .feedInfo{margin:12px 0 0}
+html body.mob #app .rkLine.rkSwitch{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:4px}
+html body.mob #app[data-page=cards] .rkLine.rkSwitch{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
+html body.mob #app .rkLine.rkSwitch button{min-width:0;white-space:normal;line-height:1.17;padding:6px 1px;font-size:clamp(12px,3.45vw,14px)}
+html body.mob #app .qbar.finder{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 0 12px}
+html body.mob #app .qbar.finder select{grid-row:1;grid-column:1;min-width:0;max-width:none;width:100%;font-size:16px;padding:6px 8px}
+html body.mob #app .qbar.finder button[aria-expanded]{grid-column:2;grid-row:1}
+html body.mob #app .qbar.finder :is(#mq,#autoGames){width:100%;min-width:0;max-width:none;grid-column:1/-1}
+html body.mob #app .qbar.finder #mq{grid-row:2;padding:8px 12px}
+html body.mob #app .qbar.finder button[onclick="A.mfr()"]{justify-self:start;grid-column:1/-1;padding-inline:12px}
+html body.mob #app :is(.qbar.fset,.statPicker){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
+html body.mob #app .qbar.fset label{display:grid;gap:5px;width:100%;min-width:0;margin:0;color:var(--palDim)}
+html body.mob #app .qbar.fset button,html body.mob #app .statPicker>:not(select){grid-column:1/-1}
+html body.mob #app .statPicker>.m{display:none}
+html body.mob #app :is(.qbar.fset,.statPicker) select{box-sizing:border-box;font-size:clamp(13px,3.77vw,16px);min-width:0!important;max-width:100%;width:100%!important;padding:6px}
+html body.mob #app[data-page=data] .kpis{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(126px,44%),1fr))!important;gap:8px;overflow:visible}
+html body.mob #app[data-page=data] .kpis>*{min-width:0!important;width:auto!important;max-width:100%;padding:12px;overflow-wrap:anywhere}
+html body.mob #app[data-page=data] .kpis>:last-child:nth-child(odd){grid-column:1/-1}
+html body.mob #app #sqPanel .touchStep{margin-top:10px}
+html body.mob #app .sqCard .sqActions{display:grid;grid-template-columns:1.3fr 1fr}
+html body.mob #app .sqCard .sqActions button{width:100%;min-width:0;white-space:normal;line-height:1.2;min-height:44px;padding:4px 1px;font-size:clamp(11px,3.52vw,14px)}
+
+/* Couvertures et actions principales */
+html[data-sky] body.mob #app .hqCover .skychoice{display:none!important}
+html body.mob #app .hqCover{padding:18px 16px 16px;min-height:clamp(196px,53vw,248px);background:#0b1528}
+html body.mob #app .hqCover:before{background-position:center 35%}
+html body.mob #app .hqCover:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(to top,#081120 0%,#091124c9 20%,#050a160c 75%)}
+html body.mob #app .hqCover .hqRail{min-height:22px}
+html body.mob #app .hqCover .hqLeague{color:#f6fafc;text-shadow:0 1px 5px #061426;letter-spacing:.065em}
+html body.mob #app .hqCover h2{margin:auto 0 18px;font-size:clamp(38px,11vw,57px);text-shadow:0 2px 24px #02061747}
+html body.mob #app .hqHeroFoot{width:100%;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+html body.mob #app .hqHeroFoot strong{font-size:clamp(14px,4.2vw,18px)}
+html body.mob #app .hqStrip{padding:4px 4px 4px 12px;gap:3px}
+html body.mob #app .hqStrip .hqPlain{min-height:44px}
+html body.mob #app .hqStrip .hqPlain:last-child{display:grid;place-items:center;min-width:44px;padding:0}
+html body.mob #app .hqModes{display:grid;grid-template-columns:1fr 1.33fr 1fr;width:100%;gap:3px}
+html body.mob #app .hqModes button{white-space:normal;line-height:1.2;padding-inline:0;min-width:0;font-size:clamp(12px,3.54vw,14px)}
+html[data-sky] body.mob #app .roadHero{--horizon:linear-gradient(180deg,#0b142033 0,#0913231c 18%,#09111ef5 49%,#080f1c 73%);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:345px;padding:16px 20px 20px;color:white;background-image:var(--horizon),var(--scene);background-position:50% 30%;background-size:cover;isolation:isolate;border:1px solid var(--palBorder)}
+html[data-sky=jade] body.mob #app .roadHero{background-image:var(--horizon),var(--jade-detail),var(--jade-light),var(--scene);background-blend-mode:normal,normal,color,normal}
+html body.mob #app .roadUniform{align-self:center;--kit:var(--palInk);width:100%;height:clamp(130px,40vw,186px);margin:0 auto 13px}
+html[data-theme=light] body.mob #app .roadUniform{--kit:#98d8ff}
+html body.mob #app .roadUniform .jerseyCover{display:block;width:100%;height:100%;letter-spacing:normal}
+html body.mob #app .roadUniform svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px #04091488)}
+html body.mob #app .roadHero>span{font-size:11px;letter-spacing:.16em;color:#d4deee}
+html body.mob #app .roadHero h1{font-size:clamp(30px,9vw,44px);color:#fff;margin:8px 0}
+html body.mob #app .roadHero p{font-size:15px;line-height:1.42;margin:0 0 18px;color:#d6e0ef}
+html body.mob #app .roadHero>button{width:100%;font-weight:750;min-height:49px;border-radius:13px;font-size:16px}
+html body.mob #app .roadCols{margin-top:12px;gap:12px}
+html body.mob #app .roadCols article.c{padding:16px}
+html body.mob #app .roadCols :is(p,h3){margin:7px 0 0}
+html body.mob #app .roadCols article>small{font-size:13px;color:var(--palDim)}
+html body.mob #app .tc :is(button,input:not([type=file]),select){min-height:44px!important;height:auto;font-size:14px;padding-block:6px}
+html body.mob #app #tcWorkspace>.tcRow:first-child{display:grid;grid-template-columns:1fr 1fr 44px;gap:6px}
+html body.mob #app #tcWorkspace>.tcRow:first-child>:is(select,input){width:100%;min-width:0;max-width:none;box-sizing:border-box}
+html body.mob #app #tcWorkspace>.tcRow:first-child>input{grid-column:1/3;grid-row:2}
+html body.mob #app #tcWorkspace>.tcRow:first-child>button[aria-label="Plein écran"]{grid-column:3;grid-row:1;min-width:44px}
+html body.mob #app #tcWorkspace>.tcRow:first-child>button:not([aria-label="Plein écran"]){font-size:12px;padding:2px!important;white-space:normal;line-height:1.1}
+html body.mob #app .tc .tcScale{display:grid;grid-template-columns:1.24fr 1.2fr 1fr 1fr 1.23fr 1fr;gap:3px;width:100%;position:static;padding:3px}
+html body.mob #app .tc .tcScale button{font-size:clamp(12px,3.5vw,15px);width:100%;min-width:0;padding:3px 0;white-space:normal;line-height:1.05}
+html body.mob #app .tc .tcScale :is(button:nth-child(3),button:nth-child(4),button:last-child){font-size:20px}
+html body.mob #app .tc :is(.tcSide,.tcLive) button{min-width:44px}
+html body.mob #app .tc :is(.tcSide,.tcLive) select{max-width:100%;min-width:0}
+html body.mob #app #yrRoot .yrSteps button{min-height:36px}
+html body.mob #app #yrRoot .yrFoot{gap:5px;padding:8px;display:grid;grid-template-columns:44px auto minmax(0,1fr) auto;align-items:center}
+html body.mob #app #yrRoot .yrFoot :is(button,select){max-width:100%;min-width:0;width:100%;height:44px;min-height:44px!important;font-size:clamp(12px,3.4vw,14px);padding:4px;line-height:1.2}
+html body.mob #app #yrRoot .yrFoot button:first-child{font-size:20px}
+html body.mob #app #yrRoot .yrFoot button.yrNext{padding:6px 9px}
+@media(max-width:365px){
+ html body.mob #app #yrRoot .yrFoot{grid-template-columns:44px 1fr 1fr}
+ html body.mob #app #yrRoot .yrFoot select{grid-row:1;grid-column:1/-1}
+ html body.mob #app .hqHeroFoot small{font-size:10px}
+ html body.mob #app .hqStrip>span{font-size:10px;text-align:right}
+}
+@media(max-height:520px) and (orientation:landscape){
+ html body.mob #app .sectionStep{position:relative;top:0}
+ html body.mob #app .roadHero .roadUniform{display:none}
+ html body.mob #app .roadHero{min-height:250px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-anim=off]) body.mob #app :is(.rvDays button,.rvRecent button,.hqMatch,.sqMain,.scout,.sig,.turnPage,.roadHero button,.rkSwitch button,.hqModes button,.yrFoot button,.tc button):active{transform:scale(.965);transition:transform .08s ease-out}
+ html:not([data-anim=off]) body.mob #app .pb.in .roadUniform{animation:kitArrival .54s var(--palEase) both}
+ html:not([data-anim=off]) body.mob #app :is(.mx,.hqScore,.rvMore)[open]>:not(summary){animation:touchReveal .2s ease-out both}
+}
+@keyframes kitArrival{from{transform:translateY(12px) scale(.93);opacity:.2}to{transform:none;opacity:1}}
+@keyframes touchReveal{from{transform:translateY(-3px);opacity:.4}to{transform:none;opacity:1}}
+
+
+/* Choix de profil, formulaires et commandes compactes */
+@media(max-width:760px),(pointer:coarse) and (max-width:1000px) and (max-height:520px){
+ html[data-sky] #login .lg-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,44%),1fr));gap:7px;max-height:none;overflow:visible;padding:4px 0}
+ html[data-sky] #login .lg-chips button{display:flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:0;gap:7px;padding:5px 8px;white-space:normal;overflow-wrap:anywhere;line-height:1.15;border-radius:13px;font-size:13px}
+ html[data-sky] #login .lg-chips .av{flex-shrink:0}
+ html[data-sky] #login .lg-chips button.selected{box-shadow:inset 0 0 0 1px var(--r);background:color-mix(in srgb,var(--r) 16%,#15172b)}
+ html[data-sky] #login .auth{padding:10px 5.2% max(25px,env(safe-area-inset-bottom,0px))}
+ html[data-sky] #login .skybar{padding-top:env(safe-area-inset-top,0px)}
+ html[data-sky] #login .skybar .skychoice button,html[data-sky] #login .field button.eye{min-width:44px;min-height:44px}
+ html[data-sky] #login .scenery{height:clamp(110px,22svh,204px)}
+ html[data-sky] #login .lg-box input{font-size:16px;scroll-margin-block:14px}
+ html[data-sky] #login .lg-box .field{min-height:48px}
+}
+html body.mob #dlg .dx{display:grid;place-items:center;min-height:44px;min-width:44px;width:44px;height:44px;padding:0}
+html body.mob #dlg>.dx{top:max(6px,env(safe-area-inset-top,0px));right:8px;margin:0}
+html body.mob #dlg>.dx+h3{padding-right:44px;min-height:28px}
+html body.mob #dlg:has(#mok){scroll-padding:56px 0 calc(82px + var(--safeBottom))}
+html body.mob #dlg .row:has(#mok){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding-bottom:calc(10px + var(--safeBottom));gap:8px}
+html body.mob #dlg .row:has(#mok) button{padding-inline:6px;min-width:0}
+html body.mob #dlg #pinbox .pin-b button{min-height:44px}
+html body.mob #app .stSetup .stPicks label{min-width:0;gap:6px}
+html body.mob #app .stSetup .stPicks select{min-width:0;min-height:42px;width:100%;padding-block:5px;font-size:15px}
+html body.mob #app .stSetup .stMap select{min-height:44px}
+html body.mob #app .studio :is(.stSetup,.stResult,.stLibrary) summary{min-height:44px;line-height:1.5;padding-block:12px}
+html body.mob #app .qbar select[aria-label="Changer de map"]{flex:1}
+html body.mob #app[data-page=chk] .gx-pills{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px;padding:0;overflow:visible}
+html body.mob #app[data-page=chk] .gx-pills button{width:100%;min-width:0;justify-content:center;text-align:center;padding:6px 2px;white-space:normal;line-height:1.12;border-radius:13px}
+html body.mob #app .playerStep{margin:0 0 10px}
+html body.mob #app .playerStep+.sqBar{margin:0 0 5px}
+html body.mob #app .playerStep+.sqBar h3{font-size:15px}
+html body.mob #app .playerStep+.sqBar button{padding:6px 11px;font-size:14px}
+html body.mob #app .playerStep~.kitCaption{margin:0 0 12px}
+html body.mob #app .playerStep~.sqRow button{font-size:14px;padding:6px 10px}
+html body.mob #app .rvPlan .rvEvent .rvActions{display:flex;flex-wrap:wrap;gap:6px}
+html body.mob #app .pl-wm{padding:5px 7px;line-height:1.2;font-size:12px;gap:4px 8px;min-height:33px}
+html body.mob #app .pl-wm.ad{min-height:40px}
+html body.mob #app .pl-wm.ad>span:last-child{color:var(--palInk)}
+html body.mob #app .pl-wm.ad>span:last-child .m{color:inherit}
+html body.mob #app .pl-wm.ad>span:last-child:after{content:' ›'}
+html body.mob #app .pl-d:focus-visible{outline:2px solid var(--palInk);outline-offset:-2px}
+html body.mob #app .yrHead{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+html body.mob #app .yrHead :is(select,button){min-width:0;max-width:none;min-height:44px;margin:0}
+html body.mob #app .yrHead small{grid-column:1/-1}
+html body.mob #app .yrHead select:first-child{width:100%}
+html body.mob #app #yrRoot .yrSteps{gap:3px}
+html body.mob #app #yrRoot .yrSteps button{padding-inline:0;min-width:0}
+html body.mob #app .rkNote+.rkFresh{margin-bottom:10px}
+html body.mob #app .mobileGuide+div+.bad{display:block;font-size:13px;margin:8px 0 14px}
+@container(max-width:355px){
+ html body.mob #app .studio .stSetup .stPicks{grid-template-columns:1fr}
+ html body.mob #app .studio .stSetup .stPicks label{padding:2px 6px}
+ html body.mob #app .studio .stSetup .stMap label,html body.mob #app .studio .stSetup .stMap button{width:100%}
+}
+@media(min-width:480px){
+ html body.mob #app[data-page=chk] .gx-pills{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:370px){
+ html body.mob #app .pl-bar button[onclick="A.plNav(0)"]{width:100%}
+ html body.mob #app .yrHead :is(button,select){font-size:14px}
+ html body.mob #app .sqCard .sqActions{grid-template-columns:1.3fr 1fr}
+}
+
 </style></head><body>
-<nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><div id="mdr"></div>
+<nav id="nav"></nav><div id="mtop"></div><main id="app"></main><dialog id="dlg"></dialog><dialog id="pal"></dialog><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button><button id="fab" class="p" aria-label="Ajouter" onclick="fabGo()"><span class="fp">＋</span><span class="fl">Ajouter</span></button><div id="toast"></div><div id="notifs" aria-live="polite"></div><div id="asb"></div><dialog id="mdr" aria-labelledby="drawerLabel"></dialog>
 <script>
 /* ===== DONNÉES DE RÉFÉRENCE (à mettre à jour si le jeu évolue) : [rôle D/I/C/S, complexe(1)] ===== */
 const AG={Hush:['D'],Jett:['D'],Reyna:['D'],Raze:['D'],Phoenix:['D'],Neon:['D'],Yoru:['D',1],Iso:['D'],Waylay:['D'],Sova:['I',1],Breach:['I'],Skye:['I'],'KAY/O':['I'],Fade:['I'],Gekko:['I'],Tejo:['I'],Brimstone:['C'],Omen:['C'],Viper:['C',1],Astra:['C',1],Harbor:['C',1],Clove:['C'],Miks:['C'],Sage:['S'],Cypher:['S'],Killjoy:['S'],Chamber:['S',1],Deadlock:['S'],Vyse:['S'],Veto:['S']};
@@ -2499,22 +2924,22 @@ const pwVis=p=>{const pw=pwVault()[p.id];return p.pw&&pw&&pwHash(pw,p.pw.s).h===
 const pwEff=q=>{const o=getProf(q.name).pw;return o&&o.b===(q.pw?q.pw.h:'')?o:(q.pw||null)};
 const pwOk=(q,pw)=>{const h=pwEff(q);return !h||sha256('teamops|pl|'+h.s+'|'+pw)===h.h};
 const pwPanel=()=>{const P=S.players.filter(p=>!p.demo);return`<h3 style="margin-top:22px">Mots de passe des joueurs</h3><div class="c"><div class="m" style="margin-bottom:10px;line-height:1.6">Chaque joueur se connecte avec son pseudo et son mot de passe. Les mots de passe en clair ne sont affichés que sur cet appareil : l’export JSON ne contient que des empreintes (hash). Après une génération ou une réinitialisation, <b>exporte le JSON et republie-le</b> sur ton lien partagé. Un joueur peut changer son mot de passe depuis son profil, mais ce changement reste sur son appareil.</div>${P.length?`<table><tr><th>Joueur</th><th>Mot de passe</th><th></th></tr>${P.map(p=>`<tr><td>${av(p,22)} ${esc(p.name)}</td><td style="font-family:monospace">${!p.pw?'<span class="m">aucun</span>':pwVis(p)?(PWV?esc(pwVis(p)):'••••••••••'):'<span class="m">défini (non visible sur cet appareil)</span>'}</td><td>${p.pw?`<button onclick="A.pwCp('${p.id}')">Copier</button>`:''} <button onclick="A.pwReset('${p.id}')">${p.pw?'Réinitialiser':'Créer le mot de passe'}</button></td></tr>`).join('')}</table>`:'<div class="m">Aucun joueur.</div>'}<div class="row" style="margin-top:10px"><button onclick="A.pwTog()">${PWV?'Masquer':'Afficher'} les mots de passe</button><button onclick="A.pwList()">Copier la liste</button><button onclick="A.pwAll()">Générer les manquants</button></div></div>`};
-const isMob=()=>window.matchMedia('(max-width:760px)').matches;
+const phoneMedia=window.matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1000px) and (max-height:520px)'),isMob=()=>phoneMedia.matches;
 const applyTheme=()=>{const h=document.documentElement,P=USER?PROF:{},st=h.style,ac=/^#[0-9a-f]{6}$/i.test(P.accent||'')?P.accent:'',FF={sys:'"Segoe UI",Arial,sans-serif',mono:'ui-monospace,Consolas,monospace'};h.setAttribute('data-theme',P.theme=='light'?'light':'dark');
  if(ac){st.setProperty('--rr',[1,3,5].map(i=>parseInt(ac.slice(i,i+2),16)).join(','));st.setProperty('--r',ac);st.setProperty('--r2','#'+ac.slice(1).match(/../g).map(x=>Math.round(parseInt(x,16)*.78).toString(16).padStart(2,'0')).join(''))}else{st.removeProperty('--r');st.removeProperty('--rr');st.removeProperty('--r2')}
- FF[P.font]?st.setProperty('--f',FF[P.font]):st.removeProperty('--f');(document.body||h).style.zoom={s:'.9',l:'1.12'}[P.size]||'';
+ FF[P.font]?st.setProperty('--f',FF[P.font]):st.removeProperty('--f');(document.body||h).style.zoom={s:'.9',l:'1.12'}[P.size]||'';st.setProperty('--palZoom',({s:'.9',l:'1.12'}[P.size]||'1'));
  h.setAttribute('data-dens',P.dens=='c'?'compact':'');h.setAttribute('data-anim',P.anim=='off'?'off':'');h.setAttribute('data-sq',P.sq=='round'?'round':'');['bg','wid','ico','bdg','avs'].forEach(k=>h.setAttribute('data-'+k,P[k]||''));if(document.body){document.body.classList.toggle('navcol',P.col=='1');document.body.classList.toggle('menu-lg',P.menu=='lg');document.body.classList.toggle('mob',isMob())}};
 const pPills=(k,L)=>`<div class="row" style="margin:0">${L.map(([v,l])=>`<button type="button" class="${(PROF[k]||'')==v?'p':''}" onclick="A.pset('${k}','${v}',1,this)">${l}</button>`).join('')}</div>`;
 const lum=c=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return 0;const v=parseInt(m[1],16);return(.299*(v>>16)+.587*((v>>8)&255)+.114*(v&255))/255};
 const viewAsBlock=()=>{const P=S.players.filter(p=>!p.demo);return`<div class="c vas-b" style="margin:14px 0 18px"><h3>Voir le site comme un joueur</h3><div class="row" style="margin:0 0 10px"><button class="p" onclick="A.viewSelf()">👁 Vue joueur avec mon compte</button></div><div class="m" style="margin-bottom:8px;line-height:1.6">Te connecte sans mot de passe, en lecture seule, pour voir ce que voit le joueur. Un bouton « Retour à mon profil » reste affiché.</div><div class="row" style="margin:0"><select id="vas">${P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}<option value="guest">Invité</option></select><button class="p" onclick="A.viewAs($('vas').value)">Voir comme ce joueur</button></div></div>`};
 const pinRef=()=>{const b=$('pinbox');if(b)b.innerHTML=pinInner()};
 const pinSave=L=>{if(!USER)return;PROF.pin=L.join(',');putProf();render(1);pinRef()};
-const pinInner=()=>{const P=pinSlots(),sel=window.PINSEL==null?null:window.PINSEL,all=NAVV(),ns=P.filter(Boolean).length,cur=sel!=null?P[sel]:'';
- const slot=(k,i)=>{const n=k&&NAV.find(x=>x[0]==k);return`<button type="button" class="pin-s ${k?'on':'empty'}${sel===i?' sel':''}" onclick="A.pinSel(${i})" aria-label="Emplacement ${i+1} · ${n?n[1]:'Vide'}"><small>${i+1}</small><i>${n?n[2]:'＋'}</i><span>${n?n[1]:'Vide'}</span></button>`};
- const tile=n=>{const si=P.indexOf(n[0]);return`<button type="button" class="pin-c${si>=0?' in':''}${si>=0&&si===sel?' sel':''}" onclick="A.pinPut('${n[0]}')"><i>${n[2]}</i><span>${n[1]}</span>${si>=0?`<em>${si+1}</em>`:''}</button>`};
- return`<div class="pin-st">Sélectionne un emplacement, puis une page.</div>
-<div class="pin-prev"><div class="pin-bar">${P.map(slot).join('')}<span class="pin-s fix"><i>⋯</i><span>Plus</span></span></div></div>
-<div class="pin-act">${sel==null?'<span class="m">Touche un emplacement pour le sélectionner.</span>':`<span class="m pin-h">Emplacement ${sel+1}${cur?' · '+esc((NAV.find(x=>x[0]==cur)||[])[1]||''):' · vide'}</span><div class="pin-b"><button type="button" onclick="A.pinMove(-1)" ${sel==0||!cur?'disabled':''}>◀ Gauche</button><button type="button" onclick="A.pinMove(1)" ${sel==3||!cur?'disabled':''}>Droite ▶</button><button type="button" class="x" onclick="A.pinClear()" ${!cur||ns<=1?'disabled':''}>✕ Retirer</button></div>`}</div>
+const pinInner=()=>{const P=pinSlots(),sel=window.PINSEL==null?null:window.PINSEL,all=NAV.filter(n=>n[0]!=='patch'&&navOK(n[0])),cur=sel!=null?P[sel]:'';
+ const slot=(k,i)=>{const n=k&&NAV.find(x=>x[0]==k);return`<button type="button" class="pin-s ${k?'on':'empty'}${sel===i?' sel':''}" onclick="A.pinSel(${i})" aria-label="Emplacement ${i+1} · ${n?n[1]:'Vide'}"><small>${i+1}</small><i>${n?dockIcon(k):'＋'}</i><span>${n?n[1]:'Vide'}</span></button>`};
+ const tile=n=>{const si=P.indexOf(n[0]);return`<button type="button" class="pin-c${si>=0?' in':''}${si>=0&&si===sel?' sel':''}" onclick="A.pinPut('${n[0]}')"><i>${dockIcon(n[0])}</i><span>${n[1]}</span>${si>=0?`<em>${si+1}</em>`:''}</button>`};
+ return`<div class="pin-st">Choisis les six pages accessibles depuis la barre du bas.</div>
+<div class="pin-prev"><div class="pin-bar">${P.map(slot).join('')}</div></div>
+<div class="pin-act">${sel==null?'<span class="m">Touche un emplacement pour le sélectionner.</span>':`<span class="m pin-h">Emplacement ${sel+1}${cur?' · '+esc((NAV.find(x=>x[0]==cur)||[])[1]||''):' · vide'}</span><div class="pin-b"><button type="button" onclick="A.pinMove(-1)" ${sel==0||!cur?'disabled':''}>◀ Gauche</button><button type="button" onclick="A.pinMove(1)" ${sel===P.length-1||!cur?'disabled':''}>Droite ▶</button></div>`}</div>
 <div class="pin-l">${sel==null?'Pages':'Choisis la page pour l’emplacement '+(sel+1)}</div><div class="pin-g">${all.map(tile).join('')}</div>
 <div class="row" style="margin:14px 0 0"><button type="button" onclick="A.pinReset()">Remettre par défaut</button></div>`};
 const pinCard=()=>`<div class="pf-card"><div class="pf-t">Barre de navigation</div><div id="pinbox">${pinInner()}</div></div>`;
@@ -3090,7 +3515,17 @@ const IC_MAP=svgI('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M1
 const NAV=[['dash','Accueil','⌂','Vue d’ensemble de l’équipe',1,'Équipe'],['roster','Effectif','♟','Joueurs, remplaçants et staff',1],['plan','Planning','◷','Calendrier des matchs, entraînements et réunions',1],['gen','Compositions','✦','Créer, générer et sauvegarder des compos',0,'Jeu'],['tactic','Tactique',vector('tactic',19),'Tableau tactique et stratégies',0],['maps','Maps',IC_MAP,'Résultats, compositions et plans',0],['matches','Matchs','⚑','Résultats, stats et débriefs',1],['stats','Statistiques',IC_STA,'Classements, meilleurs joueurs et conseils',0,'Analyse'],['road','Road to Pro','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V4l5-1 6 2 5-1v11l-5 1-6-2-5 1"/></svg>','Entraînement personnel',0],['recap','Récap',vector('year',19),'Ton année en classé',0],['cards','Cartes','▣','Note sur 99 et cartes joueur',0],['chk','Vérifications','✔','Cohérence de vos données',0,'Outils'],['data','Données','⛁','Sauvegarde, import et réglages',0],['patch','Versions','✎','Nouveautés et versions du site',0]];
 NAV.forEach(n=>{if(['dash','roster','plan','gen','matches','prep','chk','data','patch','cards'].includes(n[0]))n[2]=vector(n[0],19)});
 const GV=['dash','roster','matches','cards','patch'],navOK=k=>!isGuest()||GV.includes(k),ESSK=['road','recap','tactic','dash','roster','plan','matches','cards'],NAVV=()=>NAV.filter(n=>n[0]!="patch"&&navOK(n[0])&&(!(USER&&PROF.ess=='1'&&!isGuest())||navExpanded||ESSK.includes(n[0])||n[0]==S.view));
-const NPD=['dash','roster','plan','matches'],pinSlots=()=>{if(isGuest())return['','','',''];const seen={};let L=String(PROF.pin||'').split(',').slice(0,4).map(k=>{if(k&&NAV.some(n=>n[0]==k)&&navOK(k)&&!seen[k]){seen[k]=1;return k}return''});while(L.length<4)L.push('');return L.some(Boolean)?L:NPD.filter(navOK).concat(['','','','']).slice(0,4)},navPin=()=>isGuest()?NAVV().map(n=>n[0]):pinSlots().filter(Boolean);
+const NPD=['dash','roster','plan','matches','stats','road'];
+const mobileName=k=>({stats:'Stats',road:'Road',gen:'Compos',chk:'Vérifs',data:'Données'})[k]||NAV.find(n=>n[0]===k)?.[1]||'';
+function pinSlots(){
+ const allowed=NAV.filter(n=>n[0]!=='patch'&&navOK(n[0])).map(n=>n[0]);
+ if(isGuest())return allowed;
+ const given=String(PROF.pin||'').split(',').slice(0,6);
+ const saved=given.map((k,i)=>allowed.includes(k)&&given.indexOf(k)===i?k:'');
+ const missing=[...new Set([...NPD,...allowed])].filter(k=>allowed.includes(k)&&!saved.includes(k));
+ return Array.from({length:6},(_,i)=>saved[i]||missing.shift()).filter(Boolean)
+}
+const navPin=()=>pinSlots();
 const BD=()=>({plan:plSoon()||'',chk:(issues().length+(isMob()?NQ.length:0))||'',prep:S.preps.length||'',roster:S.players.filter(p=>p.active).length+'/5',gen:S.comps.length||'',matches:S.matches.length||'',opps:S.opps.length||'',patch:hasNew()?'!':''});
 let HG=0;
 let PREV='';
@@ -3329,7 +3764,7 @@ plan(){const td=ymd(new Date()),adm=canEdit();let[Y,M]=(window.PLM||td.slice(0,7
  const chip=e=>`<div class="pl-e${e.type=='Playoff'?' po':''}" style="--pc:${PLC[e.type]||'#8d93a5'}" draggable="${adm}" ondragstart="A.plDrag(event,'${e.id}','${e._o}')" onclick="event.stopPropagation();A.plOpen('${e.id}','${e._o}')" title="${esc((e.time?e.time+' · ':'')+e.type+' · '+e.title)}">${e.rec?'↻ ':''}${e.time?'<b>'+esc(e.time)+'</b> ':''}${esc(e.title)}</div>`,
  mchip=m=>`<div class="pl-e pm${mty(m)=='Playoff'?' po':''}" style="--pc:${TC[mty(m)]||'#8d93a5'}" onclick="event.stopPropagation();jumpGame(${S.matches.indexOf(m)})" title="Match saisi : vs ${esc(m.opp)} (${esc(m.score)})">⚑ ${esc(m.opp)} <b class="${m.res=='V'?'ok':m.res=='D'?'bad':''}">${esc(m.res)}</b></div>`,
  wbar=k=>{if(PROF.plmap=='off')return'';const m=plWM(k),mo=plMon(k),cur=mo==plMon(td),b=pd(mo),en=new Date(b.getFullYear(),b.getMonth(),b.getDate()+6),f=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});return`<div class="pl-wm${adm?' ad':''}${cur?' cur':''}"${adm?` onclick="A.plWmap('${mo}')" title="Cliquer pour choisir la map de cette semaine"`:''}><span class="m">${f(b)} → ${f(en)}</span><span>◎ ${m?'<b>'+esc(m)+'</b>':'<span class="m">map non définie'+(adm?' · cliquer pour choisir':'')+'</span>'}</span></div>`},
- cells=Array.from({length:weeks*7},(_,i)=>{const d=new Date(Y,M-1,1-off+i),k=ymd(d),it=[...(byD[k]||[]).map(chip),...(mby[k]||[]).map(mchip)];return(i%7==0?wbar(k):'')+`<div class="pl-d${d.getMonth()==M-1?'':' out'}${k==td?' today':''}${isMob()&&k==SEL?' sel':''}" onclick="A.plDay('${k}')" ondragover="event.preventDefault()" ondragenter="this.classList.add('dg')" ondragleave="this.classList.remove('dg')" ondrop="A.plDrop(event,'${k}')"><span class="pl-n">${d.getDate()}</span>${it.slice(0,3).join('')}${it.length>3?`<span class="m pl-more" onclick="event.stopPropagation();A.plList('${k}')">+${it.length-3} autres</span>`:''}</div>`}).join(''),
+ cells=Array.from({length:weeks*7},(_,i)=>{const d=new Date(Y,M-1,1-off+i),k=ymd(d),it=[...(byD[k]||[]).map(chip),...(mby[k]||[]).map(mchip)];return(i%7==0?wbar(k):'')+`<div class="pl-d${d.getMonth()==M-1?'':' out'}${k==td?' today':''}${isMob()&&k==SEL?' sel':''}" ${isMob()?`role="button" tabindex="0" aria-label="${plLong(k,{weekday:'long',day:'numeric',month:'long'})}, ${it.length} éléments" aria-pressed="${k===SEL}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"`:''} onclick="A.plDay('${k}')" ondragover="event.preventDefault()" ondragenter="this.classList.add('dg')" ondragleave="this.classList.remove('dg')" ondrop="A.plDrop(event,'${k}')"><span class="pl-n">${d.getDate()}</span>${it.slice(0,3).join('')}${it.length>3?`<span class="m pl-more" onclick="event.stopPropagation();A.plList('${k}')">+${it.length-3} autres</span>`:''}</div>`}).join(''),
  up=plX(td,ymd(new Date(Date.now()+120*864e5))).slice(0,6),rel=k=>{const n=Math.round((new Date(k+'T00:00')-new Date(td+'T00:00'))/864e5);return n==0?'Aujourd’hui':n==1?'Demain':'Dans '+n+' j'};
  return`<h2>Planning</h2>${hint('plan','À quoi sert cet onglet ?','Il affiche le <b>calendrier de l’équipe</b> : entraînements, matchs, tournois et réunions.<br>1. Navigue de mois en mois avec les flèches.<br>2. <b>Admin</b> : clique sur un jour pour ajouter un événement, clique sur un événement pour le modifier ou le supprimer, et fais-le glisser vers un autre jour pour le déplacer.<br>3. Les matchs saisis dans l’onglet Matchs apparaissent automatiquement (en pointillés).<br>4. <b>Événements répétés</b> : dans le formulaire, choisis « Toutes les semaines », « Tous les mois »… (avec une date de fin si besoin). Modifier un événement répété modifie toute la série ; le supprimer ou le déplacer te laisse choisir de ne toucher qu’à une seule date.<br>5. <b>Map de la semaine</b> (mode Premier) : une barre ◎ au-dessus de chaque semaine affiche la map. L’admin clique dessus pour la changer, ou utilise « Rotation des maps » pour en remplir plusieurs d’un coup. Le bouton « Map de la semaine » l’affiche ou la masque sur ton appareil.<br>Les joueurs reçoivent le planning avec « Mettre à jour depuis le lien » : pense à <b>exporter le JSON et à le republier</b> après chaque modification.')}
  <div class="row pl-bar"><button onclick="A.plNav(-1)" aria-label="Mois précédent">‹</button><b class="pl-mo">${label}</b><button onclick="A.plNav(1)" aria-label="Mois suivant">›</button><button onclick="A.plNav(0)">Aujourd’hui</button><button onclick="A.plMapTog()" title="Affiche ou masque la map de chaque semaine (réglage de ton appareil)">◎ Map de la semaine : ${PROF.plmap=='off'?'masquée':'affichée'}</button>${adm?'<button onclick="A.plRot()" title="Remplir la map de plusieurs semaines d’un coup">Rotation des maps</button>':''}<span class="gx-sp"></span>${adm?'<button class="p" onclick="A.editPl()">+ Événement</button>':''}</div>
@@ -3368,12 +3803,12 @@ matches(){if(isGuest())return matchesG();const picker=playerPick(),q=(window.MQ|
   return`<details class="c mx" style="margin-bottom:10px;border-left-color:${col}" ${MO[m.id]?'open':''} ontoggle="MO['${m.id}']=this.open"><summary class="rvHeadline">${Review.headline(m)}</summary><div class="mx-b">${Review.focus(m)}${m.twixxSource?'<div class="m">HenrikDev · KAST estimé avec une fenêtre de 5 s pour les échanges.</div>':''}<div class="m">Départ : ${esc(m.side)||'—'} · Compo : ${esc((m.agents||[]).join(', '))||'—'}</div>${m.vod?`<div style="margin-top:8px"><a href="${esc(m.vod)}" target="_blank" rel="noopener noreferrer"><button type="button" class="p">▶ Regarder la VOD</button></a></div>`:''}
   ${(m.stats||[]).length?isMob()?hqScores(m):`<div style="overflow-x:auto;margin-top:10px"><table><tr><th>Joueur</th><th>Agent</th>${SC.map(c=>`<th title="${c[2]}">${c[1]}</th>`).join('')}</tr>${m.stats.map(s=>`<tr class="${playerFilter===s.n?'focusPlayer':''}"><td>${av(s.n,22)}${esc(s.n)}${isSubRow(s)?' <span class="tag" title="Remplaçant lors de ce match">Remplaçant</span>':''}</td><td>${s.ag?`<span class="ch" style="--rc:${AG[s.ag]?RC[AG[s.ag][0]]:'#8d93a5'}">${esc(s.ag)}</span>`:'—'}</td>${SC.map(c=>`<td>${(s[c[0]]!=null&&s[c[0]]!=='')?s[c[0]]:'—'}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="m" style="margin-top:10px">Aucune stat saisie pour ce match.</div>'}
   ${db.length?`<div class="mx-db">${db.map(([l,v])=>`<div><b>${l}</b>${esc(v)}</div>`).join('')}</div>`:'<div class="m" style="margin:10px 0">Aucun débrief rédigé.</div>'}<div class="row" style="margin:0"><button onclick="A.editM('${m.id}')">Modifier</button>${m.twixxSource?'':`<button class="x" onclick="A.delM('${m.id}')">Suppr.</button>`}</div></div></details>`};
- return`<div class="qbar finder"><button class="p" onclick="A.editM()">+ Match</button>${picker}<input id="mq" type="search" aria-label="Recherche" placeholder="Adversaire, map ou date" value="${esc(window.MQ)}" oninput="MQ=this.value;MN=15;render(1)"><button id="autoGames" aria-pressed="${apiOnly}" onclick="apiOnly=!apiOnly;MN=15;render(1)">Auto uniquement</button><button aria-expanded="${filterOpen}" onclick="filterOpen=!filterOpen;render(1)">Filtres${[MF,MT,MR,MD=='asc'].filter(Boolean).length?' · '+[MF,MT,MR,MD=='asc'].filter(Boolean).length:''} ${filterOpen?'−':'+'}</button>${Review.tight||playerFilter||apiOnly||MF||MQ||MT||MR||MD=='asc'?'<button onclick="A.mfr()">Effacer</button>':''}</div>
+ return`<div class="qbar finder"><button class="p" onclick="A.editM()">+ Match</button>${picker}<input id="mq" type="search" aria-label="Recherche" placeholder="Adversaire, map ou date" value="${esc(window.MQ)}" oninput="if(isMob())Handset.search(this);else{MQ=this.value;MN=15;render(1)}"><button id="autoGames" aria-pressed="${apiOnly}" onclick="apiOnly=!apiOnly;MN=15;render(1)">Auto uniquement</button><button aria-expanded="${filterOpen}" onclick="filterOpen=!filterOpen;render(1)">Filtres${[MF,MT,MR,MD=='asc'].filter(Boolean).length?' · '+[MF,MT,MR,MD=='asc'].filter(Boolean).length:''} ${filterOpen?'−':'+'}</button>${Review.tight||playerFilter||apiOnly||MF||MQ||MT||MR||MD=='asc'?'<button onclick="A.mfr()">Effacer</button>':''}</div>
  ${filterOpen?`<div class="qbar fset">${[['MF','Map',[['','Toutes les maps'],...S.maps.map(x=>[x,x])]],['MT','Type',TP],['MR','Résultat',RP],['MD','Date',[['desc','Plus récents'],['asc','Plus anciens']]]].map(([key,title,opts])=>`<label>${title}<select onchange="A.mf('${key}',this.value)">${opts.map(([k,l])=>`<option value="${esc(k)}" ${window[key]===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`).join('')}</div>`:''}
 
 
- ${Review.history(arr)}
- ${sh.map(row).join('')||`<div class="gx-empty"><b>${S.matches.length?'Aucun match ne correspond':'Aucun match enregistré'}</b>${S.matches.length?'Modifie ou réinitialise les filtres.':'Clique sur « + Match » pour ajouter le premier.'}</div>`}${arr.length>MN?`<div class="row" style="justify-content:center;margin-top:14px"><button onclick="A.more()">Afficher plus (${arr.length-MN} restant${arr.length-MN>1?'s':''})</button></div>`:''}`},
+ ${isMob()?'<div id="phoneResults">':""}${Review.history(arr)}
+ ${sh.map(row).join('')||`<div class="gx-empty"><b>${S.matches.length?'Aucun match ne correspond':'Aucun match enregistré'}</b>${S.matches.length?'Modifie ou réinitialise les filtres.':'Clique sur « + Match » pour ajouter le premier.'}</div>`}${arr.length>MN?`<div class="row" style="justify-content:center;margin-top:14px"><button onclick="A.more()">Afficher plus (${arr.length-MN} restant${arr.length-MN>1?'s':''})</button></div>`:''}${isMob()?'<span id="phoneCount" class="srPalm" role="status"></span></div>':""}`},
 opps(){
  const q=norm(OQ||''),F=OT||'',last=o=>(o.enc||[]).reduce((a,e)=>String(e.date)>a?String(e.date):a,''),
  L=S.opps.filter(o=>(!q||norm(o.name+' '+(o.tag||'')+' '+(o.style||'')+' '+(o.key||'')+' '+(o.notes||'')).includes(q))&&(!F||(o.enc||[]).some(e=>tf(e,F)))).sort((a,b)=>last(b).localeCompare(last(a))||a.name.localeCompare(b.name)),
@@ -3469,7 +3904,7 @@ fx(i){ISS[i].fn();save();render();toast('Corrigé')},
 fxAll(){ISS.forEach(i=>i.fn&&i.fn());save();render();toast('Corrections appliquées')},
 plNav(d){window.PLSEL=null;const t=ymd(new Date());if(!d)window.PLM=null;else{const[Y,M]=(window.PLM||t.slice(0,7)).split('-').map(Number),n=new Date(Y,M-1+d,1);window.PLM=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}render(1)},
 plF(n){const h=window.PLH||[];window.PLH=h.includes(n)?h.filter(x=>x!=n):[...h,n];render(1)},
-plDay(k){if(isMob()){window.PLSEL=k;render(1);return}if(canEdit())A.editPl(null,k);else if(S.matches.some(m=>m.date==k)||plX(k,k).length)A.plList(k)},
+plDay(k){if(isMob()){window.PLSEL=k;window.PLM=k.slice(0,7);render(1);return}if(canEdit())A.editPl(null,k);else if(S.matches.some(m=>m.date==k)||plX(k,k).length)A.plList(k)},
 plOpen(id,occ){const e=(S.planning||[]).find(x=>x.id==id);if(!e)return;if(canEdit())A.editPl(id,null,occ);else A.plList(occ||e.date)},
 plList(k){const d=$('dlg'),E=plX(k,k),M=S.matches.filter(m=>m.date==k),adm=canEdit();d.style.width='';d.dataset.bd='1';
  d.innerHTML=DX+`<h3 style="text-transform:capitalize">${esc(plLong(k,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</h3>`+(PROF.plmap!='off'&&plWM(k)?`<div class="m" style="margin-bottom:8px">◎ Map de la semaine : <b>${esc(plWM(k))}</b></div>`:'')+(E.length||M.length?E.map(e=>`<div class="c" style="border-left-color:${PLC[e.type]||'#8d93a5'}"><b>${e.rec?'↻ ':''}${esc(e.title)}</b> <span class="tag">${esc(e.type)}</span>${e.rec?' <span class="m">'+esc(RECN[e.rec]||'')+'</span>':''}${e.time?' <span class="m">'+esc(e.time)+'</span>':''}${e.notes?`<div class="m" style="white-space:pre-wrap;margin-top:4px">${esc(e.notes)}</div>`:''}${adm?`<div class="row" style="margin:8px 0 0"><button onclick="document.getElementById('dlg').close();A.editPl('${e.id}',null,'${e._o}')">Modifier</button></div>`:''}</div>`).join('')+M.map(m=>`<div class="c m">⚑ Match vs ${esc(m.opp)} · ${esc(m.map)} · ${esc(m.res)} ${esc(m.score)}</div>`).join(''):'<div class="m">Rien de prévu ce jour-là.</div>')+`<div class="row" style="margin-top:12px">${adm?`<button onclick="document.getElementById('dlg').close();A.editPl(null,'${k}')">+ Ajouter</button>`:''}<button class="p" id="mno">Fermer</button></div>`;d.showModal();$('mno').onclick=()=>d.close()},
@@ -3505,9 +3940,7 @@ gpReset(){A.readP();LAST={};trial=[];save();render(1)},
 run(){A.readP();GT='gen';GS=0;LAST={...LAST,r:generate(S.sel),map:S.sel};render(1)},
 prac(){A.readP();GT='prac';LAST.pr={r:pracIdeas(S.sel),map:S.sel};render(1)},
 gt(k){GT=k;render()},
-more(){A.mm(1)},
-mm(o){const d=$('mdr');if(!d)return;if(!o){d.classList.remove('on');return}const bd=BD();const secs=[],pn=navPin();let gg='Pages';NAV.forEach(n=>{if(n[5])gg=n[5];if(n[0]=='patch'||pn.includes(n[0])||!navOK(n[0]))return;if(!secs.length||secs[secs.length-1].g!=gg)secs.push({g:gg,l:[]});secs[secs.length-1].l.push(n)});const tile=([k,l,ic,ds])=>`<button class="mt ${S.view==k?'on':''}" onclick="A.mmgo('${k}')"><i>${ic}</i>${bd[k]?`<em>${bd[k]}</em>`:''}<span class="mtl">${l}<small>${esc(ds||'')}</small></span></button>`;const rows=(isAdmin()||USER?.as?`<button class="mi" onclick="A.mm(0);${isAdmin()?'A.viewSelf()':'A.viewBack()'}"><i>${vector('eye',18)}</i><span>${isAdmin()?'Vue joueur':'Retour au compte admin'}</span></button>`:'')+(isAdmin()?`<button class="mi" onclick="A.mm(0);A.pub()"><i>⬆</i><span>Publier sur GitHub</span></button>`:'')+(isStandalone()?'':`<button class="mi" onclick="A.mm(0);A.installHelp()"><i>📲</i><span>Installer l’application</span></button>`);d.innerHTML=`<div class="mh"><div class="mht"><b>${esc(S.name)}</b><small>Toutes les pages</small></div><button onclick="A.mm(0)" aria-label="Fermer">✕</button></div>`+secs.map(x=>`<div class="msec">${esc(x.g)}</div><div class="mgrid">${x.l.map(tile).join('')}</div>`).join('')+(rows?`<div class="msec">Application</div>${rows}`:'');d.classList.add('on');d.scrollTop=0},
-mmgo(k){A.mm(0);navTo(k)},
+mm(o){if(o)Palm.show();else Palm.close()},
 
 px(k){PX=k;render(1)},
 po(o){PATCHES.forEach(p=>PO[p.v]=!!o);render(1)},
@@ -3569,7 +4002,7 @@ profile(t){const d=$('dlg'),u=USER;if(!u)return;d.style.width='';d.dataset.bd='1
  </details><details class="pfFold pcx"><summary>Menu et largeur sur ordinateur</summary>${C('',R('Taille du menu latéral <span title="Le bouton « Réduire le menu » en bas du menu le passe en icônes seules.">ⓘ</span>',op('menu',[['','Petit (condensé)'],['lg','Grand (aéré)']]))+R('Largeur du contenu',op('wid',[['','Pleine largeur'],['n','Centrée']]))+R('Icônes du menu',op('ico',[['','Avec fond'],['flat','Sans fond']]))+R('Compteurs du menu',op('bdg',[['','Affichés'],['off','Masqués']])),'pcx')}</details>
  </div>
  <div class="pp${ptb=='n'?' on':''}" data-t="n" role="tabpanel" aria-labelledby="pfTab-n" id="pfPanel-n">${isGuest()?'':pushBlock()}</div>
- <div class="pp${ptb=='o'?' on':''}" data-t="o" role="tabpanel" aria-labelledby="pfTab-o" id="pfPanel-o">${u.guest?'':C('Navigation',R('Menu du site <span title="Le mode essentiel garde 5 pages dans le menu. Utilise « Toutes les pages » pour afficher le reste du menu.">ⓘ</span>',op('ess',[['','Complet'],['1','Essentiel (5 pages)']])))}${C('Page d’accueil',`<select aria-label="Page d’accueil" onchange="A.pset('home',this.value,1)"><option value="">Dernière page visitée</option>${NAVV().map(n=>`<option value="${n[0]}" ${pr.home==n[0]?'selected':''}>${n[1]}</option>`).join('')}</select>`,'nog')}
+ <div class="pp${ptb=='o'?' on':''}" data-t="o" role="tabpanel" aria-labelledby="pfTab-o" id="pfPanel-o">${u.guest||isMob()?'':C('Navigation',R('Menu du site <span title="Le mode essentiel garde 5 pages dans le menu. Utilise « Toutes les pages » pour afficher le reste du menu.">ⓘ</span>',op('ess',[['','Complet'],['1','Essentiel (5 pages)']])))}${C('Page d’accueil',`<select aria-label="Page d’accueil" onchange="A.pset('home',this.value,1)"><option value="">Dernière page visitée</option>${(isMob()?NAV.filter(n=>n[0]!=='patch'&&navOK(n[0])):NAVV()).map(n=>`<option value="${n[0]}" ${pr.home==n[0]?'selected':''}>${n[1]}</option>`).join('')}</select>`,'nog')}
  ${u.guest?'':'<details class="pfFold" '+(isMob()?'open':'')+'><summary>Raccourcis sur mobile</summary>'+pinCard()+'</details>'}${isGuest()?'':C('Planning',R('Map de la semaine',op('plmap',[['','Affichée'],['off','Masquée']])))}
  ${C('Réinitialisation',`<button type="button" onclick="A.pset('reset')">Réinitialiser l’affichage</button>`)}
  <div class="pf-note">Les préférences et la photo restent sur cet appareil.</div>
@@ -3583,8 +4016,7 @@ pinPut(k){if(!USER)return;const L=pinSlots(),cur=L.indexOf(k);let t=window.PINSE
  if(t<0||t==null)return toast('Touche d’abord l’emplacement à remplacer');
  if(cur>=0){L[cur]=L[t];L[t]=k}else L[t]=k;
  const nx=L.indexOf('');window.PINSEL=nx>=0?nx:t;pinSave(L)},
-pinMove(d){const L=pinSlots(),i=window.PINSEL,j=i+d;if(i==null||j<0||j>3)return;[L[i],L[j]]=[L[j],L[i]];window.PINSEL=j;pinSave(L)},
-pinClear(){const L=pinSlots(),i=window.PINSEL;if(i==null||!L[i])return;if(L.filter(Boolean).length<=1)return toast('Garde au moins une page épinglée');L[i]='';pinSave(L)},
+pinMove(d){const L=pinSlots(),i=window.PINSEL,j=i+d;if(i==null||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];window.PINSEL=j;pinSave(L)},
 pinReset(){if(!USER)return;delete PROF.pin;window.PINSEL=null;putProf();render(1);pinRef()},
 menu(){if(!USER)return;if(PROF.col=='1')delete PROF.col;else PROF.col='1';putProf();applyTheme();render(1)},
 pset(k,v,quiet,el){if(!USER)return;
@@ -3671,7 +4103,7 @@ undemo(){S.players=S.players.filter(p=>!p.demo);S.matches=S.matches.filter(m=>!m
 ['editPl','delPl','plDrag','plDrop','delM','delP','delS','delSt','delPr','delComp','delRank','delO','delE','reset','demo','undemo','imp','mv','act','addMap','dupS','fx','fxAll','ign','ignAll','unign','impOpps','prFromOpp','prToOpp','prReset','tg','pn','saveC','savePrac'].forEach(k=>{const f=A[k];if(typeof f=='function')A[k]=function(){return canEdit()?f.apply(this,arguments):deny()}});
 Object.assign(A,{chf(k,v){window[k]=v;render(1)},prAll(o){window.PRO=window.PRO||{};S.preps.forEach(p=>window.PRO[p.id]=o);render(1)}});
 window.PRO=window.PRO||{};window.PSO=window.PSO||{};window.OPO=window.OPO||{};
-const FABS={matches:()=>A.editM(),roster:()=>A.editP(),plan:()=>A.editPl(),gen:()=>A.editC(),maps:()=>mapOpen?A.editS():A.addMap()};
+const FABS={matches:()=>A.editM(),roster:()=>A.editP(),plan:()=>isMob()?A.editPl(null,window.PLSEL||(window.PLM&&window.PLM!==ymd(new Date()).slice(0,7)?window.PLM+'-01':ymd(new Date()))):A.editPl(),gen:()=>A.editC(),maps:()=>mapOpen?A.editS():A.addMap()};
 function fabGo(){const f=FABS[S.view];if(f&&canEdit())f()}
 const dockIcon=(key)=>'<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+({
  dash:'M3 10.5 12 3l9 7.5V19a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z',
@@ -3694,6 +4126,395 @@ const dockIcon=(key)=>'<svg width="20" height="20" aria-hidden="true" viewBox="0
  eye:'M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
  arrow:'M9 6l6 6-6 6'
 })[key]+'"/></svg>';
+/* Navigation tactile. Conserver le rail entre deux rendus pour que l'encoche suive la sélection. */
+const Palm=(()=>{
+ const rail=$('nav'),top=$('mtop'),panel=$('mdr');
+ const reduced=()=>document.documentElement.dataset.anim==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const icon=(path,size=22)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+ const tools={
+  menu:'M3 5.5H21M3 12H16M3 18.5H21',
+  close:'M6 6L18 18M6 18L18 6',
+  plus:'M5 12H19M12 5V19',
+  adjust:'M3 6H14M19 6H21M3 18H6M11 18H21M3 12H8M13 12H21M14 6a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M6 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M8 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+  install:'M12 3V16M7 11L12 16L17 11M4 16V20H20V16',
+  publish:'M12 16V3M7 8L12 3L17 8M4 16V20H20V16',
+  previous:'M15 5L8 12L15 19'
+ };
+ const item=k=>NAV.find(n=>n[0]===k);
+ const face=()=>av({name:USER.name,main:S.players.find(p=>norm(p.name)===norm(USER.name))?.main},34);
+ let blockUntil=0,after=null,finishTimer=0,drag=null;
+ function mount(bd,cur){
+  const keys=navPin(),signature=keys.join(' ');
+  const primary=keys.includes(S.view),current=primary?S.view:'';
+  const position=keys.indexOf(current);
+  const old=rail.querySelector('.phoneRow');
+  if(!old||old.dataset.keys!==signature){
+   rail.innerHTML=`<div class="phoneRow" data-keys="${signature}" style="--cells:${keys.length}">
+    <div class="railWindow" aria-hidden="true">
+     <div class="railUnder"></div><div class="railMoving"><div class="railGlass"></div>
+     <svg viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 .6H563C582 .6 577 26 600 26S618 .6 637 .6H1200" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></div>
+    </div>
+    <div class="railOrb" aria-hidden="true"></div>
+    ${keys.map(k=>`<button type="button" class="railTab" data-key="${k}" aria-label="${item(k)[1]}"><i>${dockIcon(k)}</i><span>${mobileName(k)}</span></button>`).join("")}</div>`;
+   rail.querySelector('.phoneRow').onclick=e=>{
+    const button=e.target.closest('.railTab');
+    if(!button)return;
+    const k=button.dataset.key;
+    if(k===S.view){scrollTo({top:0,behavior:reduced()?'instant':'smooth'});return}
+    navTo(k)
+   }
+  }
+  const row=rail.querySelector('.phoneRow'),orb=row.querySelector('.railOrb');
+  if(current)row.style.setProperty('--pos',(position+.5)/keys.length);
+  row.classList.toggle('noSelection',!current);
+  row.querySelectorAll('.railTab').forEach(b=>{
+   const active=b.dataset.key===current;
+   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+  });
+  if(row.dataset.selected!==current){
+   orb.innerHTML=current?dockIcon(current):'';
+   row.dataset.selected=current
+  }
+  const title=cur[1],outside=!primary;
+  const attention=!isGuest()&&NQ.length>0&&document.documentElement.dataset.bdg!=='off';
+  top.innerHTML=`<button id="phoneMenu" type="button" aria-label="Ouvrir le menu" aria-controls="mdr" aria-haspopup="dialog" aria-expanded="${panel.open}" class="${outside?'fromDrawer':''}" onclick="A.mm(1)">${icon(tools.menu,23)}${attention?'<i class="phoneNotice"></i>':''}</button>
+   <div class="mobileTitle">${cur[0]==='dash'?mark:''}<span>${esc(cur[0]==='dash'?(/^twixx hq$/i.test(S.name)?'TWIXX HQ 2':S.name):title)}</span></div>
+   ${canEdit()&&FABS[S.view]?`<button class="newQuick" type="button" aria-label="${({matches:'Ajouter un match',roster:'Ajouter un joueur',plan:'Ajouter un événement',gen:'Créer une composition',maps:mapOpen?'Ajouter un plan':'Ajouter une map'})[S.view]}" onclick="fabGo()">${icon(tools.plus)}</button>`:''}
+   ${USER?`<button class="mpf" type="button" onclick="A.profile('p')" aria-label="Mon profil">${face()}</button>`:''}`;
+ }
+ function contents(){
+  const bd=BD(),hidden=document.documentElement.dataset.bdg==='off';
+  const badge=k=>!hidden&&bd[k]?`<span class="drawerNumber">${esc(bd[k])}</span>`:'';
+  const tile=k=>`<button type="button" data-route="${k}" ${k===S.view?'aria-current="page"':''}>${dockIcon(k)}<span>${item(k)[1]}</span>${badge(k)}</button>`;
+  const section=(name,keys,j)=>{
+   const list=keys.filter(navOK);
+   return list.length?`<section class="drawerGroup" style="--j:${j}"><h3>${name}</h3><div class="drawerGrid">${list.map(tile).join('')}</div></section>`:''
+  };
+  const returning=PREV&&PREV!==S.view&&navOK(PREV)&&item(PREV);
+  const gear=jerseyFor(USER.name);
+  const label=/^twixx hq$/i.test(S.name)?'TWIXX HQ 2':S.name;
+  return `<div class="sheetFace">
+   <div class="drawerCover">
+    <div class="drawerBar"><h2 id="drawerLabel">${mark}<span>${esc(label)}</span></h2>
+    <button class="drawerDismiss" data-act="close" type="button" aria-label="Fermer le menu" autofocus>${icon(tools.close)}</button></div>
+    <button class="drawerSelf" data-act="profile" type="button" aria-label="Mon profil, ${esc(USER.name)}">${face()}<span><b>${esc(USER.name)}</b><small>${isAdmin()?'Administrateur':isGuest()?'Invité':'Joueur'}${gear?' · N° '+gear.number:''}</small></span>${dockIcon('arrow')}</button>
+   </div>
+   <div class="drawerBody" tabindex="-1">
+    <div class="drawerStart">${tile('dash')}${!isGuest()?`<button type="button" class="drawerAdjust" data-act="custom">${icon(tools.adjust,17)}Raccourcis</button>`:''}</div>
+    ${section('Équipe',['roster','plan'],1)}
+    ${section('Jeu',['gen','tactic','maps','matches'],2)}
+    ${section('Analyse',['stats','road','recap','cards'],3)}
+    ${section('Outils',['chk','data'],4)}
+    <div class="drawerSky">${skyChoice()}</div>
+    <div class="drawerActions">
+    ${returning?`<button type="button" data-act="back">${icon(tools.previous,18)}Retour · ${returning[1]}</button>`:''}
+    ${isAdmin()||USER.as?`<button data-act="view" type="button">${dockIcon('eye')}${isAdmin()?'Vue joueur':'Retour au compte admin'}</button>`:''}
+    ${isAdmin()?`<button data-act="publish" type="button">${icon(tools.publish,18)}Publier sur GitHub</button>`:''}
+    ${isStandalone()?'':`<button data-act="install" type="button">${icon(tools.install,18)}Installer l’application</button>`}
+    </div>
+   </div>
+   </div>`
+ }
+ function finish(){
+  clearTimeout(finishTimer);drag=null;
+  const cb=after;after=null;
+  panel.classList.remove('opening','on','leaving','dragging');
+  panel.style.removeProperty('--pull');
+  if(panel.open)panel.close();
+  document.body.classList.remove('sheetOpen');
+  $('phoneMenu')?.setAttribute('aria-expanded','false');
+  if(cb)cb()
+ }
+ function dismiss(cb,fast=false){
+  if(panel.classList.contains('leaving')&&!fast)return;
+  after=cb||null;
+  if(!panel.open||fast||reduced()){finish();return}
+  panel.classList.add('leaving');panel.classList.remove('opening','dragging','on');
+  panel.style.removeProperty('--pull');
+  finishTimer=setTimeout(finish,230)
+ }
+ function show(){
+  if(!isMob()||!USER||panel.open||document.querySelector('dialog[open]'))return;
+  panel.innerHTML=contents();
+  panel.classList.add('opening');
+  document.body.classList.add('sheetOpen');
+  $('phoneMenu')?.setAttribute('aria-expanded','true');
+  panel.showModal();
+  panel.querySelector('.drawerBody').scrollTop=0;
+  panel.getBoundingClientRect();
+  panel.classList.remove('opening');panel.classList.add('on')
+ }
+ function action(k){
+  if(k==='profile')return A.profile('p');
+  if(k==='custom'){window.PINSEL=null;A.profile('o');requestAnimationFrame(()=>$('pinbox')?.closest('details')?.scrollIntoView({block:'start'}));return}
+  if(k==='view')return isAdmin()?A.viewSelf():A.viewBack();
+  if(k==='publish'&&isAdmin())return A.pub();
+  if(k==='install')return A.installHelp();
+  if(k==='back')return goBack()
+ }
+ panel.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+ panel.addEventListener('close',()=>{if(!panel.open){document.body.classList.remove('sheetOpen');$('phoneMenu')?.setAttribute('aria-expanded','false')}});
+ panel.addEventListener('transitionend',e=>{if(e.target===panel&&e.propertyName==='transform'&&panel.classList.contains('leaving'))finish()});
+ panel.addEventListener('click',e=>{
+  if(performance.now()<blockUntil||panel.classList.contains('leaving'))return;
+  if(e.target===panel){dismiss();return}
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.dataset.route){const target=b.dataset.route;dismiss(()=>navTo(target))}
+  else if(b.dataset.act)dismiss(()=>action(b.dataset.act))
+ });
+ panel.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||!panel.classList.contains('on'))return;
+  const t=e.touches[0];drag={x:t.clientX,y:t.clientY,time:performance.now(),delta:0}
+ },{passive:true});
+ panel.addEventListener('touchmove',e=>{
+  if(!drag)return;
+  const t=e.touches[0],x=t.clientX-drag.x,dy=Math.abs(t.clientY-drag.y);
+  if(!drag.delta){if(dy>8||x>8||e.touches.length!==1){drag=null;return}if(x>-9)return}
+  if(e.cancelable)e.preventDefault();
+  drag.delta=Math.min(-1,x);panel.classList.add('dragging');panel.style.setProperty('--pull',drag.delta+'px')
+ },{passive:false});
+ function drop(e){
+  if(!drag)return;
+  const distance=-drag.delta,elapsed=performance.now()-drag.time;drag=null;
+  panel.classList.remove('dragging');panel.style.removeProperty('--pull');
+  if(distance>5)blockUntil=performance.now()+240;
+  if(e.type==='touchend'&&(distance>panel.clientWidth*.25||(distance>42&&distance/elapsed>.56)))dismiss()
+ }
+ panel.addEventListener('touchend',drop);panel.addEventListener('touchcancel',drop);
+ addEventListener('hashchange',()=>{if(panel.open)dismiss(null,true)});
+ return {mount,show,close:()=>dismiss(null,true)}
+})();
+
+/* Profils mobiles. Tous les sélecteurs reprennent les actions de la vue courante. */
+const Handset=(()=>{
+ const app=$('app');
+ let touch=null,until=0,timer=0,restoreMap=0,restoreCard=0,squadOrigin=null;
+ const reduced=()=>document.documentElement.dataset.anim==='off'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const icon=(dir)=>`<svg width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="${dir<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+ function turn(label,offset){
+  return `<button type="button" class="turnPage" aria-label="${esc(label)}" data-turn="${offset}">${icon(offset)}</button>`
+ }
+ function stepper(node,list,i,title,act){
+  const n=list.length;
+  if(!node||n<2||i<0)return;
+  const control=document.createElement('div');
+  control.className='touchStep';
+  control.setAttribute('role','group');control.setAttribute('aria-label',title);
+  control.innerHTML=turn(list[(i+n-1)%n],-1)+`<label><select aria-label="${esc(title)}">${list.map((name,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(name)}</option>`).join('')}</select><span aria-hidden="true">${esc(list[i])}</span><svg width="14" height="14" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></label>`+turn(list[(i+1)%n],1);
+  const select=control.querySelector('select');
+  const move=j=>{
+   if(j===i)return;
+   const offset=control.getBoundingClientRect().top;
+   act(j);
+   const next=app.querySelector('.touchStep');
+   if(next&&control.classList.contains('sectionStep')){
+    const anchor=$('mtop').getBoundingClientRect().height+5;
+    if(offset<=anchor+4){
+     next.style.position='static';
+     scrollBy(0,next.getBoundingClientRect().top-anchor);
+     next.style.removeProperty('position')
+    }
+    next.querySelector('select')?.focus({preventScroll:true})
+   }
+  };
+  select.onchange=()=>move(select.selectedIndex);
+  control.querySelectorAll('button').forEach(b=>b.onclick=()=>move((i+n+Number(b.dataset.turn))%n));
+  node.before(control);
+  return control
+ }
+ function keys(node){
+  const buttons=Array.from(node.querySelectorAll('button[role=tab]'));
+  if(buttons.length<4)return;
+  const i=buttons.findIndex(b=>b.matches('.on,[aria-selected=true]'));
+  if(i<0)return;
+  const step=stepper(node,buttons.map(b=>b.firstChild.textContent.trim()),i,S.view==='stats'?'Statistiques':'Rubrique',j=>buttons[j].click());
+  if(step){step.classList.add('sectionStep');node.hidden=true;node.classList.add('nativeTabs')}
+ }
+ function detail(host){
+  const wrap=host.querySelector('.rkSwitch'),gloss=wrap?.nextElementSibling;
+  if(!gloss?.matches('.rvMore'))return;
+  const feed=host.querySelector('.feedInfo:not(:has(.bad))');
+  if(feed)gloss.append(feed);
+  const foot=host.querySelector('.rkFresh');
+  if(foot){
+   const note=host.querySelector('.rkNote');
+   const problem=foot.querySelector('.bad');
+   if(problem){problem.setAttribute('role','status');foot.before(problem)}
+   if(note)gloss.append(note);
+   gloss.append(foot)
+  }
+  const summary=gloss.querySelector('summary');
+  if(summary){
+   summary.textContent=(S.view==='stats'?'Indicateurs':'Détails')+' et synchronisation';
+   gloss.classList.add('mobileGuide');
+   const refresh=host.querySelector('#rk_name')?.parentElement.querySelector('button[onclick="prSync(true)"]');
+   if(refresh)gloss.append(refresh)
+  }
+ }
+ function update(){
+  clearTimeout(timer);
+  app.dataset.page=S.view;
+  if(!isMob()||!USER)return;
+  const host=app.querySelector('.pb');if(!host)return;
+  const view=S.view;
+  if(view!=='roster')squadOrigin=null;
+  if(view==='stats'||view==='matches')detail(host);
+  if(view==='data'||view==='stats')host.querySelectorAll('.gx-tabs.gx-sticky').forEach(keys);
+  if(view==='gen'){
+   const bar=host.querySelector('.studio>.gx-tabs');
+   if(bar)bar.classList.add('threeTabs')
+  }
+  if(view==='matches'){
+   const finder=host.querySelector('.finder');
+   if(finder){
+    const auto=$('autoGames'),filters=host.querySelector('.fset');
+    if(filters&&auto)filters.append(auto);
+    else if(auto&&!apiOnly)auto.hidden=true;
+    if(auto){auto.textContent=apiOnly?'Imports uniquement ✓':'Imports uniquement';auto.title='Afficher les matchs synchronisés uniquement'}
+    const toggle=finder.querySelector('button[aria-expanded]');
+    if(toggle&&apiOnly&&!filters)toggle.textContent='Filtres · actifs'
+   }
+  }
+  if(view==='stats'){
+   const sel=host.querySelector('select[onchange^="SM="]');
+   if(sel){
+    sel.parentElement.classList.add('statPicker');
+    sel.setAttribute('aria-label','Filtrer par map');
+    const type=sel.nextElementSibling;
+    if(type?.tagName==='SELECT'){type.setAttribute('aria-label','Filtrer par type');type.options[0].text='Tous les types';type.options[1].text='Importants'}
+   }
+  }
+  if(view==='road'&&jerseyFor(USER.name)){
+   const hero=host.querySelector('.roadHero');
+   if(hero){
+    const shot=document.createElement('div');
+    shot.className='roadUniform';shot.innerHTML=squadShirt({name:USER.name},'Day');hero.prepend(shot)
+   }
+  }
+  if(view==='cards'){
+   const show=host.querySelector('.signatureDetail');
+   if(show){
+    const pool=S.players.filter(p=>(lens.scope==='team'?teamRows(p.name):(gp(p.name)?.games||[])).some(r=>!lens.year||r.date.startsWith(lens.year)));
+    const cur=pool.findIndex(p=>p.name===lens.name);
+    stepper(show,pool.map(p=>p.name),cur,'Carte du joueur',j=>glassChange('name',pool[j].name));
+    const big=show.querySelector('.sig');if(big){big.removeAttribute('onclick');big.type='button';big.setAttribute('aria-label','Revenir à la collection');big.onclick=()=>glassChange('name','')}
+   }
+  }
+  if(view==='roster'){
+   const pane=$('sqPanel');
+   if(pane?.querySelector('.sqDetail')){
+    const cards=[...host.querySelectorAll('.sqMain')],active=cards.findIndex(b=>b.getAttribute('aria-expanded')==='true');
+    const labels=cards.map(b=>b.querySelector('.sqName b, .sqName strong,.sqWho b')?.textContent.trim()||b.getAttribute('aria-label')||'');
+    const head=pane.querySelector('.sqBar'),heading=head.querySelector('h3');
+    const strip=stepper(head,labels,active,'Fiche joueur',j=>cards[j].click());
+    if(strip){
+     strip.classList.add('playerStep');
+     if(heading.textContent.startsWith(labels[active]+' · '))heading.textContent=heading.textContent.slice(labels[active].length+3);
+     const row=pane.querySelector('.sqRow');
+     if(row&&pane.querySelector('.glRoster button[onclick^="glassPlayer("]'))row.querySelector('button[onclick^="glassPlayer("]')?.remove()
+    }
+   }
+  }
+  if(view==='plan'){
+   host.querySelectorAll('.pl-wm').forEach(el=>{
+    const empty=el.querySelector('span:last-child .m');if(empty)empty.textContent=el.matches('.ad')?'Choisir la map':'Sans map'
+   });
+   const days=host.querySelector('.rvDays');if(days){days.setAttribute('role','group');days.setAttribute('aria-label','Jours de la semaine. Balayer pour changer de semaine.')}
+  }
+  if(view==='recap'){
+   const exportBtn=host.querySelector('.yrHead button');
+   if(exportBtn){exportBtn.setAttribute('aria-label','Télécharger ma carte PNG');exportBtn.textContent='Carte ↓'}
+  }
+  if(view==='dash'){
+   const refresh=host.querySelector('.hqStrip button:last-child');if(refresh)refresh.title='Actualiser'
+  }
+ }
+ function search(input){
+  window.MQ=input.value;MN=15;clearTimeout(timer);
+  timer=setTimeout(()=>{
+   if(!isMob()||!input.isConnected||S.view!=='matches'||rk.on)return;
+   const current=$('phoneResults');if(!current)return;
+   const html=V.matches(),tpl=document.createElement('template');tpl.innerHTML=html;
+   const fresh=tpl.content.querySelector('#phoneResults');if(fresh)current.replaceChildren(...fresh.childNodes);
+   const live=$('phoneCount');if(live)live.textContent=current.querySelector('.rvBar')?.firstElementChild?.textContent||'Aucun match';
+  },135)
+ }
+ function swipeTarget(target){
+  if(target.closest('.touchStep'))return '.touchStep';
+  if(target.closest('input,textarea,select,iframe,canvas,video,a,[contenteditable=true],.tc,#yrRoot,table,.gx-pills,.rkGroup,.rvMore,.hqTrend,.mx-b,.sqActions'))return;
+  if(target.closest('.rvDays,.rvPlan>.rvBar'))return '.rvDays';
+  if(target.closest('.pl-g,.pl-w,.pl-bar'))return '.pl-bar';
+  if(target.closest('.land.wide'))return '.land.wide';
+  if(target.closest('.signatureDetail,.sqDetail'))return '.touchStep';
+  if(target.closest('.studio>.gx-tabs'))return '.threeTabs';
+  if(target.closest('.hqCover,.hqModes'))return '.hqModes';
+  if(target.closest('.rkSwitch'))return '.rkSwitch';
+ }
+ function flip(group,dir){
+  const box=app.querySelector(group);
+  if(!box)return;
+  if(group==='.rvDays')box.parentElement.querySelector(dir>0?'[aria-label="Semaine suivante"]':'[aria-label="Semaine précédente"]')?.click();
+  else if(group==='.pl-bar')A.plNav(dir);
+  else if(group==='.land.wide'){
+   const select=app.querySelector('select[aria-label="Changer de map"]');
+   if(select)browseMap((select.selectedIndex+dir+select.length)%select.length)
+  }
+  else if(group==='.touchStep')box.querySelector('[data-turn="'+dir+'"]')?.click();
+  else{
+   const buttons=[...box.querySelectorAll('button[aria-pressed],button[role=tab]')],i=buttons.findIndex(b=>b.matches('[aria-pressed=true],[aria-selected=true]'));
+   if(i>=0)buttons[i+dir]?.click()
+  }
+  const next=app.querySelector(group);
+  if(next&&!reduced()&&next.animate)next.animate([{opacity:.55,transform:'translateX('+dir*15+'px)'},{opacity:1,transform:'none'}],{duration:225,easing:'ease-out'})
+ }
+ app.addEventListener('touchstart',ev=>{
+  touch=null;if(!isMob()||ev.touches.length!==1)return;
+  const t=ev.touches[0];
+  if(t.clientX<22||t.clientX>innerWidth-22)return;
+  const group=swipeTarget(ev.target);
+  if(group)touch={group,x:t.clientX,y:t.clientY,view:S.view}
+ },{passive:true});
+ app.addEventListener('touchmove',ev=>{
+  if(!touch)return;
+  if(ev.touches.length!==1||Math.abs(ev.touches[0].clientY-touch.y)>44)touch=null
+ },{passive:true});
+ app.addEventListener('touchcancel',()=>touch=null);
+ app.addEventListener('touchend',ev=>{
+  const c=touch;touch=null;
+  if(!c||c.view!==S.view)return;
+  const t=ev.changedTouches[0],x=t.clientX-c.x,y=t.clientY-c.y;
+  if(Math.abs(x)<53||Math.abs(x)<Math.abs(y)*1.8)return;
+  flip(c.group,x<0?1:-1);until=performance.now()+220
+ },{passive:true});
+ app.addEventListener('click',ev=>{
+  if(!isMob())return;
+  if(ev.isTrusted&&performance.now()<until){ev.preventDefault();ev.stopImmediatePropagation();return}
+  if(ev.isTrusted&&ev.target.closest('.sqMain,.sqActions button')&&!ev.target.closest('#sqPanel'))squadOrigin=scrollY;
+  if(ev.target.closest('.sqPane [onclick="Squad.close()"]')&&squadOrigin!=null){
+    const y=squadOrigin;squadOrigin=null;requestAnimationFrame(()=>scrollTo(0,y))
+  }
+  if(ev.target.closest('.rvHero button,.rvNext'))requestAnimationFrame(()=>app.querySelector('.rvDays')?.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'}));
+  if(ev.target.closest('.pl-d')&&!ev.target.closest('.pl-e,.pl-more'))requestAnimationFrame(()=>{
+    const pane=app.querySelector('.pl-dp');
+    if(!pane)return;
+    const rect=pane.getBoundingClientRect(),edge=$('nav').getBoundingClientRect().top-26;
+    if(rect.bottom>edge)scrollBy({top:Math.min(rect.bottom-edge,rect.top-$('mtop').getBoundingClientRect().bottom-12),behavior:reduced()?'instant':'smooth'})
+   });
+ },true);
+ function rememberMap(opening){
+  if(!isMob())return 0;
+  if(opening&&!mapOpen)restoreMap=scrollY;
+  return opening?0:restoreMap
+ }
+ function rememberCard(value){
+  if(!isMob())return;
+  if(value&&!lens.name)restoreCard=scrollY;
+  if(!value)requestAnimationFrame(()=>{if(S.view==='cards')scrollTo(0,restoreCard)})
+ }
+ return {update,search,rememberMap,rememberCard}
+})();
+
 function dockMarkup(bd){
  const slim=!!(USER&&PROF.col==='1'),toggle=slim?'Développer le menu':'Réduire le menu',label=navExpanded?'Menu essentiel':'Toutes les pages';
  const name=/^twixx hq$/i.test(S.name)?'TWIXX HQ 2':S.name;
@@ -3736,9 +4557,11 @@ function render(keep){if(S.view!=='gen'&&trial.length){trial=[];LAST={}}if(S.vie
  hideDockTip();
  const oldDockScroll=$('dockPages')?.scrollTop||0,wasToggle=document.activeElement?.classList.contains('dockToggle');
  $('nav').setAttribute('aria-label','Navigation principale');
- $('nav').innerHTML=!isMob()?dockMarkup(bd):`<h1>${mark}<span class="nt">${/^twixx hq$/i.test(S.name)?'TWIXX HQ 2':esc(S.name)}</span></h1>${acctChip()}`+NAVV().map(([k,l,ic,ds,pr,gr],i)=>(gr?`<div class="gl">${gr}</div>`:'')+`<a tabindex="0" ${S.view===k?'aria-current="page"':''} class="${S.view==k?'on':''}${navPin().includes(k)||isGuest()?'':' sec'}" style="--po:${navPin().indexOf(k)}" title="${l}${i<10?' (touche '+(i==9?0:i+1)+')':''}" onclick="navTo('${k}')" onkeydown="if(event.key=='Enter')navTo('${k}')"><i>${ic}</i><span>${l}</span>${bd[k]?`<em>${bd[k]}</em>`:''}</a>`).join('')+`<a tabindex="0" class="more-m${isMob()&&!navPin().includes(S.view)?' on':''}" onclick="A.more()"><i>⋯</i><span>Plus</span>${isMob()&&(NQ.length||issues().length)?`<em>${NQ.length+issues().length}</em>`:''}</a>${!isMob()&&!isGuest()&&USER&&PROF.ess==='1'?`<button class="extras" onclick="navExpanded=!navExpanded;render(1)" aria-label="Afficher ou réduire les pages">${PROF.col==='1'?'···':navExpanded?'Menu essentiel':'Toutes les pages'}</button>`:''}<button class="tg" onclick="A.menu()" title="Réduire ou agrandir le menu">${USER&&PROF.col=='1'?'»':'‹  Réduire'}</button>`;
- if(!isMob())dockAfter(oldDockScroll,wasToggle);
- $('mtop').innerHTML=isMob()?`${PREV&&PREV!=S.view&&V[PREV]?'<button class="bk2" onclick="goBack()" aria-label="Page précédente">←</button>':''}<b><i>${cur[2]}</i><span>${esc(cur[1])}</span></b>${canEdit()&&FABS[S.view]?'<button class="newQuick" aria-label="Ajouter" onclick="fabGo()">＋</button>':''}${USER?`<button class="mpf" onclick="A.profile('p')" aria-label="Mon profil">${av({name:USER.name,main:(S.players.find(p=>norm(p.name)==norm(USER.name))||{}).main},36)}</button>`:''}`:'';
+ if(isMob())Palm.mount(bd,cur);else{
+  Palm.close();
+  $('nav').innerHTML=dockMarkup(bd);$('mtop').innerHTML='';
+  dockAfter(oldDockScroll,wasToggle);
+ }
  document.title=S.name+' · '+cur[1];
  $('asb').innerHTML=USER&&USER.as?`<span>👁 ${USER.self?'Vue joueur (ton compte)':'Vue de <b>'+esc(USER.name)+'</b>'}</span><button class="p" onclick="A.viewBack()">${USER.self?'↩ Repasser en admin':'↩ Retour à mon profil'}</button>`:'';
 
@@ -3747,6 +4570,7 @@ function render(keep){if(S.view!=='gen'&&trial.length){trial=[];LAST={}}if(S.vie
  const hub=S.view==='dash'&&!isGuest();
  const body=hub?hqHome():S.view==='cards'&&!isGuest()?glassCards():(S.view==='dash'?'<div id="prPanel">'+prView()+'</div>'+glassDash(USER?.name||''):'')+(scope?rkNav():'')+(scope&&rk.on?rkView():(scope?feedInfo():'')+V[S.view]().replace(/<h2>.*?<\/h2>/,''));
  $('app').innerHTML=(hub?'':`<header class="ph ${S.view=="dash"?"summit":""}"><div><div class="bc">${esc(S.name)}${cg?' / '+cg:''}</div><h2><i>${cur[2]}</i>${cur[1]}</h2><div class="m">${cur[3]}</div></div>${S.view=='dash'?skyChoice():''}</header>`)+`<div class="pb${keep?'':' in'}">${body}</div>`;
+ Handset.update();
  if(!canEdit())document.querySelectorAll('#app [onchange*="A.tg"],#app [onchange*="A.pn"],#nm,#pw,#pl,#pg').forEach(e=>e.disabled=true);
  if(keep)scrollTo(0,y);
  if(fid&&/^(rq|oq|mq|sq)$/.test(fid)){const e=$(fid);if(e){e.focus();try{e.setSelectionRange(fs,fs)}catch(x){}}}}
@@ -3781,7 +4605,7 @@ addEventListener('scroll',()=>$('top').classList.toggle('s',scrollY>500),{passiv
 /* ===== NOTIFICATIONS (en haut à droite) ===== */
 const NF={keys:{}},NT={info:['#4aa8ff','ℹ'],ok:['#46d39a','✓'],warn:['#e6b84a','⚠'],err:['#ff4655','✖'],msg:['var(--r)','✉'],tip:['#e6b84a','💡']};
 const NQ=[];
-function nqClose(i,j){const it=NQ[i];if(!it)return;NQ.splice(i,1);const o=it.o;if(o.onclose)try{o.onclose()}catch(er){}if(j!=null&&o.btn&&o.btn[j]&&o.btn[j][1])try{o.btn[j][1]()}catch(er){}if(S.view=='chk')render(1);else{const d=$('mdr');render(1);if(d&&d.classList.contains('on'))A.mm(1)}}
+function nqClose(i,j){const it=NQ[i];if(!it)return;NQ.splice(i,1);const o=it.o;if(o.onclose)try{o.onclose()}catch(er){}if(j!=null&&o.btn&&o.btn[j]&&o.btn[j][1])try{o.btn[j][1]()}catch(er){}if(S.view=='chk')render(1);else render(1)}
 function nqHtml(){if(!isMob()||!NQ.length)return'';return`<h3>Notifications <span class="m">(${NQ.length})</span></h3><div class="m" style="margin-bottom:8px">Sur mobile, les notifications sont rangées ici pour ne pas gêner l’écran.</div>${NQ.map((it,i)=>{const o=it.o,t=NT[o.type]||NT.info;return`<div class="c" style="margin-bottom:10px;border-left-color:${t[0]}"><b>${t[1]} ${esc(o.title||'')}</b>${o.text?`<div class="m" style="white-space:pre-wrap;margin-top:4px;line-height:1.5">${esc(o.text)}</div>`:''}<div class="row" style="margin:8px 0 0">${(o.btn||[]).map((b,j)=>`<button class="${j==0&&b[1]?'p':''}" onclick="nqClose(${i},${j})">${esc(b[0])}</button>`).join('')}<button class="x" onclick="nqClose(${i})">✕ Fermer</button></div></div>`}).join('')}<div class="row"><button onclick="nqAll()">Tout effacer</button></div><h3 style="margin-top:20px">Vérifications des données</h3>`}
 function nqAll(){NQ.splice(0).forEach(it=>{if(it.o.onclose)try{it.o.onclose()}catch(er){}});render(1)}
 function notify(o){toast([o.title,o.text].filter(Boolean).join(' — '))}
@@ -5141,7 +5965,7 @@ function tally(m){
 const plural=(n,t)=>n+' '+t+(n>1?'s':'');
 let mapOpen=false,atlasSort='games',filterOpen=false;
 function browseMap(i){
- mapOpen=i>=0;PSQ=PSF='';if(mapOpen){S.sel=S.maps[i];save()}render();scrollTo(0,0)
+ const y=Handset.rememberMap(i>=0);mapOpen=i>=0;PSQ=PSF='';if(mapOpen){S.sel=S.maps[i];save()}render();scrollTo(0,y)
 }
 function atlas(){
  const entries=S.maps.map((m,i)=>({m,i,...tally(m)}));
@@ -5297,7 +6121,7 @@ function glassPlayer(i,scope){
  const p=S.players[i];if(!p)return;
  Object.assign(lens,{legacy:false,scope,year:'',name:p.name,edition:'Signature'});go('cards')
 }
-function glassChange(k,v){lens[k]=v;if(['scope','legacy'].includes(k)){lens.name='';lens.year=''}render(1)}
+function glassChange(k,v){if(k==='name')Handset.rememberCard(v);lens[k]=v;if(['scope','legacy'].includes(k)){lens.name='';lens.year=''}render(1)}
 const glassArts={};
 function glassPhoto(agent){
  const pic=glassArts[agent]||AGI[agent];
@@ -6511,7 +7335,7 @@ document.addEventListener('visibilitychange',()=>prSync());
 boot();
 setTimeout(()=>A.autoSync(),500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&USER&&!USER.admin&&!USER.as&&(!SYNC.ts||Date.now()-SYNC.ts>3e5))A.autoSync()});
-try{window.matchMedia('(max-width:760px)').addEventListener('change',()=>{applyTheme();A.mm(0);render(1)})}catch(e){}
+try{phoneMedia.addEventListener('change',()=>{applyTheme();A.mm(0);render(1)})}catch(e){}
 </script><script>
 /* ===== STATISTIQUES INDIVIDUELLES (2.1.1) : couche de calcul + rendu, lit S.matches / S.players sans rien écrire ===== */
 window.IX=Object.assign({p:'',per:'10',map:'',type:'',from:'',to:'',met:'kd',cmp:'',ms:'wr',sk:'date',sd:-1,q:'',pg:0,sh:{pl:1,tm:1,ma:1,mk:1}},window.IX||{});
